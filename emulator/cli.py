@@ -282,7 +282,10 @@ def cmd_doctor(args):
             print("graphics    VM mode with --graphics host: %s (%s): %s" % (
                 vm.qemu_version(chosen), chosen,
                 "in the launcher's window: " + found["reason"] if found["available"] else found["reason"]))
-        if probe["available"]:
+        if probe["available"] and graphics.dbus_read_back(binary):
+            print("graphics    VM mode in the launcher's window: %s"
+                  % graphics.probe_vm(binary, launcher_window=True)["reason"])
+        elif probe["available"]:
             # How the launcher's window gets a display that the host's GPU renders.
             buffers = graphics.probe_buffer_window(binary)
             print("graphics    VM mode in the launcher's window: %s" % (

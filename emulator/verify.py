@@ -2531,7 +2531,8 @@ def check_report_page():
         try:
             done = subprocess.run([browser, "--headless=new", "--disable-gpu", "--no-first-run",
                                    "--user-data-dir=" + directory, "--virtual-time-budget=8000", "--dump-dom",
-                                   server.address], capture_output=True, text=True, timeout=180,
+                                   server.address], capture_output=True, text=True, encoding="utf-8",
+                                  errors="replace", timeout=180,
                                   stdin=subprocess.DEVNULL)
         except (OSError, subprocess.TimeoutExpired) as error:
             raise CheckUnavailable("%s did not render the page: %s" % (os.path.basename(browser), error))

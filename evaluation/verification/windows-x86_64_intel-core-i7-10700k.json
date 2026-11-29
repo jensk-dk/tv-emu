@@ -1,6 +1,7 @@
 {
   "host": {
     "id": "windows-x86_64",
+    "machine": "intel-core-i7-10700k",
     "os": "windows",
     "os_version": "10.0.26300",
     "arch": "x86_64",
@@ -24,10 +25,10 @@
         "4 hosts x 4 modes = 16 combinations, each measuring 6 performance areas",
         "every declared host combination has a host entry: linux-x86_64, windows-x86_64, macos-x86_64, macos-arm64"
       ],
-      "checked_at": "2026-11-17T02:47:02Z",
+      "checked_at": "2026-11-28T22:54:11Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "workloads": {
       "status": "pass",
@@ -41,49 +42,49 @@
         "graphics: graphics-demo 1.0.0 (implemented), web-bench 1.1.0 (implemented)",
         "audio_video_decoding: media-decode 1.0.0 (implemented), web-bench 1.1.0 (implemented)"
       ],
-      "checked_at": "2026-11-17T02:47:12Z",
+      "checked_at": "2026-11-28T22:54:24Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "prompt-container": {
       "status": "pass",
       "task": "2.2, 2.3",
       "description": "the container image starts the target OS and a prompt",
       "details": [
-        "target OS environment up in 2.4s; the prompt answered a typed command",
-        "image 089034471bb1381092c0d27f0b2befc4b0c5b2dc0291829cf8217adecafb6a93"
+        "target OS environment up in 2.0s; the prompt answered a typed command",
+        "image c6aad6af086a833191fbadc4f4ec053ee37f48d0b3e159adbf74aa13a0c022e0"
       ],
-      "checked_at": "2026-11-17T02:47:20Z",
-      "seconds": 8.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "checked_at": "2026-11-28T22:54:36Z",
+      "seconds": 10.0,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "prompt-vm": {
       "status": "pass",
       "task": "2.2, 2.4",
       "description": "the target OS boots in host-native VM mode to a prompt",
       "details": [
-        "booted on whpx (x86_64, cpu max,-vmx,-svm) in 3.3s; the prompt answered a typed command"
+        "booted on whpx (x86_64, cpu max,-vmx,-svm) in 3.2s; the prompt answered a typed command"
       ],
-      "checked_at": "2026-11-17T02:47:29Z",
-      "seconds": 9.1,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "checked_at": "2026-11-28T22:54:48Z",
+      "seconds": 10.8,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "image": {
       "status": "pass",
       "task": "1.2",
       "description": "the client OS image boots in VM mode and its revision is recorded",
       "details": [
-        "emu-target-debian 0.6.0 booted in 3.2s, kernel 6.12.115+deb13.1-amd64",
+        "emu-target-debian 0.6.2 booted in 3.4s, kernel 6.12.115+deb13.1-amd64",
         "source: Debian 13 (trixie), docker.io/library/debian:trixie-slim@sha256:a72b4433de1c, apt snapshot 20261104T212339Z",
-        "definition 8068945b186b, build revision 80de8bfe8569a379819421eff1cf1fe9f32f58f6, rootfs sha256 93822c719df4"
+        "definition 6711050d0c2c, build revision a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty, rootfs sha256 12d2ee86912a"
       ],
-      "checked_at": "2026-11-17T02:47:12Z",
-      "seconds": 9.4,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "checked_at": "2026-11-28T22:54:23Z",
+      "seconds": 10.4,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "bench-container": {
       "status": "pass",
@@ -91,12 +92,12 @@
       "description": "CPU, memory and I/O workloads run in container mode",
       "details": [
         "13 measurements across cpu, io, memory_allocation, memory_bandwidth",
-        "record identifies host windows-x86_64, mode container, image emu-target-debian 0.6.0, workload bench 1.0.0"
+        "record identifies host windows-x86_64 on machine intel-core-i7-10700k, mode container, image emu-target-debian 0.6.2, workload bench 1.0.0"
       ],
-      "checked_at": "2026-11-17T02:47:41Z",
-      "seconds": 11.7,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "checked_at": "2026-11-28T22:55:04Z",
+      "seconds": 14.3,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "bench-vm": {
       "status": "pass",
@@ -104,179 +105,179 @@
       "description": "CPU, memory and I/O workloads run in host-native VM mode",
       "details": [
         "13 measurements across cpu, io, memory_allocation, memory_bandwidth",
-        "record identifies host windows-x86_64, mode vm-native, image emu-target-debian 0.6.0, workload bench 1.0.0"
+        "record identifies host windows-x86_64 on machine intel-core-i7-10700k, mode vm-native, image emu-target-debian 0.6.2, workload bench 1.0.0"
       ],
-      "checked_at": "2026-11-17T02:47:55Z",
-      "seconds": 14.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "checked_at": "2026-11-28T22:55:21Z",
+      "seconds": 16.0,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "drivers-container": {
       "status": "pass",
       "task": "3.2",
       "description": "emulated, mocked and host-routed drivers in container mode",
       "details": [
-        "emulated: no host-side process ran; provider model:emu-swrng-1; 130729.5 bytes/s",
-        "mocked: sample is the stub's fixed pattern; provider mock:fixed-pattern; 3028728444.7 bytes/s",
-        "host: sample found in the 161019 bytes served by the host-side process; provider host:host.containers.internal:35211; 315578.6 bytes/s"
+        "emulated: no host-side process ran; provider model:emu-swrng-1; 130719.7 bytes/s",
+        "mocked: sample is the stub's fixed pattern; provider mock:fixed-pattern; 3288208018.5 bytes/s",
+        "host: sample found in the 165115 bytes served by the host-side process; provider host:host.containers.internal:40823; 320011.8 bytes/s"
       ],
-      "checked_at": "2026-11-17T02:49:47Z",
-      "seconds": 23.5,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "checked_at": "2026-11-28T22:59:17Z",
+      "seconds": 26.6,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "drivers-vm": {
       "status": "pass",
       "task": "3.2",
       "description": "emulated, mocked and host-routed drivers in host-native VM mode",
       "details": [
-        "emulated: no host-side process ran; provider kernel:virtio_rng.0; 1068193.5 bytes/s",
-        "mocked: sample is the stub's fixed pattern; provider mock:fixed-pattern; 1786090359.9 bytes/s",
-        "host: sample found in the 262400 bytes served by the host-side process; provider kernel:virtio_rng.0; 462185.2 bytes/s"
+        "emulated: no host-side process ran; provider kernel:virtio_rng.0; 843396.1 bytes/s",
+        "mocked: sample is the stub's fixed pattern; provider mock:fixed-pattern; 1701265904.9 bytes/s",
+        "host: sample found in the 262400 bytes served by the host-side process; provider kernel:virtio_rng.0; 443657.7 bytes/s"
       ],
-      "checked_at": "2026-11-17T02:50:14Z",
-      "seconds": 26.4,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "checked_at": "2026-11-28T23:00:05Z",
+      "seconds": 45.8,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "results": {
       "status": "pass",
       "task": "2.5",
       "description": "recorded results carry their environment identity",
       "details": [
-        "168 records, all fully identified",
+        "312 records, all fully identified",
         "this host has bench results for: container, vm-arm32, vm-arm64, vm-native"
       ],
-      "checked_at": "2026-11-17T02:47:55Z",
-      "seconds": 0.1,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "checked_at": "2026-11-28T22:57:04Z",
+      "seconds": 101.5,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "wayland-container": {
       "status": "pass",
       "task": "4.1",
       "description": "a Wayland workload renders in container mode",
       "details": [
-        "Wayland at 1280x720: 1625.6 frames/s on cpu; the display capture is 1280x720 and shows its frame",
-        "wl_shm XRGB8888; frame time p99 1.3 ms",
+        "Wayland at 1280x720: 1540.4 frames/s on cpu; the display capture is 1280x720 and shows its frame",
+        "wl_shm XRGB8888; frame time p99 1.4 ms",
         "graphics provider: emulated"
       ],
-      "checked_at": "2026-11-17T02:55:11Z",
-      "seconds": 36.3,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "checked_at": "2026-11-28T23:05:43Z",
+      "seconds": 40.4,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "wayland-vm": {
       "status": "pass",
       "task": "4.1",
       "description": "a Wayland workload renders in a host-native VM",
       "details": [
-        "Wayland at 1280x720: 1314.2 frames/s on cpu; the display capture is 1280x720 and shows its frame",
-        "wl_shm XRGB8888; frame time p99 2.1 ms",
-        "graphics provider: emulated"
+        "Wayland at 1280x720: 1558.3 frames/s on cpu; the display capture is 1280x720 and shows its frame",
+        "wl_shm XRGB8888; frame time p99 1.0 ms",
+        "graphics provider: host"
       ],
-      "checked_at": "2026-11-17T02:55:47Z",
-      "seconds": 35.2,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "checked_at": "2026-11-28T23:06:23Z",
+      "seconds": 38.1,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "gles-container": {
       "status": "pass",
       "task": "4.1",
       "description": "a OpenGL ES workload renders in container mode",
       "details": [
-        "OpenGL ES at 1280x720: 176.6 frames/s on llvmpipe (LLVM 19.1.7, 256 bits); the display capture is 1280x720 and shows its frame",
-        "OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1; frame time p99 16.8 ms",
+        "OpenGL ES at 1280x720: 171.9 frames/s on llvmpipe (LLVM 19.1.7, 256 bits); the display capture is 1280x720 and shows its frame",
+        "OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1; frame time p99 15.0 ms",
         "graphics provider: emulated"
       ],
-      "checked_at": "2026-11-17T02:59:12Z",
+      "checked_at": "2026-11-28T23:09:28Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "gles-vm": {
       "status": "pass",
       "task": "4.1",
       "description": "a OpenGL ES workload renders in a host-native VM",
       "details": [
-        "OpenGL ES at 1280x720: 113.4 frames/s on llvmpipe (LLVM 19.1.7, 256 bits); the display capture is 1280x720 and shows its frame",
-        "OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1; frame time p99 23.2 ms",
-        "graphics provider: emulated"
+        "OpenGL ES at 1280x720: 114.0 frames/s on virgl (ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070/P...); the display capture is 1280x720 and shows its frame",
+        "OpenGL ES 3.1 Mesa 25.0.7-2+deb13u1; frame time p99 12.8 ms",
+        "graphics provider: host"
       ],
-      "checked_at": "2026-11-17T02:59:12Z",
+      "checked_at": "2026-11-28T23:09:29Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "vulkan-container": {
       "status": "pass",
       "task": "4.1",
       "description": "a Vulkan workload renders in container mode",
       "details": [
-        "Vulkan at 1280x720: 312.2 frames/s on llvmpipe (LLVM 19.1.7, 256 bits) (CPU); the display capture is 1280x720 and shows its frame",
+        "Vulkan at 1280x720: 306.6 frames/s on llvmpipe (LLVM 19.1.7, 256 bits) (CPU); the display capture is 1280x720 and shows its frame",
         "Vulkan 1.4.305; frame time p99 4.5 ms",
         "graphics provider: emulated"
       ],
-      "checked_at": "2026-11-17T02:59:12Z",
+      "checked_at": "2026-11-28T23:09:34Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "vulkan-vm": {
       "status": "pass",
       "task": "4.1",
       "description": "a Vulkan workload renders in a host-native VM",
       "details": [
-        "Vulkan at 1280x720: 286.4 frames/s on llvmpipe (LLVM 19.1.7, 256 bits) (CPU); the display capture is 1280x720 and shows its frame",
-        "Vulkan 1.4.305; frame time p99 5.6 ms",
-        "graphics provider: emulated"
+        "Vulkan at 1280x720: 308.9 frames/s on llvmpipe (LLVM 19.1.7, 256 bits) (CPU); the display capture is 1280x720 and shows its frame",
+        "Vulkan 1.4.305; frame time p99 5.5 ms",
+        "graphics provider: host"
       ],
-      "checked_at": "2026-11-17T02:59:12Z",
+      "checked_at": "2026-11-28T23:09:35Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "flutter-container": {
       "status": "pass",
       "task": "4.1",
       "description": "a Flutter workload renders in container mode",
       "details": [
-        "Flutter at 1280x720: 18.0 frames/s on llvmpipe (LLVM 19.1.7, 256 bits); the display capture is 1280x720 and shows its frame",
-        "Flutter 3.47.9, Dart 3.13.7; frame build p99 2.5 ms, raster p99 72.9 ms",
+        "Flutter at 1280x720: 17.3 frames/s on llvmpipe (LLVM 19.1.7, 256 bits); the display capture is 1280x720 and shows its frame",
+        "Flutter 3.47.9, Dart 3.13.7; frame build p99 3.6 ms, raster p99 102.8 ms",
         "graphics provider: emulated"
       ],
-      "checked_at": "2026-11-17T02:59:13Z",
+      "checked_at": "2026-11-28T23:09:39Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "flutter-vm": {
       "status": "pass",
       "task": "4.1",
       "description": "a Flutter workload renders in a host-native VM",
       "details": [
-        "Flutter at 1280x720: 15.6 frames/s on llvmpipe (LLVM 19.1.7, 256 bits); the display capture is 1280x720 and shows its frame",
-        "Flutter 3.47.9, Dart 3.13.7; frame build p99 9.5 ms, raster p99 149.5 ms",
-        "graphics provider: emulated"
+        "Flutter at 1280x720: 58.4 frames/s on virgl (ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070/P...); the display capture is 1280x720 and shows its frame",
+        "Flutter 3.47.9, Dart 3.13.7; frame build p99 4.9 ms, raster p99 4.6 ms",
+        "graphics provider: host"
       ],
-      "checked_at": "2026-11-17T02:59:13Z",
+      "checked_at": "2026-11-28T23:09:41Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "graphics-emulated-container": {
       "status": "pass",
       "task": "4.2",
       "description": "graphics are emulated on request and as the fallback, in container mode",
       "details": [
-        "requested emulation: OpenGL ES at 1280x720: 168.3 frames/s on llvmpipe (LLVM 19.1.7, 256 bits); the display capture is 1280x720 and shows its frame",
-        "requested emulation: Vulkan at 1280x720: 314.9 frames/s on llvmpipe (LLVM 19.1.7, 256 bits) (CPU); the display capture is 1280x720 and shows its frame",
+        "requested emulation: OpenGL ES at 1280x720: 169.9 frames/s on llvmpipe (LLVM 19.1.7, 256 bits); the display capture is 1280x720 and shows its frame",
+        "requested emulation: Vulkan at 1280x720: 305.2 frames/s on llvmpipe (LLVM 19.1.7, 256 bits) (CPU); the display capture is 1280x720 and shows its frame",
         "auto fell back to emulation: no compatible host graphics acceleration: the container engine has no GPU render node (/dev/dri); the engine runs in a virtual machine that offers none"
       ],
-      "checked_at": "2026-11-17T02:59:50Z",
-      "seconds": 36.8,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "checked_at": "2026-11-28T23:10:23Z",
+      "seconds": 37.4,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "graphics-host-container": {
       "status": "unavailable",
@@ -285,136 +286,138 @@
       "details": [
         "the container engine has no GPU render node (/dev/dri); the engine runs in a virtual machine that offers none. Asking for it is refused: host graphics acceleration is not available: the container engine has no GPU render node (/dev/dri); the engine runs in a virtual machine that offers none"
       ],
-      "checked_at": "2026-11-17T02:59:52Z",
-      "seconds": 1.9,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "checked_at": "2026-11-28T23:10:26Z",
+      "seconds": 1.7,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "graphics-emulated-vm": {
       "status": "pass",
       "task": "4.2",
       "description": "graphics are emulated on request and as the fallback, in VM mode",
       "details": [
-        "requested emulation: OpenGL ES at 1280x720: 118.8 frames/s on llvmpipe (LLVM 19.1.7, 256 bits); the display capture is 1280x720 and shows its frame",
-        "requested emulation: Vulkan at 1280x720: 282.9 frames/s on llvmpipe (LLVM 19.1.7, 256 bits) (CPU); the display capture is 1280x720 and shows its frame",
-        "auto fell back to emulation: no compatible host graphics acceleration: on Windows, QEMU's display that renders on the host GPU without a window (egl-headless) stays black: the target renders on the host GPU, but no frame reaches the emulator's display. In a window (--window) it does"
+        "requested emulation: OpenGL ES at 1280x720: 119.5 frames/s on llvmpipe (LLVM 19.1.7, 256 bits); the display capture is 1280x720 and shows its frame",
+        "requested emulation: Vulkan at 1280x720: 277.4 frames/s on llvmpipe (LLVM 19.1.7, 256 bits) (CPU); the display capture is 1280x720 and shows its frame",
+        "auto did not need the fallback here: host acceleration is available"
       ],
-      "checked_at": "2026-11-17T03:00:28Z",
-      "seconds": 36.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "checked_at": "2026-11-28T23:11:05Z",
+      "seconds": 37.9,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "graphics-host-vm": {
-      "status": "unavailable",
+      "status": "pass",
       "task": "4.2",
       "description": "graphics are mapped to host acceleration and preferred, in VM mode",
       "details": [
-        "on Windows, QEMU's display that renders on the host GPU without a window (egl-headless) stays black: the target renders on the host GPU, but no frame reaches the emulator's display. In a window (--window) it does. Asking for it is refused: host graphics acceleration is not available: on Windows, QEMU's display that renders on the host GPU without a window (egl-headless) stays black: the target renders on the host GPU, but no frame reaches the emulator's display. In a window (--window) it does"
+        "requested host acceleration: OpenGL ES at 1280x720: 114.0 frames/s on virgl (ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070/P...); the display capture is 1280x720 and shows its frame",
+        "requested host acceleration: Vulkan: rendered by the target CPU (llvmpipe (LLVM 19.1.7, 256 bits) (CPU))",
+        "auto preferred host acceleration: QEMU maps the target's OpenGL ES to the host GPU (virtio-gpu with virglrenderer), without a window (QEMU's D-Bus display; a picture is read back from the GPU when one is captured)"
       ],
-      "checked_at": "2026-11-17T03:00:30Z",
-      "seconds": 2.4,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "checked_at": "2026-11-28T23:11:46Z",
+      "seconds": 39.6,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "resolution-container": {
       "status": "pass",
       "task": "4.3",
       "description": "720p, 1080p and 4K are rendered and displayed in container mode",
       "details": [
-        "Wayland at 1280x720: 1625.6 frames/s on cpu; the display capture is 1280x720 and shows its frame",
-        "OpenGL ES at 1280x720: 176.6 frames/s on llvmpipe (LLVM 19.1.7, 256 bits); the display capture is 1280x720 and shows its frame",
-        "Vulkan at 1280x720: 312.2 frames/s on llvmpipe (LLVM 19.1.7, 256 bits) (CPU); the display capture is 1280x720 and shows its frame",
-        "Flutter at 1280x720: 18.0 frames/s on llvmpipe (LLVM 19.1.7, 256 bits); the display capture is 1280x720 and shows its frame",
-        "Wayland at 1920x1080: 714.9 frames/s on cpu; the display capture is 1920x1080 and shows its frame",
-        "OpenGL ES at 1920x1080: 57.1 frames/s on llvmpipe (LLVM 19.1.7, 256 bits); the display capture is 1920x1080 and shows its frame",
-        "Vulkan at 1920x1080: 143.9 frames/s on llvmpipe (LLVM 19.1.7, 256 bits) (CPU); the display capture is 1920x1080 and shows its frame",
-        "Flutter at 1920x1080: 8.8 frames/s on llvmpipe (LLVM 19.1.7, 256 bits); the display capture is 1920x1080 and shows its frame",
-        "Wayland at 3840x2160: 137.9 frames/s on cpu; the display capture is 3840x2160 and shows its frame",
-        "OpenGL ES at 3840x2160: 10.8 frames/s on llvmpipe (LLVM 19.1.7, 256 bits); the display capture is 3840x2160 and shows its frame",
-        "Vulkan at 3840x2160: 31.7 frames/s on llvmpipe (LLVM 19.1.7, 256 bits) (CPU); the display capture is 3840x2160 and shows its frame",
+        "Wayland at 1280x720: 1540.4 frames/s on cpu; the display capture is 1280x720 and shows its frame",
+        "OpenGL ES at 1280x720: 171.9 frames/s on llvmpipe (LLVM 19.1.7, 256 bits); the display capture is 1280x720 and shows its frame",
+        "Vulkan at 1280x720: 306.6 frames/s on llvmpipe (LLVM 19.1.7, 256 bits) (CPU); the display capture is 1280x720 and shows its frame",
+        "Flutter at 1280x720: 17.3 frames/s on llvmpipe (LLVM 19.1.7, 256 bits); the display capture is 1280x720 and shows its frame",
+        "Wayland at 1920x1080: 665.1 frames/s on cpu; the display capture is 1920x1080 and shows its frame",
+        "OpenGL ES at 1920x1080: 56.6 frames/s on llvmpipe (LLVM 19.1.7, 256 bits); the display capture is 1920x1080 and shows its frame",
+        "Vulkan at 1920x1080: 141.1 frames/s on llvmpipe (LLVM 19.1.7, 256 bits) (CPU); the display capture is 1920x1080 and shows its frame",
+        "Flutter at 1920x1080: 8.7 frames/s on llvmpipe (LLVM 19.1.7, 256 bits); the display capture is 1920x1080 and shows its frame",
+        "Wayland at 3840x2160: 136.0 frames/s on cpu; the display capture is 3840x2160 and shows its frame",
+        "OpenGL ES at 3840x2160: 10.9 frames/s on llvmpipe (LLVM 19.1.7, 256 bits); the display capture is 3840x2160 and shows its frame",
+        "Vulkan at 3840x2160: 33.2 frames/s on llvmpipe (LLVM 19.1.7, 256 bits) (CPU); the display capture is 3840x2160 and shows its frame",
         "Flutter at 3840x2160: 2.7 frames/s on llvmpipe (LLVM 19.1.7, 256 bits); the display capture is 3840x2160 and shows its frame"
       ],
-      "checked_at": "2026-11-17T03:01:58Z",
-      "seconds": 87.9,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "checked_at": "2026-11-28T23:13:25Z",
+      "seconds": 97.5,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "resolution-vm": {
       "status": "pass",
       "task": "4.3",
       "description": "720p, 1080p and 4K are rendered and displayed in a host-native VM",
       "details": [
-        "Wayland at 1280x720: 1314.2 frames/s on cpu; the display capture is 1280x720 and shows its frame",
-        "OpenGL ES at 1280x720: 113.4 frames/s on llvmpipe (LLVM 19.1.7, 256 bits); the display capture is 1280x720 and shows its frame",
-        "Vulkan at 1280x720: 286.4 frames/s on llvmpipe (LLVM 19.1.7, 256 bits) (CPU); the display capture is 1280x720 and shows its frame",
-        "Flutter at 1280x720: 15.6 frames/s on llvmpipe (LLVM 19.1.7, 256 bits); the display capture is 1280x720 and shows its frame",
-        "Wayland at 1920x1080: 530.3 frames/s on cpu; the display capture is 1920x1080 and shows its frame",
-        "OpenGL ES at 1920x1080: 45.5 frames/s on llvmpipe (LLVM 19.1.7, 256 bits); the display capture is 1920x1080 and shows its frame",
-        "Vulkan at 1920x1080: 124.8 frames/s on llvmpipe (LLVM 19.1.7, 256 bits) (CPU); the display capture is 1920x1080 and shows its frame",
-        "Flutter at 1920x1080: 4.9 frames/s on llvmpipe (LLVM 19.1.7, 256 bits); the display capture is 1920x1080 and shows its frame",
-        "Wayland at 3840x2160: 52.7 frames/s on cpu; the display capture is 3840x2160 and shows its frame",
-        "OpenGL ES at 3840x2160: 7.4 frames/s on llvmpipe (LLVM 19.1.7, 256 bits); the display capture is 3840x2160 and shows its frame",
-        "Vulkan at 3840x2160: 33.4 frames/s on llvmpipe (LLVM 19.1.7, 256 bits) (CPU); the display capture is 3840x2160 and shows its frame",
-        "Flutter at 3840x2160: 1.1 frames/s on llvmpipe (LLVM 19.1.7, 256 bits); the display capture is 3840x2160 and shows its frame"
+        "Wayland at 1280x720: 1558.3 frames/s on cpu; the display capture is 1280x720 and shows its frame",
+        "OpenGL ES at 1280x720: 114.0 frames/s on virgl (ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070/P...); the display capture is 1280x720 and shows its frame",
+        "Vulkan at 1280x720: 308.9 frames/s on llvmpipe (LLVM 19.1.7, 256 bits) (CPU); the display capture is 1280x720 and shows its frame",
+        "Flutter at 1280x720: 58.4 frames/s on virgl (ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070/P...); the display capture is 1280x720 and shows its frame",
+        "Wayland at 1920x1080: 619.5 frames/s on cpu; the display capture is 1920x1080 and shows its frame",
+        "OpenGL ES at 1920x1080: 106.0 frames/s on virgl (ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070/P...); the display capture is 1920x1080 and shows its frame",
+        "Vulkan at 1920x1080: 141.0 frames/s on llvmpipe (LLVM 19.1.7, 256 bits) (CPU); the display capture is 1920x1080 and shows its frame",
+        "Flutter at 1920x1080: 51.3 frames/s on virgl (ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070/P...); the display capture is 1920x1080 and shows its frame",
+        "Wayland at 3840x2160: 101.7 frames/s on cpu; the display capture is 3840x2160 and shows its frame",
+        "OpenGL ES at 3840x2160: 45.3 frames/s on virgl (ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070/P...); the display capture is 3840x2160 and shows its frame",
+        "Vulkan at 3840x2160: 28.5 frames/s on llvmpipe (LLVM 19.1.7, 256 bits) (CPU); the display capture is 3840x2160 and shows its frame",
+        "Flutter at 3840x2160: 18.4 frames/s on virgl (ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070/P...); the display capture is 3840x2160 and shows its frame"
       ],
-      "checked_at": "2026-11-17T03:03:12Z",
-      "seconds": 74.1,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "checked_at": "2026-11-28T23:14:47Z",
+      "seconds": 80.3,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "vm-arm64": {
       "status": "pass",
       "task": "3.1",
       "description": "ARM64 VM guest mode starts the target OS workload",
       "details": [
-        "aarch64 guest on tcg simulating cortex-a53 (CPU part 0xd03) booted in 16.0s and ran the prompt workload"
+        "aarch64 guest on tcg simulating cortex-a53 (CPU part 0xd03) booted in 17.6s and ran the prompt workload"
       ],
-      "checked_at": "2026-11-17T02:49:24Z",
-      "seconds": 23.9,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "checked_at": "2026-11-28T22:58:40Z",
+      "seconds": 31.1,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "drivers-vm-arm64": {
       "status": "pass",
       "task": "3.2",
       "description": "the three driver strategies in an ARM64 VM",
       "details": [
-        "emulated: no host-side process ran; provider kernel:virtio_rng.0; 761360.1 bytes/s",
-        "mocked: sample is the stub's fixed pattern; provider mock:fixed-pattern; 31271526.1 bytes/s",
-        "host: sample found in the 262336 bytes served by the host-side process; provider kernel:virtio_rng.0; 392148.8 bytes/s"
+        "emulated: no host-side process ran; provider kernel:virtio_rng.0; 743065.9 bytes/s",
+        "mocked: sample is the stub's fixed pattern; provider mock:fixed-pattern; 33203244.6 bytes/s",
+        "host: sample found in the 196800 bytes served by the host-side process; provider kernel:virtio_rng.0; 326730.5 bytes/s"
       ],
-      "checked_at": "2026-11-17T02:54:35Z",
-      "seconds": 71.7,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "checked_at": "2026-11-28T23:05:01Z",
+      "seconds": 90.2,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "wayland-vm-arm64": {
       "status": "pass",
       "task": "4.1",
       "description": "a Wayland workload renders in an ARM64 VM",
       "details": [
-        "Wayland at 1280x720: 102.8 frames/s on cpu; the display capture is 1280x720 and shows its frame",
-        "wl_shm XRGB8888; frame time p99 100.3 ms",
-        "graphics provider: emulated"
+        "Wayland at 1280x720: 88.8 frames/s on cpu; the display capture is 1280x720 and shows its frame",
+        "wl_shm XRGB8888; frame time p99 244.9 ms",
+        "graphics provider: host"
       ],
-      "checked_at": "2026-11-17T02:57:43Z",
-      "seconds": 116.3,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "checked_at": "2026-11-28T23:07:54Z",
+      "seconds": 89.5,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "gles-vm-arm64": {
       "status": "pass",
       "task": "4.1",
       "description": "a OpenGL ES workload renders in an ARM64 VM",
       "details": [
-        "OpenGL ES at 1280x720: 2.2 frames/s on llvmpipe (LLVM 19.1.7, 128 bits); the display capture is 1280x720 and shows its frame",
-        "OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1; frame time p99 503.5 ms",
-        "graphics provider: emulated"
+        "OpenGL ES at 1280x720: 85.9 frames/s on virgl (ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070/P...); the display capture is 1280x720 and shows its frame",
+        "OpenGL ES 3.1 Mesa 25.0.7-2+deb13u1; frame time p99 155.5 ms",
+        "graphics provider: host"
       ],
-      "checked_at": "2026-11-17T02:59:12Z",
+      "checked_at": "2026-11-28T23:09:31Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "vulkan-vm-arm64": {
       "status": "pass",
@@ -422,116 +425,116 @@
       "description": "a Vulkan workload renders in an ARM64 VM",
       "details": [
         "Vulkan at 1280x720: 2.3 frames/s on llvmpipe (LLVM 19.1.7, 128 bits) (CPU); the display capture is 1280x720 and shows its frame",
-        "Vulkan 1.4.305; frame time p99 438.9 ms",
-        "graphics provider: emulated"
+        "Vulkan 1.4.305; frame time p99 445.5 ms",
+        "graphics provider: host"
       ],
-      "checked_at": "2026-11-17T02:59:12Z",
+      "checked_at": "2026-11-28T23:09:36Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "flutter-vm-arm64": {
       "status": "pass",
       "task": "4.1",
       "description": "a Flutter workload renders in an ARM64 VM",
       "details": [
-        "Flutter at 1280x720: 0.2 frames/s on llvmpipe (LLVM 19.1.7, 128 bits); the display capture is 1280x720 and shows its frame",
-        "Flutter 3.47.9, Dart 3.13.7; frame build p99 66.2 ms, raster p99 4904.4 ms",
-        "graphics provider: emulated"
+        "Flutter at 1280x720: 6.6 frames/s on virgl (ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070/P...); the display capture is 1280x720 and shows its frame",
+        "Flutter 3.47.9, Dart 3.13.7; frame build p99 63.7 ms, raster p99 54.0 ms",
+        "graphics provider: host"
       ],
-      "checked_at": "2026-11-17T02:59:13Z",
+      "checked_at": "2026-11-28T23:09:42Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "resolution-vm-arm64": {
       "status": "pass",
       "task": "4.3",
       "description": "720p, 1080p and 4K are rendered and displayed in an ARM64 VM",
       "details": [
-        "Wayland at 1280x720: 102.8 frames/s on cpu; the display capture is 1280x720 and shows its frame",
-        "OpenGL ES at 1280x720: 2.2 frames/s on llvmpipe (LLVM 19.1.7, 128 bits); the display capture is 1280x720 and shows its frame",
+        "Wayland at 1280x720: 88.8 frames/s on cpu; the display capture is 1280x720 and shows its frame",
+        "OpenGL ES at 1280x720: 85.9 frames/s on virgl (ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070/P...); the display capture is 1280x720 and shows its frame",
         "Vulkan at 1280x720: 2.3 frames/s on llvmpipe (LLVM 19.1.7, 128 bits) (CPU); the display capture is 1280x720 and shows its frame",
-        "Flutter at 1280x720: 0.2 frames/s on llvmpipe (LLVM 19.1.7, 128 bits); the display capture is 1280x720 and shows its frame",
-        "Wayland at 1920x1080: 31.0 frames/s on cpu; the display capture is 1920x1080 and shows its frame",
-        "OpenGL ES at 1920x1080: 0.9 frames/s on llvmpipe (LLVM 19.1.7, 128 bits); the display capture is 1920x1080 and shows its frame",
+        "Flutter at 1280x720: 6.6 frames/s on virgl (ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070/P...); the display capture is 1280x720 and shows its frame",
+        "Wayland at 1920x1080: 27.8 frames/s on cpu; the display capture is 1920x1080 and shows its frame",
+        "OpenGL ES at 1920x1080: 86.7 frames/s on virgl (ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070/P...); the display capture is 1920x1080 and shows its frame",
         "Vulkan at 1920x1080: 1.1 frames/s on llvmpipe (LLVM 19.1.7, 128 bits) (CPU); the display capture is 1920x1080 and shows its frame",
-        "Flutter at 1920x1080: 0.2 frames/s on llvmpipe (LLVM 19.1.7, 128 bits); the display capture is 1920x1080 and shows its frame",
-        "Wayland at 3840x2160: 1.1 frames/s on cpu; the display capture is 3840x2160 and shows its frame",
-        "OpenGL ES at 3840x2160: 0.2 frames/s on llvmpipe (LLVM 19.1.7, 128 bits); the display capture is 3840x2160 and shows its frame",
+        "Flutter at 1920x1080: 4.0 frames/s on virgl (ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070/P...); the display capture is 1920x1080 and shows its frame",
+        "Wayland at 3840x2160: 1.0 frames/s on cpu; the display capture is 3840x2160 and shows its frame",
+        "OpenGL ES at 3840x2160: 37.6 frames/s on virgl (ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070/P...); the display capture is 3840x2160 and shows its frame",
         "Vulkan at 3840x2160: 0.3 frames/s on llvmpipe (LLVM 19.1.7, 128 bits) (CPU); the display capture is 3840x2160 and shows its frame",
-        "Flutter at 3840x2160: 0.1 frames/s on llvmpipe (LLVM 19.1.7, 128 bits); the display capture is 3840x2160 and shows its frame"
+        "Flutter at 3840x2160: 1.8 frames/s on virgl (ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070/P...); the display capture is 3840x2160 and shows its frame"
       ],
-      "checked_at": "2026-11-17T03:08:31Z",
-      "seconds": 318.3,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "checked_at": "2026-11-28T23:17:55Z",
+      "seconds": 187.0,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "vm-arm32": {
       "status": "pass",
       "task": "3.1",
       "description": "ARM32 VM guest mode starts the target OS workload",
       "details": [
-        "armv7l guest on tcg simulating cortex-a15 (CPU part 0xc0f) booted in 56.3s and ran the prompt workload"
+        "armv7l guest on tcg simulating cortex-a15 (CPU part 0xc0f) booted in 50.8s and ran the prompt workload"
       ],
-      "checked_at": "2026-11-17T02:49:00Z",
-      "seconds": 64.7,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "checked_at": "2026-11-28T22:58:08Z",
+      "seconds": 61.9,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "drivers-vm-arm32": {
       "status": "pass",
       "task": "3.2",
       "description": "the three driver strategies in an ARM32 VM",
       "details": [
-        "emulated: no host-side process ran; provider kernel:virtio_rng.0; 299951.9 bytes/s",
-        "mocked: sample is the stub's fixed pattern; provider mock:fixed-pattern; 29510989.6 bytes/s",
-        "host: sample found in the 131264 bytes served by the host-side process; provider kernel:virtio_rng.0; 175586.8 bytes/s"
+        "emulated: no host-side process ran; provider kernel:virtio_rng.0; 310116.2 bytes/s",
+        "mocked: sample is the stub's fixed pattern; provider mock:fixed-pattern; 29895419.2 bytes/s",
+        "host: sample found in the 131264 bytes served by the host-side process; provider kernel:virtio_rng.0; 206665.3 bytes/s"
       ],
-      "checked_at": "2026-11-17T02:53:23Z",
-      "seconds": 189.3,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "checked_at": "2026-11-28T23:03:30Z",
+      "seconds": 203.8,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "wayland-vm-arm32": {
       "status": "pass",
       "task": "4.1",
       "description": "a Wayland workload renders in an ARM32 VM",
       "details": [
-        "Wayland at 1280x720: 83.6 frames/s on cpu; the display capture is 1280x720 and shows its frame",
-        "wl_shm XRGB8888; frame time p99 186.3 ms",
-        "graphics provider: emulated"
+        "Wayland at 1280x720: 78.0 frames/s on cpu; the display capture is 1280x720 and shows its frame",
+        "wl_shm XRGB8888; frame time p99 200.3 ms",
+        "graphics provider: host"
       ],
-      "checked_at": "2026-11-17T02:59:12Z",
-      "seconds": 88.9,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "checked_at": "2026-11-28T23:09:26Z",
+      "seconds": 90.6,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "gles-vm-arm32": {
       "status": "pass",
       "task": "4.1",
       "description": "a OpenGL ES workload renders in an ARM32 VM",
       "details": [
-        "OpenGL ES at 1280x720: 1.5 frames/s on llvmpipe (LLVM 19.1.7, 128 bits); the display capture is 1280x720 and shows its frame",
-        "OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1; frame time p99 668.7 ms",
-        "graphics provider: emulated"
+        "OpenGL ES at 1280x720: 43.0 frames/s on virgl (ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070/P...); the display capture is 1280x720 and shows its frame",
+        "OpenGL ES 3.1 Mesa 25.0.7-2+deb13u1; frame time p99 164.0 ms",
+        "graphics provider: host"
       ],
-      "checked_at": "2026-11-17T02:59:12Z",
+      "checked_at": "2026-11-28T23:09:32Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "vulkan-vm-arm32": {
       "status": "fail",
       "task": "4.1",
       "description": "a Vulkan workload renders in an ARM32 VM",
       "details": [
-        "Vulkan is unavailable: the vulkan test ended with status 134: malloc(): invalid size (unsorted) "
+        "the arm32 target image has no Vulkan: Mesa's Vulkan renderer for the CPU (lavapipe 25.0.7) corrupts its memory on 32-bit ARM, and the virtual GPU's Vulkan needs a 64-bit target"
       ],
-      "checked_at": "2026-11-17T02:59:13Z",
+      "checked_at": "2026-11-28T23:09:38Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "flutter-vm-arm32": {
       "status": "fail",
@@ -540,46 +543,46 @@
       "details": [
         "the arm32 target image has no Flutter workload: the Flutter SDK (3.47.9) builds Linux applications for x86_64 and arm64 only"
       ],
-      "checked_at": "2026-11-17T02:59:13Z",
+      "checked_at": "2026-11-28T23:09:44Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "resolution-vm-arm32": {
       "status": "pass",
       "task": "4.3",
       "description": "720p, 1080p and 4K are rendered and displayed in an ARM32 VM",
       "details": [
-        "Wayland at 1280x720: 83.6 frames/s on cpu; the display capture is 1280x720 and shows its frame",
-        "OpenGL ES at 1280x720: 1.5 frames/s on llvmpipe (LLVM 19.1.7, 128 bits); the display capture is 1280x720 and shows its frame",
-        "Wayland at 1920x1080: 13.0 frames/s on cpu; the display capture is 1920x1080 and shows its frame",
-        "OpenGL ES at 1920x1080: 0.7 frames/s on llvmpipe (LLVM 19.1.7, 128 bits); the display capture is 1920x1080 and shows its frame",
+        "Wayland at 1280x720: 78.0 frames/s on cpu; the display capture is 1280x720 and shows its frame",
+        "OpenGL ES at 1280x720: 43.0 frames/s on virgl (ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070/P...); the display capture is 1280x720 and shows its frame",
+        "Wayland at 1920x1080: 9.0 frames/s on cpu; the display capture is 1920x1080 and shows its frame",
+        "OpenGL ES at 1920x1080: 32.8 frames/s on virgl (ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070/P...); the display capture is 1920x1080 and shows its frame",
         "Wayland at 3840x2160: 0.6 frames/s on cpu; the display capture is 3840x2160 and shows its frame",
-        "OpenGL ES at 3840x2160: 0.2 frames/s on llvmpipe (LLVM 19.1.7, 128 bits); the display capture is 3840x2160 and shows its frame",
+        "OpenGL ES at 3840x2160: 1.7 frames/s on virgl (ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070/P...); the display capture is 3840x2160 and shows its frame",
         "not covered, because unavailable in this mode: Vulkan, Flutter"
       ],
-      "checked_at": "2026-11-17T03:12:13Z",
-      "seconds": 221.8,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "checked_at": "2026-11-28T23:21:05Z",
+      "seconds": 188.0,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "audio-host-vm": {
       "status": "pass",
       "task": "5.3",
       "description": "decoded audio is played through the host OS, from a host-native VM",
       "details": [
-        "MP2: played on the target in 6.0 s; its 440 Hz tone reached the host-side process and was recorded at the host's audio output",
+        "MP2: played on the target in 6.1 s; its 440 Hz tone reached the host-side process and was recorded at the host's audio output",
         "AC-3: played on the target in 5.9 s; its 660 Hz tone reached the host-side process and was recorded at the host's audio output",
         "AAC: played on the target in 5.9 s; its 880 Hz tone reached the host-side process and was recorded at the host's audio output",
         "HE-AAC: played on the target in 5.9, 5.9 s; its 1100 Hz tone reached the host-side process and was recorded at the host's audio output",
         "path: target ALSA device (kernel:virtio-snd - VirtIO SoundCard) -> the emulated sound card's backend, through a named pipe -> the host's player program (emu-winmm)",
-        "host output device: Hovedtelefoner (Astro A50 Game), at volume 0; it played for 32.1 s by its own clock, 14.4 s of that the target's sound",
+        "host output device: Hovedtelefoner (Astro A50 Game), at volume 0; it played for 32.2 s by its own clock, 14.4 s of that the target's sound",
         "the host's audio server reported the player process as playing on: Hovedtelefoner (Astro A50 Game)"
       ],
-      "checked_at": "2026-11-17T03:37:18Z",
-      "seconds": 42.4,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "checked_at": "2026-11-28T23:43:42Z",
+      "seconds": 44.1,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "audio-mute-vm": {
       "status": "pass",
@@ -590,10 +593,10 @@
         "recorded at the host's audio output: the tone, 2.1 s of silence, the tone again",
         "host output device: Hovedtelefoner (Astro A50 Game), at volume 0; it played for 10.4 s by its own clock, 6.9 s of that the target's sound"
       ],
-      "checked_at": "2026-11-17T03:41:48Z",
-      "seconds": 20.5,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "checked_at": "2026-11-28T23:48:41Z",
+      "seconds": 23.5,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "media-input-container": {
       "status": "pass",
@@ -605,28 +608,28 @@
         "MSE-style fragments accepted: MPEG-2 from 11 fragments appended to the decoder (3255220 bytes), AVC from 5 fragments appended to the decoder (1656736 bytes), HEVC from 5 fragments appended to the decoder (1148951 bytes)",
         "audio-only streams accepted in MP2TS and in MP4"
       ],
-      "checked_at": "2026-11-17T03:12:52Z",
-      "seconds": 39.8,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "checked_at": "2026-11-28T23:21:48Z",
+      "seconds": 41.7,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "media-codecs-container": {
       "status": "pass",
       "task": "5.2",
       "description": "MPEG-2, AVC, HEVC, MP2, AC-3, AAC and HE-AAC are decoded in container mode",
       "details": [
-        "MPEG-2 video: 125 frames of 1280x720 decoded at 100.3, 100.9, 103.5 x realtime (MP2TS, MP4, MSE-style fragments; FFmpeg 7.1.5-0+deb13u1)",
-        "AVC video: 125 frames of 1280x720 decoded at 58.8, 60.6, 59.9 x realtime (MP2TS, MP4, MSE-style fragments; FFmpeg 7.1.5-0+deb13u1)",
-        "HEVC video: 125 frames of 1280x720 decoded at 39.1, 39.4, 39.0 x realtime (MP2TS, MP4, MSE-style fragments; FFmpeg 7.1.5-0+deb13u1)",
-        "MP2 audio: decoded at 503 x realtime",
-        "AC-3 audio: decoded at 787 x realtime",
-        "AAC audio: decoded at 768 x realtime",
-        "HE-AAC audio: decoded at 576, 562 x realtime"
+        "MPEG-2 video: 125 frames of 1280x720 decoded at 99.8, 100.5, 102.0 x realtime (MP2TS, MP4, MSE-style fragments; FFmpeg 7.1.5-0+deb13u1)",
+        "AVC video: 125 frames of 1280x720 decoded at 59.6, 59.5, 59.4 x realtime (MP2TS, MP4, MSE-style fragments; FFmpeg 7.1.5-0+deb13u1)",
+        "HEVC video: 125 frames of 1280x720 decoded at 39.2, 38.9, 39.0 x realtime (MP2TS, MP4, MSE-style fragments; FFmpeg 7.1.5-0+deb13u1)",
+        "MP2 audio: decoded at 501 x realtime",
+        "AC-3 audio: decoded at 781 x realtime",
+        "AAC audio: decoded at 759 x realtime",
+        "HE-AAC audio: decoded at 569, 554 x realtime"
       ],
-      "checked_at": "2026-11-17T03:12:53Z",
+      "checked_at": "2026-11-28T23:21:50Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "media-input-vm": {
       "status": "pass",
@@ -638,28 +641,28 @@
         "MSE-style fragments accepted: MPEG-2 from 11 fragments appended to the decoder (3255220 bytes), AVC from 5 fragments appended to the decoder (1656736 bytes), HEVC from 5 fragments appended to the decoder (1148951 bytes)",
         "audio-only streams accepted in MP2TS and in MP4"
       ],
-      "checked_at": "2026-11-17T03:13:31Z",
-      "seconds": 38.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "checked_at": "2026-11-28T23:22:32Z",
+      "seconds": 41.4,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "media-codecs-vm": {
       "status": "pass",
       "task": "5.2",
       "description": "MPEG-2, AVC, HEVC, MP2, AC-3, AAC and HE-AAC are decoded in a host-native VM",
       "details": [
-        "MPEG-2 video: 125 frames of 1280x720 decoded at 79.3, 95.7, 94.8 x realtime (MP2TS, MP4, MSE-style fragments; FFmpeg 7.1.5-0+deb13u1)",
-        "AVC video: 125 frames of 1280x720 decoded at 38.4, 45.9, 44.9 x realtime (MP2TS, MP4, MSE-style fragments; FFmpeg 7.1.5-0+deb13u1)",
-        "HEVC video: 125 frames of 1280x720 decoded at 33.6, 33.7, 34.2 x realtime (MP2TS, MP4, MSE-style fragments; FFmpeg 7.1.5-0+deb13u1)",
-        "MP2 audio: decoded at 418 x realtime",
-        "AC-3 audio: decoded at 733 x realtime",
-        "AAC audio: decoded at 561 x realtime",
-        "HE-AAC audio: decoded at 519, 542 x realtime"
+        "MPEG-2 video: 125 frames of 1280x720 decoded at 80.4, 98.7, 94.8 x realtime (MP2TS, MP4, MSE-style fragments; FFmpeg 7.1.5-0+deb13u1)",
+        "AVC video: 125 frames of 1280x720 decoded at 41.2, 43.9, 44.0 x realtime (MP2TS, MP4, MSE-style fragments; FFmpeg 7.1.5-0+deb13u1)",
+        "HEVC video: 125 frames of 1280x720 decoded at 32.9, 32.6, 32.6 x realtime (MP2TS, MP4, MSE-style fragments; FFmpeg 7.1.5-0+deb13u1)",
+        "MP2 audio: decoded at 469 x realtime",
+        "AC-3 audio: decoded at 786 x realtime",
+        "AAC audio: decoded at 587 x realtime",
+        "HE-AAC audio: decoded at 539, 531 x realtime"
       ],
-      "checked_at": "2026-11-17T03:13:31Z",
+      "checked_at": "2026-11-28T23:22:34Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "video-wayland-container": {
       "status": "pass",
@@ -671,10 +674,10 @@
         "HEVC from MSE-style fragments: played on cpu, 0 of 125 frames dropped; a capture of the display shows the video",
         "graphics provider: emulated; sound: the target's audio device"
       ],
-      "checked_at": "2026-11-17T03:20:20Z",
-      "seconds": 136.7,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "checked_at": "2026-11-28T23:29:54Z",
+      "seconds": 140.8,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "video-wayland-vm": {
       "status": "pass",
@@ -684,12 +687,12 @@
         "MPEG-2 from MP2TS: played on cpu, 0 of 125 frames dropped; a capture of the display shows the video",
         "AVC from MP4: played on cpu, 0 of 125 frames dropped; a capture of the display shows the video",
         "HEVC from MSE-style fragments: played on cpu, 0 of 125 frames dropped; a capture of the display shows the video",
-        "graphics provider: emulated; sound: the target's audio device"
+        "graphics provider: host; sound: the target's audio device"
       ],
-      "checked_at": "2026-11-17T03:22:29Z",
-      "seconds": 128.3,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "checked_at": "2026-11-28T23:32:07Z",
+      "seconds": 130.9,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "video-gles-container": {
       "status": "pass",
@@ -701,25 +704,25 @@
         "HEVC from MSE-style fragments: played on llvmpipe (LLVM 19.1.7, 256 bits), 0 of 125 frames dropped; a capture of the display shows the video",
         "graphics provider: emulated; sound: the target's audio device"
       ],
-      "checked_at": "2026-11-17T03:36:06Z",
+      "checked_at": "2026-11-28T23:42:08Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "video-gles-vm": {
       "status": "pass",
       "task": "5.3",
       "description": "decoded video is rendered through OpenGL ES in a host-native VM",
       "details": [
-        "MPEG-2 from MP2TS: played on llvmpipe (LLVM 19.1.7, 256 bits), 0 of 125 frames dropped; a capture of the display shows the video",
-        "AVC from MP4: played on llvmpipe (LLVM 19.1.7, 256 bits), 0 of 125 frames dropped; a capture of the display shows the video",
-        "HEVC from MSE-style fragments: played on llvmpipe (LLVM 19.1.7, 256 bits), 0 of 125 frames dropped; a capture of the display shows the video",
-        "graphics provider: emulated; sound: the target's audio device"
+        "MPEG-2 from MP2TS: played on virgl (ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070/P...), 0 of 125 frames dropped; a capture of the display shows the video",
+        "AVC from MP4: played on virgl (ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070/P...), 0 of 125 frames dropped; a capture of the display shows the video",
+        "HEVC from MSE-style fragments: played on virgl (ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070/P...), 0 of 125 frames dropped; a capture of the display shows the video",
+        "graphics provider: host; sound: the target's audio device"
       ],
-      "checked_at": "2026-11-17T03:36:06Z",
+      "checked_at": "2026-11-28T23:42:09Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "video-vulkan-container": {
       "status": "pass",
@@ -731,10 +734,10 @@
         "HEVC from MSE-style fragments: played on llvmpipe (LLVM 19.1.7, 256 bits), 0 of 125 frames dropped; a capture of the display shows the video",
         "graphics provider: emulated; sound: the target's audio device"
       ],
-      "checked_at": "2026-11-17T03:36:06Z",
+      "checked_at": "2026-11-28T23:42:13Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "video-vulkan-vm": {
       "status": "pass",
@@ -744,42 +747,42 @@
         "MPEG-2 from MP2TS: played on llvmpipe (LLVM 19.1.7, 256 bits), 0 of 125 frames dropped; a capture of the display shows the video",
         "AVC from MP4: played on llvmpipe (LLVM 19.1.7, 256 bits), 0 of 125 frames dropped; a capture of the display shows the video",
         "HEVC from MSE-style fragments: played on llvmpipe (LLVM 19.1.7, 256 bits), 0 of 125 frames dropped; a capture of the display shows the video",
-        "graphics provider: emulated; sound: the target's audio device"
+        "graphics provider: host; sound: the target's audio device"
       ],
-      "checked_at": "2026-11-17T03:36:06Z",
+      "checked_at": "2026-11-28T23:42:15Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "video-flutter-container": {
       "status": "pass",
       "task": "5.3",
       "description": "decoded video is rendered through Flutter in container mode",
       "details": [
-        "MPEG-2 from MP2TS: played on llvmpipe (LLVM 19.1.7, 256 bits), 89 of 125 frames dropped; a capture of the display shows the video",
-        "AVC from MP4: played on llvmpipe (LLVM 19.1.7, 256 bits), 84 of 125 frames dropped; a capture of the display shows the video",
-        "HEVC from MSE-style fragments: played on llvmpipe (LLVM 19.1.7, 256 bits), 82 of 125 frames dropped; a capture of the display shows the video",
+        "MPEG-2 from MP2TS: played on llvmpipe (LLVM 19.1.7, 256 bits), 93 of 125 frames dropped; a capture of the display shows the video",
+        "AVC from MP4: played on llvmpipe (LLVM 19.1.7, 256 bits), 85 of 125 frames dropped; a capture of the display shows the video",
+        "HEVC from MSE-style fragments: played on llvmpipe (LLVM 19.1.7, 256 bits), 83 of 125 frames dropped; a capture of the display shows the video",
         "graphics provider: emulated; sound: the target's audio device"
       ],
-      "checked_at": "2026-11-17T03:36:06Z",
+      "checked_at": "2026-11-28T23:42:19Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "video-flutter-vm": {
       "status": "pass",
       "task": "5.3",
       "description": "decoded video is rendered through Flutter in a host-native VM",
       "details": [
-        "MPEG-2 from MP2TS: played on llvmpipe (LLVM 19.1.7, 256 bits), 90 of 125 frames dropped; a capture of the display shows the video",
-        "AVC from MP4: played on llvmpipe (LLVM 19.1.7, 256 bits), 86 of 125 frames dropped; a capture of the display shows the video",
-        "HEVC from MSE-style fragments: played on llvmpipe (LLVM 19.1.7, 256 bits), 84 of 125 frames dropped; a capture of the display shows the video",
-        "graphics provider: emulated; sound: the target's audio device"
+        "MPEG-2 from MP2TS: played on virgl (ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070/P...), 76 of 125 frames dropped; a capture of the display shows the video",
+        "AVC from MP4: played on virgl (ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070/P...), 83 of 125 frames dropped; a capture of the display shows the video",
+        "HEVC from MSE-style fragments: played on virgl (ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070/P...), 82 of 125 frames dropped; a capture of the display shows the video",
+        "graphics provider: host; sound: the target's audio device"
       ],
-      "checked_at": "2026-11-17T03:36:07Z",
+      "checked_at": "2026-11-28T23:42:21Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "audio-host-container": {
       "status": "pass",
@@ -790,14 +793,14 @@
         "AC-3: played on the target in 3.1 s; its 660 Hz tone reached the host-side process and was recorded at the host's audio output",
         "AAC: played on the target in 3.1 s; its 880 Hz tone reached the host-side process and was recorded at the host's audio output",
         "HE-AAC: played on the target in 3.1, 3.1 s; its 1100 Hz tone reached the host-side process and was recorded at the host's audio output",
-        "path: target ALSA device (host:host.containers.internal:36773) -> the target's shim device, over TCP -> the host's player program (emu-winmm)",
-        "host output device: Hovedtelefoner (Astro A50 Game), at volume 0; it played for 18.5 s by its own clock, 15.0 s of that the target's sound",
+        "path: target ALSA device (host:host.containers.internal:39021) -> the target's shim device, over TCP -> the host's player program (emu-winmm)",
+        "host output device: Hovedtelefoner (Astro A50 Game), at volume 0; it played for 18.6 s by its own clock, 15.0 s of that the target's sound",
         "the host's audio server reported the player process as playing on: Hovedtelefoner (Astro A50 Game)"
       ],
-      "checked_at": "2026-11-17T03:36:36Z",
-      "seconds": 28.8,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "checked_at": "2026-11-28T23:42:56Z",
+      "seconds": 29.6,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "audio-mute-container": {
       "status": "pass",
@@ -806,12 +809,12 @@
       "details": [
         "while the target played a 880 Hz tone for 7.0 s, the sound sent to the host was: sound for 1.6 s, silent for 2.0 s, sound for 3.4 s",
         "recorded at the host's audio output: the tone, 2.2 s of silence, the tone again",
-        "host output device: Hovedtelefoner (Astro A50 Game), at volume 0; it played for 8.1 s by its own clock, 7.0 s of that the target's sound"
+        "host output device: Hovedtelefoner (Astro A50 Game), at volume 0; it played for 8.2 s by its own clock, 7.0 s of that the target's sound"
       ],
-      "checked_at": "2026-11-17T03:41:09Z",
-      "seconds": 17.3,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "checked_at": "2026-11-28T23:47:54Z",
+      "seconds": 19.7,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "audio-strategies-container": {
       "status": "pass",
@@ -821,10 +824,10 @@
         "emulated: 2 s of sound played in 2.1 s on model:emu-sndcard-1 (48 kHz stereo, plays to nowhere); no host-side process ran",
         "mocked: 2 s of sound played in 2.1 s on mock:discard; no host-side process ran"
       ],
-      "checked_at": "2026-11-17T03:41:27Z",
-      "seconds": 18.7,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "checked_at": "2026-11-28T23:48:16Z",
+      "seconds": 20.9,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "audio-strategies-vm": {
       "status": "pass",
@@ -832,12 +835,12 @@
       "description": "the emulated and mocked audio devices in VM mode",
       "details": [
         "emulated: 2 s of sound played in 4.9 s on kernel:virtio-snd - VirtIO SoundCard; no host-side process ran",
-        "mocked: 2 s of sound played in 2.2 s on mock:discard; no host-side process ran"
+        "mocked: 2 s of sound played in 2.1 s on mock:discard; no host-side process ran"
       ],
-      "checked_at": "2026-11-17T03:42:17Z",
-      "seconds": 28.5,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "checked_at": "2026-11-28T23:49:21Z",
+      "seconds": 38.4,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "media-input-vm-arm64": {
       "status": "pass",
@@ -849,28 +852,28 @@
         "MSE-style fragments accepted: MPEG-2 from 11 fragments appended to the decoder (3255220 bytes), AVC from 5 fragments appended to the decoder (1656736 bytes), HEVC from 5 fragments appended to the decoder (1148951 bytes)",
         "audio-only streams accepted in MP2TS and in MP4"
       ],
-      "checked_at": "2026-11-17T03:15:33Z",
-      "seconds": 122.3,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "checked_at": "2026-11-28T23:24:49Z",
+      "seconds": 134.0,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "media-codecs-vm-arm64": {
       "status": "pass",
       "task": "5.2",
       "description": "MPEG-2, AVC, HEVC, MP2, AC-3, AAC and HE-AAC are decoded in an ARM64 VM",
       "details": [
-        "MPEG-2 video: 125 frames of 1280x720 decoded at 6.7, 6.8, 6.8 x realtime (MP2TS, MP4, MSE-style fragments; FFmpeg 7.1.5-0+deb13u1)",
-        "AVC video: 125 frames of 1280x720 decoded at 2.4, 2.4, 2.4 x realtime (MP2TS, MP4, MSE-style fragments; FFmpeg 7.1.5-0+deb13u1)",
-        "HEVC video: 125 frames of 1280x720 decoded at 2.0, 2.0, 2.1 x realtime (MP2TS, MP4, MSE-style fragments; FFmpeg 7.1.5-0+deb13u1)",
-        "MP2 audio: decoded at 43 x realtime",
+        "MPEG-2 video: 125 frames of 1280x720 decoded at 6.5, 6.7, 6.3 x realtime (MP2TS, MP4, MSE-style fragments; FFmpeg 7.1.5-0+deb13u1)",
+        "AVC video: 125 frames of 1280x720 decoded at 2.2, 2.4, 2.3 x realtime (MP2TS, MP4, MSE-style fragments; FFmpeg 7.1.5-0+deb13u1)",
+        "HEVC video: 125 frames of 1280x720 decoded at 2.0, 1.9, 2.0 x realtime (MP2TS, MP4, MSE-style fragments; FFmpeg 7.1.5-0+deb13u1)",
+        "MP2 audio: decoded at 41 x realtime",
         "AC-3 audio: decoded at 32 x realtime",
-        "AAC audio: decoded at 27 x realtime",
+        "AAC audio: decoded at 26 x realtime",
         "HE-AAC audio: decoded at 13, 13 x realtime"
       ],
-      "checked_at": "2026-11-17T03:15:33Z",
+      "checked_at": "2026-11-28T23:24:51Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "media-input-vm-arm32": {
       "status": "pass",
@@ -882,130 +885,130 @@
         "MSE-style fragments accepted: MPEG-2 from 11 fragments appended to the decoder (3255220 bytes), AVC from 5 fragments appended to the decoder (1656736 bytes), HEVC from 5 fragments appended to the decoder (1148951 bytes)",
         "audio-only streams accepted in MP2TS and in MP4"
       ],
-      "checked_at": "2026-11-17T03:18:04Z",
-      "seconds": 150.3,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "checked_at": "2026-11-28T23:27:30Z",
+      "seconds": 157.9,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "media-codecs-vm-arm32": {
       "status": "pass",
       "task": "5.2",
       "description": "MPEG-2, AVC, HEVC, MP2, AC-3, AAC and HE-AAC are decoded in an ARM32 VM",
       "details": [
-        "MPEG-2 video: 125 frames of 1280x720 decoded at 4.3, 4.7, 4.5 x realtime (MP2TS, MP4, MSE-style fragments; FFmpeg 7.1.5-0+deb13u1)",
+        "MPEG-2 video: 125 frames of 1280x720 decoded at 4.2, 4.5, 4.3 x realtime (MP2TS, MP4, MSE-style fragments; FFmpeg 7.1.5-0+deb13u1)",
         "AVC video: 125 frames of 1280x720 decoded at 1.6, 1.6, 1.6 x realtime (MP2TS, MP4, MSE-style fragments; FFmpeg 7.1.5-0+deb13u1)",
-        "HEVC video: 125 frames of 1280x720 decoded at 1.3, 1.3, 1.4 x realtime (MP2TS, MP4, MSE-style fragments; FFmpeg 7.1.5-0+deb13u1)",
-        "MP2 audio: decoded at 34 x realtime",
-        "AC-3 audio: decoded at 32 x realtime",
-        "AAC audio: decoded at 28 x realtime",
+        "HEVC video: 125 frames of 1280x720 decoded at 1.3, 1.3, 1.3 x realtime (MP2TS, MP4, MSE-style fragments; FFmpeg 7.1.5-0+deb13u1)",
+        "MP2 audio: decoded at 36 x realtime",
+        "AC-3 audio: decoded at 30 x realtime",
+        "AAC audio: decoded at 27 x realtime",
         "HE-AAC audio: decoded at 13, 13 x realtime"
       ],
-      "checked_at": "2026-11-17T03:18:04Z",
+      "checked_at": "2026-11-28T23:27:32Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "video-wayland-vm-arm64": {
       "status": "pass",
       "task": "5.3",
       "description": "decoded video is rendered through Wayland in an ARM64 VM",
       "details": [
-        "MPEG-2 from MP2TS: played on cpu, 76 of 125 frames dropped; a capture of the display shows the video",
-        "AVC from MP4: played on cpu, 90 of 125 frames dropped; a capture of the display shows the video",
+        "MPEG-2 from MP2TS: played on cpu, 77 of 125 frames dropped; a capture of the display shows the video",
+        "AVC from MP4: played on cpu, 89 of 125 frames dropped; a capture of the display shows the video",
         "HEVC from MSE-style fragments: played on cpu, 88 of 125 frames dropped; a capture of the display shows the video",
-        "graphics provider: emulated; sound: the target's audio device"
+        "graphics provider: host; sound: the target's audio device"
       ],
-      "checked_at": "2026-11-17T03:28:37Z",
-      "seconds": 368.6,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "checked_at": "2026-11-28T23:37:51Z",
+      "seconds": 341.9,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "video-wayland-vm-arm32": {
       "status": "pass",
       "task": "5.3",
       "description": "decoded video is rendered through Wayland in an ARM32 VM",
       "details": [
-        "MPEG-2 from MP2TS: played on cpu, 104 of 125 frames dropped; a capture of the display shows the video",
-        "AVC from MP4: played on cpu, 99 of 125 frames dropped; a capture of the display shows the video (the display service ended during the first attempt and was started again)",
-        "HEVC from MSE-style fragments: played on cpu, 90 of 125 frames dropped; a capture of the display shows the video (the display service ended during the first attempt and was started again)",
-        "graphics provider: emulated; sound: the target's audio device"
+        "MPEG-2 from MP2TS: played on cpu, 106 of 125 frames dropped; a capture of the display shows the video",
+        "AVC from MP4: played on cpu, 92 of 125 frames dropped; a capture of the display shows the video (the display service ended during the first attempt and was started again)",
+        "HEVC from MSE-style fragments: played on cpu, 90 of 125 frames dropped; a capture of the display shows the video",
+        "graphics provider: host; sound: the target's audio device"
       ],
-      "checked_at": "2026-11-17T03:36:06Z",
-      "seconds": 448.2,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "checked_at": "2026-11-28T23:42:06Z",
+      "seconds": 253.3,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "video-gles-vm-arm64": {
       "status": "pass",
       "task": "5.3",
       "description": "decoded video is rendered through OpenGL ES in an ARM64 VM",
       "details": [
-        "MPEG-2 from MP2TS: played on llvmpipe (LLVM 19.1.7, 128 bits), 108 of 125 frames dropped; a capture of the display shows the video",
-        "AVC from MP4: played on llvmpipe (LLVM 19.1.7, 128 bits), 90 of 125 frames dropped; a capture of the display shows the video",
-        "HEVC from MSE-style fragments: played on llvmpipe (LLVM 19.1.7, 128 bits), 93 of 125 frames dropped; a capture of the display shows the video",
-        "graphics provider: emulated; sound: the target's audio device"
+        "MPEG-2 from MP2TS: played on virgl (ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070/P...), 0 of 125 frames dropped; a capture of the display shows the video",
+        "AVC from MP4: played on virgl (ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070/P...), 0 of 125 frames dropped; a capture of the display shows the video",
+        "HEVC from MSE-style fragments: played on virgl (ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070/P...), 0 of 125 frames dropped; a capture of the display shows the video",
+        "graphics provider: host; sound: the target's audio device"
       ],
-      "checked_at": "2026-11-17T03:36:06Z",
+      "checked_at": "2026-11-28T23:42:11Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "video-gles-vm-arm32": {
       "status": "pass",
       "task": "5.3",
       "description": "decoded video is rendered through OpenGL ES in an ARM32 VM",
       "details": [
-        "MPEG-2 from MP2TS: played on llvmpipe (LLVM 19.1.7, 128 bits), 74 of 125 frames dropped; a capture of the display shows the video",
-        "AVC from MP4: played on llvmpipe (LLVM 19.1.7, 128 bits), 69 of 125 frames dropped; a capture of the display shows the video (the display service ended during the first attempt and was started again)",
-        "HEVC from MSE-style fragments: played on llvmpipe (LLVM 19.1.7, 128 bits), 70 of 125 frames dropped; a capture of the display shows the video (the display service ended during the first attempt and was started again)",
-        "graphics provider: emulated; sound: the target's audio device"
+        "MPEG-2 from MP2TS: played on virgl (ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070/P...), 2 of 125 frames dropped; a capture of the display shows the video (the display service ended during the first attempt and was started again)",
+        "AVC from MP4: played on virgl (ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070/P...), 2 of 125 frames dropped; a capture of the display shows the video",
+        "HEVC from MSE-style fragments: played on virgl (ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070/P...), 5 of 125 frames dropped; a capture of the display shows the video (the display service ended during the first attempt and was started again)",
+        "graphics provider: host; sound: the target's audio device"
       ],
-      "checked_at": "2026-11-17T03:36:06Z",
+      "checked_at": "2026-11-28T23:42:12Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "video-vulkan-vm-arm64": {
       "status": "pass",
       "task": "5.3",
       "description": "decoded video is rendered through Vulkan in an ARM64 VM",
       "details": [
-        "MPEG-2 from MP2TS: played on llvmpipe (LLVM 19.1.7, 128 bits), 111 of 125 frames dropped; a capture of the display shows the video",
-        "AVC from MP4: played on llvmpipe (LLVM 19.1.7, 128 bits), 85 of 125 frames dropped; a capture of the display shows the video",
-        "HEVC from MSE-style fragments: played on llvmpipe (LLVM 19.1.7, 128 bits), 82 of 125 frames dropped; a capture of the display shows the video",
-        "graphics provider: emulated; sound: the target's audio device"
+        "MPEG-2 from MP2TS: played on llvmpipe (LLVM 19.1.7, 128 bits), 109 of 125 frames dropped; a capture of the display shows the video",
+        "AVC from MP4: played on llvmpipe (LLVM 19.1.7, 128 bits), 91 of 125 frames dropped; a capture of the display shows the video",
+        "HEVC from MSE-style fragments: played on llvmpipe (LLVM 19.1.7, 128 bits), 85 of 125 frames dropped; a capture of the display shows the video",
+        "graphics provider: host; sound: the target's audio device"
       ],
-      "checked_at": "2026-11-17T03:36:06Z",
+      "checked_at": "2026-11-28T23:42:16Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "video-vulkan-vm-arm32": {
       "status": "fail",
       "task": "5.3",
       "description": "decoded video is rendered through Vulkan in an ARM32 VM",
       "details": [
-        "mpeg2-mp2ts/vulkan was not played: the player closed its control connection"
+        "the arm32 target image has no Vulkan: Mesa's Vulkan renderer for the CPU (lavapipe 25.0.7) corrupts its memory on 32-bit ARM, and the virtual GPU's Vulkan needs a 64-bit target"
       ],
-      "checked_at": "2026-11-17T03:36:06Z",
+      "checked_at": "2026-11-28T23:42:18Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "video-flutter-vm-arm64": {
       "status": "pass",
       "task": "5.3",
       "description": "decoded video is rendered through Flutter in an ARM64 VM",
       "details": [
-        "MPEG-2 from MP2TS: played on llvmpipe (LLVM 19.1.7, 128 bits), 122 of 125 frames dropped; a capture of the display shows the video",
-        "AVC from MP4: played on llvmpipe (LLVM 19.1.7, 128 bits), 115 of 125 frames dropped; a capture of the display shows the video",
-        "HEVC from MSE-style fragments: played on llvmpipe (LLVM 19.1.7, 128 bits), 114 of 125 frames dropped; a capture of the display shows the video",
-        "graphics provider: emulated; sound: the target's audio device"
+        "MPEG-2 from MP2TS: played on virgl (ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070/P...), 51 of 125 frames dropped; a capture of the display shows the video",
+        "AVC from MP4: played on virgl (ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070/P...), 52 of 125 frames dropped; a capture of the display shows the video",
+        "HEVC from MSE-style fragments: played on virgl (ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070/P...), 49 of 125 frames dropped; a capture of the display shows the video",
+        "graphics provider: host; sound: the target's audio device"
       ],
-      "checked_at": "2026-11-17T03:36:07Z",
+      "checked_at": "2026-11-28T23:42:22Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "video-flutter-vm-arm32": {
       "status": "fail",
@@ -1014,116 +1017,116 @@
       "details": [
         "the arm32 target image has no Flutter application: the Flutter SDK (3.47.9) builds Linux applications for x86_64 and arm64 only"
       ],
-      "checked_at": "2026-11-17T03:36:07Z",
+      "checked_at": "2026-11-28T23:42:24Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "audio-host-vm-arm64": {
       "status": "pass",
       "task": "5.3",
       "description": "decoded audio is played through the host OS, from an ARM64 VM",
       "details": [
-        "MP2: played on the target in 9.3 s; its 440 Hz tone reached the host-side process and was recorded at the host's audio output",
-        "AC-3: played on the target in 9.0 s; its 660 Hz tone reached the host-side process and was recorded at the host's audio output",
-        "AAC: played on the target in 9.0 s; its 880 Hz tone reached the host-side process and was recorded at the host's audio output",
-        "HE-AAC: played on the target in 9.5, 9.2 s; its 1100 Hz tone reached the host-side process and was recorded at the host's audio output",
+        "MP2: played on the target in 9.6 s; its 440 Hz tone reached the host-side process and was recorded at the host's audio output",
+        "AC-3: played on the target in 9.2 s; its 660 Hz tone reached the host-side process and was recorded at the host's audio output",
+        "AAC: played on the target in 9.2 s; its 880 Hz tone reached the host-side process and was recorded at the host's audio output",
+        "HE-AAC: played on the target in 9.2, 9.2 s; its 1100 Hz tone reached the host-side process and was recorded at the host's audio output",
         "path: target ALSA device (kernel:virtio-snd - VirtIO SoundCard) -> the emulated sound card's backend, through a named pipe -> the host's player program (emu-winmm)",
-        "host output device: Hovedtelefoner (Astro A50 Game), at volume 0; it played for 45.3 s by its own clock, 14.4 s of that the target's sound",
+        "host output device: Hovedtelefoner (Astro A50 Game), at volume 0; it played for 45.7 s by its own clock, 14.4 s of that the target's sound",
         "the host's audio server reported the player process as playing on: Hovedtelefoner (Astro A50 Game)"
       ],
-      "checked_at": "2026-11-17T03:38:42Z",
-      "seconds": 84.1,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "checked_at": "2026-11-28T23:45:15Z",
+      "seconds": 91.6,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "audio-host-vm-arm32": {
       "status": "pass",
       "task": "5.3",
       "description": "decoded audio is played through the host OS, from an ARM32 VM",
       "details": [
-        "MP2: played on the target in 9.3 s; its 440 Hz tone reached the host-side process and was recorded at the host's audio output",
-        "AC-3: played on the target in 8.7 s; its 660 Hz tone reached the host-side process and was recorded at the host's audio output",
+        "MP2: played on the target in 9.2 s; its 440 Hz tone reached the host-side process and was recorded at the host's audio output",
+        "AC-3: played on the target in 9.0 s; its 660 Hz tone reached the host-side process and was recorded at the host's audio output",
         "AAC: played on the target in 8.7 s; its 880 Hz tone reached the host-side process and was recorded at the host's audio output",
         "HE-AAC: played on the target in 8.7, 8.7 s; its 1100 Hz tone reached the host-side process and was recorded at the host's audio output",
         "path: target ALSA device (kernel:virtio-snd - VirtIO SoundCard) -> the emulated sound card's backend, through a named pipe -> the host's player program (emu-winmm)",
-        "host output device: Hovedtelefoner (Astro A50 Game), at volume 0; it played for 43.7 s by its own clock, 14.4 s of that the target's sound",
+        "host output device: Hovedtelefoner (Astro A50 Game), at volume 0; it played for 44.0 s by its own clock, 14.4 s of that the target's sound",
         "the host's audio server reported the player process as playing on: Hovedtelefoner (Astro A50 Game)"
       ],
-      "checked_at": "2026-11-17T03:40:51Z",
-      "seconds": 129.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "checked_at": "2026-11-28T23:47:32Z",
+      "seconds": 135.8,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "web-launch-container": {
       "status": "pass",
       "task": "6.1",
       "description": "WPE WebKit launches in container mode",
       "details": [
-        "WPE WebKit 2.48.3 (Cog 0.18.4) started, loaded a page and ran its script in 4.7 s; a capture of the display shows the page, full screen at 1280x720",
+        "WPE WebKit 2.48.3 (Cog 0.18.4) started, loaded a page and ran its script in 5.2 s; a capture of the display shows the page, full screen at 1280x720",
         "Media Source Extensions: available; drawn on llvmpipe (LLVM 19.1.7, 256 bits)",
         "graphics provider: emulated"
       ],
-      "checked_at": "2026-11-17T03:42:33Z",
-      "seconds": 16.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "checked_at": "2026-11-28T23:50:29Z",
+      "seconds": 20.1,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "web-launch-vm": {
       "status": "pass",
       "task": "6.1",
       "description": "WPE WebKit launches in a host-native VM",
       "details": [
-        "WPE WebKit 2.48.3 (Cog 0.18.4) started, loaded a page and ran its script in 5.2 s; a capture of the display shows the page, full screen at 1280x720",
-        "Media Source Extensions: available; drawn on llvmpipe (LLVM 19.1.7, 256 bits)",
-        "graphics provider: emulated"
+        "WPE WebKit 2.48.3 (Cog 0.18.4) started, loaded a page and ran its script in 5.0 s; a capture of the display shows the page, full screen at 1280x720",
+        "Media Source Extensions: available; drawn on virgl (ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070/P...)",
+        "graphics provider: host"
       ],
-      "checked_at": "2026-11-17T03:42:49Z",
-      "seconds": 16.2,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "checked_at": "2026-11-28T23:50:50Z",
+      "seconds": 19.4,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "web-launch-vm-arm64": {
       "status": "pass",
       "task": "6.1",
       "description": "WPE WebKit launches in an ARM64 VM",
       "details": [
-        "WPE WebKit 2.48.3 (Cog 0.18.4) started, loaded a page and ran its script in 23.1 s; a capture of the display shows the page, full screen at 1280x720",
-        "Media Source Extensions: available; drawn on llvmpipe (LLVM 19.1.7, 128 bits)",
-        "graphics provider: emulated"
+        "WPE WebKit 2.48.3 (Cog 0.18.4) started, loaded a page and ran its script in 16.0 s; a capture of the display shows the page, full screen at 1280x720",
+        "Media Source Extensions: available; drawn on virgl (ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070/P...)",
+        "graphics provider: host"
       ],
-      "checked_at": "2026-11-17T03:43:49Z",
-      "seconds": 60.1,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "checked_at": "2026-11-28T23:51:55Z",
+      "seconds": 63.8,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "web-launch-vm-arm32": {
       "status": "pass",
       "task": "6.1",
       "description": "WPE WebKit launches in an ARM32 VM",
       "details": [
-        "WPE WebKit 2.48.3 (Cog 0.18.4) started, loaded a page and ran its script in 25.2 s; a capture of the display shows the page, full screen at 1280x720",
-        "Media Source Extensions: available; drawn on llvmpipe (LLVM 19.1.7, 128 bits)",
-        "graphics provider: emulated"
+        "WPE WebKit 2.48.3 (Cog 0.18.4) started, loaded a page and ran its script in 17.0 s; a capture of the display shows the page, full screen at 1280x720",
+        "Media Source Extensions: available; drawn on virgl (ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070/P...)",
+        "graphics provider: host"
       ],
-      "checked_at": "2026-11-17T03:45:34Z",
-      "seconds": 104.4,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "checked_at": "2026-11-28T23:53:40Z",
+      "seconds": 103.2,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "web-render-container": {
       "status": "pass",
       "task": "6.2",
       "description": "WPE WebKit renders the animated page in container mode",
       "details": [
-        "the animated page at 1280x720: 48.3 frames/s in WPE WebKit 2.48.3 (Cog 0.18.4) on llvmpipe (LLVM 19.1.7, 256 bits); a capture of the display shows it",
-        "time between frames p99 171.0 ms",
+        "the animated page at 1280x720: 48.0 frames/s in WPE WebKit 2.48.3 (Cog 0.18.4) on llvmpipe (LLVM 19.1.7, 256 bits); a capture of the display shows it",
+        "time between frames p99 174.0 ms",
         "graphics provider: emulated"
       ],
-      "checked_at": "2026-11-17T03:46:26Z",
-      "seconds": 52.4,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "checked_at": "2026-11-28T23:54:37Z",
+      "seconds": 55.8,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "web-mse-container": {
       "status": "pass",
@@ -1131,28 +1134,28 @@
       "description": "WPE WebKit plays the reference streams through MSE in container mode",
       "details": [
         "MPEG-2 through MSE: 11 fragments appended, 11 of 125 frames not shown (the browser counted 116 at its output and 2 dropped; the display showed something new 118 times), sound on; a capture of the display shows the video",
-        "AVC through MSE: 5 fragments appended, 7 of 125 frames not shown (the browser counted 119 at its output and 1 dropped; the display showed something new 121 times), sound on; a capture of the display shows the video",
-        "HEVC through MSE: 5 fragments appended, 12 of 125 frames not shown (the browser counted 115 at its output and 2 dropped; the display showed something new 117 times), sound on; a capture of the display shows the video",
+        "AVC through MSE: 5 fragments appended, 8 of 125 frames not shown (the browser counted 118 at its output and 1 dropped; the display showed something new 120 times), sound on; a capture of the display shows the video",
+        "HEVC through MSE: 5 fragments appended, 9 of 125 frames not shown (the browser counted 117 at its output and 1 dropped; the display showed something new 120 times), sound on; a capture of the display shows the video",
         "played by WPE WebKit 2.48.3 (Cog 0.18.4); graphics provider: emulated"
       ],
-      "checked_at": "2026-11-17T03:46:26Z",
+      "checked_at": "2026-11-28T23:54:39Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "web-render-vm": {
       "status": "pass",
       "task": "6.2",
       "description": "WPE WebKit renders the animated page in a host-native VM",
       "details": [
-        "the animated page at 1280x720: 38.9 frames/s in WPE WebKit 2.48.3 (Cog 0.18.4) on llvmpipe (LLVM 19.1.7, 256 bits); a capture of the display shows it",
-        "time between frames p99 298.0 ms",
-        "graphics provider: emulated"
+        "the animated page at 1280x720: 54.1 frames/s in WPE WebKit 2.48.3 (Cog 0.18.4) on virgl (ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070/P...); a capture of the display shows it",
+        "time between frames p99 96.0 ms",
+        "graphics provider: host"
       ],
-      "checked_at": "2026-11-17T03:47:19Z",
-      "seconds": 52.5,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "checked_at": "2026-11-28T23:55:38Z",
+      "seconds": 58.0,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "web-mse-vm": {
       "status": "pass",
@@ -1160,87 +1163,87 @@
       "description": "WPE WebKit plays the reference streams through MSE in a host-native VM",
       "details": [
         "MPEG-2 through MSE: 11 fragments appended, 0 of 125 frames not shown (the browser counted 125 at its output and 0 dropped; the display showed something new 127 times), sound on; a capture of the display shows the video",
-        "AVC through MSE: 5 fragments appended, 0 of 125 frames not shown (the browser counted 125 at its output and 0 dropped; the display showed something new 128 times), sound on; a capture of the display shows the video",
-        "HEVC through MSE: 5 fragments appended, 0 of 125 frames not shown (the browser counted 125 at its output and 0 dropped; the display showed something new 128 times), sound on; a capture of the display shows the video",
-        "played by WPE WebKit 2.48.3 (Cog 0.18.4); graphics provider: emulated"
+        "AVC through MSE: 5 fragments appended, 0 of 125 frames not shown (the browser counted 125 at its output and 0 dropped; the display showed something new 127 times), sound on; a capture of the display shows the video",
+        "HEVC through MSE: 5 fragments appended, 0 of 125 frames not shown (the browser counted 125 at its output and 0 dropped; the display showed something new 127 times), sound on; a capture of the display shows the video",
+        "played by WPE WebKit 2.48.3 (Cog 0.18.4); graphics provider: host"
       ],
-      "checked_at": "2026-11-17T03:47:19Z",
+      "checked_at": "2026-11-28T23:55:39Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "web-render-vm-arm64": {
       "status": "pass",
       "task": "6.2",
       "description": "WPE WebKit renders the animated page in an ARM64 VM",
       "details": [
-        "the animated page at 1280x720: 0.2 frames/s in WPE WebKit 2.48.3 (Cog 0.18.4) on llvmpipe (LLVM 19.1.7, 128 bits); a capture of the display shows it",
-        "time between frames p99 6025.0 ms",
-        "graphics provider: emulated"
+        "the animated page at 1280x720: 0.5 frames/s in WPE WebKit 2.48.3 (Cog 0.18.4) on virgl (ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070/P...); a capture of the display shows it",
+        "time between frames p99 2215.0 ms",
+        "graphics provider: host"
       ],
-      "checked_at": "2026-11-17T03:50:07Z",
-      "seconds": 168.3,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "checked_at": "2026-11-28T23:58:33Z",
+      "seconds": 172.3,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "web-mse-vm-arm64": {
       "status": "pass",
       "task": "6.2",
       "description": "WPE WebKit plays the reference streams through MSE in an ARM64 VM",
       "details": [
-        "MPEG-2 through MSE: 11 fragments appended, 118 of 125 frames not shown (the browser counted 118 at its output and 0 dropped; the display showed something new 7 times), sound on; a capture of the display shows the video",
-        "AVC through MSE: 5 fragments appended, 116 of 125 frames not shown (the browser counted 80 at its output and 0 dropped; the display showed something new 9 times), sound on; a capture of the display shows the video",
-        "HEVC through MSE: 5 fragments appended, 117 of 125 frames not shown (the browser counted 22 at its output and 6 dropped; the display showed something new 8 times), sound on; a capture of the display shows the video",
-        "played by WPE WebKit 2.48.3 (Cog 0.18.4); graphics provider: emulated"
+        "MPEG-2 through MSE: 11 fragments appended, 2 of 125 frames not shown (the browser counted 123 at its output and 0 dropped; the display showed something new 125 times), sound on; a capture of the display shows the video",
+        "AVC through MSE: 5 fragments appended, 4 of 125 frames not shown (the browser counted 121 at its output and 0 dropped; the display showed something new 122 times), sound on; a capture of the display shows the video",
+        "HEVC through MSE: 5 fragments appended, 13 of 125 frames not shown (the browser counted 112 at its output and 0 dropped; the display showed something new 115 times), sound on; a capture of the display shows the video",
+        "played by WPE WebKit 2.48.3 (Cog 0.18.4); graphics provider: host"
       ],
-      "checked_at": "2026-11-17T03:50:07Z",
+      "checked_at": "2026-11-28T23:58:35Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "web-render-vm-arm32": {
       "status": "pass",
       "task": "6.2",
       "description": "WPE WebKit renders the animated page in an ARM32 VM",
       "details": [
-        "the animated page at 1280x720: 0.1 frames/s in WPE WebKit 2.48.3 (Cog 0.18.4) on llvmpipe (LLVM 19.1.7, 128 bits); a capture of the display shows it",
-        "time between frames p99 11071.0 ms",
-        "graphics provider: emulated"
+        "the animated page at 1280x720: 0.1 frames/s in WPE WebKit 2.48.3 (Cog 0.18.4) on virgl (ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070/P...); a capture of the display shows it",
+        "time between frames p99 7049.0 ms",
+        "graphics provider: host"
       ],
-      "checked_at": "2026-11-17T04:58:08Z",
-      "seconds": 229.2,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "checked_at": "2026-11-29T00:02:23Z",
+      "seconds": 226.7,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "web-mse-vm-arm32": {
       "status": "pass",
       "task": "6.2",
       "description": "WPE WebKit plays the reference streams through MSE in an ARM32 VM",
       "details": [
-        "MPEG-2 through MSE: 11 fragments appended, 121 of 125 frames not shown (the browser counted 87 at its output and 0 dropped; the display showed something new 4 times), sound on; a capture of the display shows the video",
-        "AVC through MSE: 5 fragments appended, 125 of 125 frames not shown (the browser counted 6 at its output and 6 dropped; the display showed something new 6 times), sound on; a capture of the display shows the video",
-        "HEVC through MSE: 5 fragments appended, 122 of 125 frames not shown (the browser counted 5 at its output and 2 dropped; the display showed something new 7 times), sound on; a capture of the display shows the video",
-        "played by WPE WebKit 2.48.3 (Cog 0.18.4); graphics provider: emulated"
+        "MPEG-2 through MSE: 11 fragments appended, 25 of 125 frames not shown (the browser counted 100 at its output and 0 dropped; the display showed something new 101 times), sound on; a capture of the display shows the video",
+        "AVC through MSE: 5 fragments appended, 64 of 125 frames not shown (the browser counted 65 at its output and 4 dropped; the display showed something new 67 times), sound on; a capture of the display shows the video",
+        "HEVC through MSE: 5 fragments appended, 107 of 125 frames not shown (the browser counted 23 at its output and 5 dropped; the display showed something new 25 times), sound on; a capture of the display shows the video",
+        "played by WPE WebKit 2.48.3 (Cog 0.18.4); graphics provider: host"
       ],
-      "checked_at": "2026-11-17T03:53:59Z",
+      "checked_at": "2026-11-29T00:02:25Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "settings-window": {
       "status": "pass",
-      "task": "7.3",
-      "description": "the settings window offers every launcher setting and gives its arguments",
+      "task": "7.3, 9.2",
+      "description": "the settings window offers every launcher setting and gives its arguments and their command line",
       "details": [
-        "the window has a field for every argument of \"emu run\": arch, cpus, driver, emulator_arg, graphics, memory, mode, mute, option, rebuild, record, remote_control, repeat, resolution, screenshot, timeout, window_mode, workload, workload_args",
-        "mode, VM guest CPU (off in container mode), workload, window mode and the others set as a person would; Start gave: emu run --mode vm --arch arm64 --workload graphics-demo --cpus 2 --memory 1024 --resolution 4k --graphics emulated --fullscreen --remote-control window --mute --driver hwrng=mocked --option accel=tcg --option verbose-boot=yes --record --repeat 2 --timeout 120 -- --tests wayland --seconds 1",
-        "the launcher's own parser reads those arguments as what was set",
+        "the window has a field for every argument of \"emu run\": arch, cpus, driver, emulator_arg, graphics, memory, mode, mute, option, rebuild, record, redrat_device, redrat_profile, repeat, resolution, rootfs, screenshot, timeout, window_mode, workload, workload_args",
+        "mode, VM guest CPU (off in container mode), workload, window mode and the others set as a person would; Start gave: emu run --mode vm --arch arm64 --workload graphics-demo --cpus 2 --memory 1024 --resolution 4k --graphics emulated --fullscreen --mute --driver hwrng=mocked --option accel=tcg --option verbose-boot=yes --record --repeat 2 --timeout 120 -- --tests wayland --seconds 1",
+        "the launcher's own parser reads those arguments as what was set, and the command line the window shows is the one of those arguments; with nothing set it shows \"emu run\"",
         "unchanged, Start gives \"emu run\"; a timeout of \"soon\" is refused with the launcher's reason (Argument --timeout: invalid float value: 'soon'); closing the window starts nothing"
       ],
-      "checked_at": "2026-11-17T03:57:09Z",
-      "seconds": 8.1,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "checked_at": "2026-11-29T00:07:04Z",
+      "seconds": 6.6,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "settings-launch": {
       "status": "pass",
@@ -1251,10 +1254,10 @@
         "its results are those of the same arguments on the command line: [('hwrng', 'mocked', 'mock:fixed-pattern', '4d4f434b45442d4857524e472d56312e', True)]",
         "with arguments (\"emu workloads\") the launcher did as they say, without the window"
       ],
-      "checked_at": "2026-11-17T03:57:26Z",
-      "seconds": 16.8,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "checked_at": "2026-11-29T00:07:24Z",
+      "seconds": 19.1,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "window-display-container": {
       "status": "pass",
@@ -1265,10 +1268,10 @@
         "windowed, with its toolbar; the display took 1280x720 of the window at a pixel ratio of 1.0",
         "graphics provider: emulated"
       ],
-      "checked_at": "2026-11-17T03:54:20Z",
-      "seconds": 20.5,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "checked_at": "2026-11-29T00:02:54Z",
+      "seconds": 28.0,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "window-fullscreen-container": {
       "status": "pass",
@@ -1278,10 +1281,10 @@
         "Ctrl+Alt+F: full screen, without the toolbar; F11: back to the 1280x752 window with its toolbar",
         "full screen the window covered the 2560x1440 screen, and the display in it, scaled to 2560x1440, shows the target's picture"
       ],
-      "checked_at": "2026-11-17T03:54:20Z",
+      "checked_at": "2026-11-29T00:02:56Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "window-scaling-container": {
       "status": "pass",
@@ -1291,10 +1294,10 @@
         "window resized to 640x360: the 720p display is drawn 640x360, all of it, in its own shape",
         "window resized to 900x700: the 720p display is drawn 900x506, all of it, in its own shape"
       ],
-      "checked_at": "2026-11-17T03:57:00Z",
+      "checked_at": "2026-11-29T00:06:34Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "window-toolbar-container": {
       "status": "pass",
@@ -1304,10 +1307,10 @@
         "1:1: the 1280x720 display is drawn on 1280x720 screen pixels, after the window had been another size",
         "mute: the button muted the run's audio process and then unmuted it (asked of the process itself each time)"
       ],
-      "checked_at": "2026-11-17T03:57:00Z",
+      "checked_at": "2026-11-29T00:06:35Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "remote-keys-container": {
       "status": "pass",
@@ -1320,26 +1323,26 @@
         "host keys: Up for Up, Down for Down, Left for Left, Right for Right, Return for OK, Backspace for BACK, 0 for 0, 1 for 1, 2 for 2, 3 for 3, 4 for 4, 5 for 5, 6 for 6, 7 for 7, 8 for 8, 9 for 9, R for Red, G for Green, Y for Yellow, B for Blue, P for Play, U for Pause, Space for Play/pause, S for Stop, F for Fast forward, W for Rewind, C for Record, T for TEXT, PageUp for P+, PageDown for P-, H for WEBTV, Escape for EXIT",
         "not checked: that the keys stay away from the target while another window has the focus"
       ],
-      "checked_at": "2026-11-17T03:57:26Z",
+      "checked_at": "2026-11-29T00:07:26Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "remote-window-container": {
       "status": "pass",
       "task": "7.5",
       "description": "the on-screen remote control's buttons reach the target in container mode",
       "details": [
-        "the remote control has a window of its own (232x548), with a button for each of the 32 keys",
+        "the remote control starts hidden, opens on demand in its own window (232x548), with a button for each of the 32 keys",
         "clicked on the on-screen remote control: all 32 remote control keys reached a program on the target's display, each pressed and released with its own Linux key code",
         "key symbols in the target: up Up, ok Return, back XF86Back, red XF86Red, play XF86AudioPlay, channel_up XF86ChannelUp, exit XF86Close",
         "with a key code but no symbol in the target's keymap: text",
         "with the remote control shown, the host keys still worked in the emulator's window (32 keys) and in the remote control's own"
       ],
-      "checked_at": "2026-11-17T03:57:26Z",
+      "checked_at": "2026-11-29T00:07:31Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "window-display-vm": {
       "status": "pass",
@@ -1348,12 +1351,12 @@
       "details": [
         "the window got the target's 1280x720 display and shows its picture: the marker blocks are where the target drew them, pixel for pixel",
         "windowed, with its toolbar; the display took 1280x720 of the window at a pixel ratio of 1.0",
-        "graphics provider: emulated"
+        "graphics provider: host"
       ],
-      "checked_at": "2026-11-17T03:54:39Z",
-      "seconds": 18.9,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "checked_at": "2026-11-29T00:03:25Z",
+      "seconds": 27.7,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "window-fullscreen-vm": {
       "status": "pass",
@@ -1363,10 +1366,10 @@
         "Ctrl+Alt+F: full screen, without the toolbar; F11: back to the 1280x752 window with its toolbar",
         "full screen the window covered the 2560x1440 screen, and the display in it, scaled to 2560x1440, shows the target's picture"
       ],
-      "checked_at": "2026-11-17T03:54:39Z",
+      "checked_at": "2026-11-29T00:03:26Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "window-scaling-vm": {
       "status": "pass",
@@ -1376,10 +1379,10 @@
         "window resized to 640x360: the 720p display is drawn 640x360, all of it, in its own shape",
         "window resized to 900x700: the 720p display is drawn 900x506, all of it, in its own shape"
       ],
-      "checked_at": "2026-11-17T03:57:00Z",
+      "checked_at": "2026-11-29T00:06:37Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "window-toolbar-vm": {
       "status": "pass",
@@ -1389,10 +1392,10 @@
         "1:1: the 1280x720 display is drawn on 1280x720 screen pixels, after the window had been another size",
         "mute: the button muted the run's audio process and then unmuted it (asked of the process itself each time)"
       ],
-      "checked_at": "2026-11-17T03:57:01Z",
+      "checked_at": "2026-11-29T00:06:38Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "remote-keys-vm": {
       "status": "pass",
@@ -1405,26 +1408,26 @@
         "host keys: Up for Up, Down for Down, Left for Left, Right for Right, Return for OK, Backspace for BACK, 0 for 0, 1 for 1, 2 for 2, 3 for 3, 4 for 4, 5 for 5, 6 for 6, 7 for 7, 8 for 8, 9 for 9, R for Red, G for Green, Y for Yellow, B for Blue, P for Play, U for Pause, Space for Play/pause, S for Stop, F for Fast forward, W for Rewind, C for Record, T for TEXT, PageUp for P+, PageDown for P-, H for WEBTV, Escape for EXIT",
         "not checked: that the keys stay away from the target while another window has the focus"
       ],
-      "checked_at": "2026-11-17T03:57:26Z",
+      "checked_at": "2026-11-29T00:07:27Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "remote-window-vm": {
       "status": "pass",
       "task": "7.5",
       "description": "the on-screen remote control's buttons reach the target in a host-native VM",
       "details": [
-        "the remote control has a window of its own (232x548), with a button for each of the 32 keys",
+        "the remote control starts hidden, opens on demand in its own window (232x548), with a button for each of the 32 keys",
         "clicked on the on-screen remote control: all 32 remote control keys reached a program on the target's display, each pressed and released with its own Linux key code",
         "key symbols in the target: up Up, ok Return, back XF86Back, red XF86Red, play XF86AudioPlay, channel_up XF86ChannelUp, exit XF86Close",
         "with a key code but no symbol in the target's keymap: text",
         "with the remote control shown, the host keys still worked in the emulator's window (32 keys) and in the remote control's own"
       ],
-      "checked_at": "2026-11-17T03:57:26Z",
+      "checked_at": "2026-11-29T00:07:33Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "window-display-vm-arm64": {
       "status": "pass",
@@ -1433,12 +1436,12 @@
       "details": [
         "the window got the target's 1280x720 display and shows its picture: the marker blocks are where the target drew them, pixel for pixel",
         "windowed, with its toolbar; the display took 1280x720 of the window at a pixel ratio of 1.0",
-        "graphics provider: emulated"
+        "graphics provider: host"
       ],
-      "checked_at": "2026-11-17T03:55:18Z",
-      "seconds": 38.7,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "checked_at": "2026-11-29T00:04:24Z",
+      "seconds": 56.2,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "window-fullscreen-vm-arm64": {
       "status": "pass",
@@ -1448,10 +1451,10 @@
         "Ctrl+Alt+F: full screen, without the toolbar; F11: back to the 1280x752 window with its toolbar",
         "full screen the window covered the 2560x1440 screen, and the display in it, scaled to 2560x1440, shows the target's picture"
       ],
-      "checked_at": "2026-11-17T03:55:18Z",
+      "checked_at": "2026-11-29T00:04:25Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "window-scaling-vm-arm64": {
       "status": "pass",
@@ -1461,10 +1464,10 @@
         "window resized to 640x360: the 720p display is drawn 640x360, all of it, in its own shape",
         "window resized to 900x700: the 720p display is drawn 900x506, all of it, in its own shape"
       ],
-      "checked_at": "2026-11-17T03:57:01Z",
+      "checked_at": "2026-11-29T00:06:40Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "window-toolbar-vm-arm64": {
       "status": "pass",
@@ -1474,10 +1477,10 @@
         "1:1: the 1280x720 display is drawn on 1280x720 screen pixels, after the window had been another size",
         "mute: the button muted the run's audio process and then unmuted it (asked of the process itself each time)"
       ],
-      "checked_at": "2026-11-17T03:57:01Z",
+      "checked_at": "2026-11-29T00:06:41Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "remote-keys-vm-arm64": {
       "status": "pass",
@@ -1490,26 +1493,26 @@
         "host keys: Up for Up, Down for Down, Left for Left, Right for Right, Return for OK, Backspace for BACK, 0 for 0, 1 for 1, 2 for 2, 3 for 3, 4 for 4, 5 for 5, 6 for 6, 7 for 7, 8 for 8, 9 for 9, R for Red, G for Green, Y for Yellow, B for Blue, P for Play, U for Pause, Space for Play/pause, S for Stop, F for Fast forward, W for Rewind, C for Record, T for TEXT, PageUp for P+, PageDown for P-, H for WEBTV, Escape for EXIT",
         "not checked: that the keys stay away from the target while another window has the focus"
       ],
-      "checked_at": "2026-11-17T03:57:26Z",
+      "checked_at": "2026-11-29T00:07:29Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "remote-window-vm-arm64": {
       "status": "pass",
       "task": "7.5",
       "description": "the on-screen remote control's buttons reach the target in an ARM64 VM",
       "details": [
-        "the remote control has a window of its own (232x548), with a button for each of the 32 keys",
+        "the remote control starts hidden, opens on demand in its own window (232x548), with a button for each of the 32 keys",
         "clicked on the on-screen remote control: all 32 remote control keys reached a program on the target's display, each pressed and released with its own Linux key code",
         "key symbols in the target: up Up, ok Return, back XF86Back, red XF86Red, play XF86AudioPlay, channel_up XF86ChannelUp, exit XF86Close",
         "with a key code but no symbol in the target's keymap: text",
         "with the remote control shown, the host keys still worked in the emulator's window (32 keys) and in the remote control's own"
       ],
-      "checked_at": "2026-11-17T03:57:26Z",
+      "checked_at": "2026-11-29T00:07:34Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "window-display-vm-arm32": {
       "status": "pass",
@@ -1518,12 +1521,12 @@
       "details": [
         "the window got the target's 1280x720 display and shows its picture: the marker blocks are where the target drew them, pixel for pixel",
         "windowed, with its toolbar; the display took 1280x720 of the window at a pixel ratio of 1.0",
-        "graphics provider: emulated"
+        "graphics provider: host"
       ],
-      "checked_at": "2026-11-17T03:57:00Z",
-      "seconds": 102.1,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "checked_at": "2026-11-29T00:06:31Z",
+      "seconds": 123.6,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "window-fullscreen-vm-arm32": {
       "status": "pass",
@@ -1533,10 +1536,10 @@
         "Ctrl+Alt+F: full screen, without the toolbar; F11: back to the 1280x752 window with its toolbar",
         "full screen the window covered the 2560x1440 screen, and the display in it, scaled to 2560x1440, shows the target's picture"
       ],
-      "checked_at": "2026-11-17T03:57:00Z",
+      "checked_at": "2026-11-29T00:06:32Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "window-scaling-vm-arm32": {
       "status": "pass",
@@ -1546,10 +1549,10 @@
         "window resized to 640x360: the 720p display is drawn 640x360, all of it, in its own shape",
         "window resized to 900x700: the 720p display is drawn 900x506, all of it, in its own shape"
       ],
-      "checked_at": "2026-11-17T03:57:01Z",
+      "checked_at": "2026-11-29T00:06:43Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "window-toolbar-vm-arm32": {
       "status": "pass",
@@ -1559,10 +1562,10 @@
         "1:1: the 1280x720 display is drawn on 1280x720 screen pixels, after the window had been another size",
         "mute: the button muted the run's audio process and then unmuted it (asked of the process itself each time)"
       ],
-      "checked_at": "2026-11-17T03:57:01Z",
+      "checked_at": "2026-11-29T00:06:44Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "remote-keys-vm-arm32": {
       "status": "pass",
@@ -1575,26 +1578,26 @@
         "host keys: Up for Up, Down for Down, Left for Left, Right for Right, Return for OK, Backspace for BACK, 0 for 0, 1 for 1, 2 for 2, 3 for 3, 4 for 4, 5 for 5, 6 for 6, 7 for 7, 8 for 8, 9 for 9, R for Red, G for Green, Y for Yellow, B for Blue, P for Play, U for Pause, Space for Play/pause, S for Stop, F for Fast forward, W for Rewind, C for Record, T for TEXT, PageUp for P+, PageDown for P-, H for WEBTV, Escape for EXIT",
         "not checked: that the keys stay away from the target while another window has the focus"
       ],
-      "checked_at": "2026-11-17T03:57:26Z",
+      "checked_at": "2026-11-29T00:07:30Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "remote-window-vm-arm32": {
       "status": "pass",
       "task": "7.5",
       "description": "the on-screen remote control's buttons reach the target in an ARM32 VM",
       "details": [
-        "the remote control has a window of its own (232x548), with a button for each of the 32 keys",
+        "the remote control starts hidden, opens on demand in its own window (232x548), with a button for each of the 32 keys",
         "clicked on the on-screen remote control: all 32 remote control keys reached a program on the target's display, each pressed and released with its own Linux key code",
         "key symbols in the target: up Up, ok Return, back XF86Back, red XF86Red, play XF86AudioPlay, channel_up XF86ChannelUp, exit XF86Close",
         "with a key code but no symbol in the target's keymap: text",
         "with the remote control shown, the host keys still worked in the emulator's window (32 keys) and in the remote control's own"
       ],
-      "checked_at": "2026-11-17T03:57:26Z",
+      "checked_at": "2026-11-29T00:07:36Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "stb-start-container": {
       "status": "pass",
@@ -1609,13 +1612,13 @@
         "typed on the host keyboard: Up/Down to 'performance' and OK: the performance screen, listing bench, graphics-demo, media-decode, web-bench",
         "typed on the host keyboard: BACK returned to the home screen each time",
         "clicked on the on-screen remote control: the same tour, with the same screens (5 steps)",
-        "not covered: RedRat IR input, which is not implemented",
+        "not covered: physical RedRat IR input; use redrat-device for receiver readiness and learn a real remote",
         "graphics provider: emulated"
       ],
-      "checked_at": "2026-11-17T03:58:35Z",
-      "seconds": 68.1,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "checked_at": "2026-11-29T00:08:47Z",
+      "seconds": 69.8,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "stb-channels-container": {
       "status": "pass",
@@ -1628,13 +1631,13 @@
         "channel 1, the digit 1 while channel 3 played: playing at 1280x720; a capture of the display shows its video",
         "at the host-side audio process: the tones of the channels in the order they were played (880 Hz for channel 2, 660 Hz for channel 3, 440 Hz for channel 1)",
         "at the host's audio output: the tones of the channels in the order they were played (880 Hz for channel 2, 660 Hz for channel 3, 440 Hz for channel 1)",
-        "host output device: Hovedtelefoner (Astro A50 Game), at volume 0; it played for 53.3 s by its own clock, 30.9 s of that the target's sound",
+        "host output device: Hovedtelefoner (Astro A50 Game), at volume 0; it played for 53.6 s by its own clock, 31.0 s of that the target's sound",
         "the host's audio server reported the player process as playing on: Hovedtelefoner (Astro A50 Game)"
       ],
-      "checked_at": "2026-11-17T04:43:36Z",
+      "checked_at": "2026-11-29T00:53:09Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "stb-vod-container": {
       "status": "pass",
@@ -1650,10 +1653,10 @@
         "BACK at the titles left the application: the simulator's apps screen was shown again",
         "not played here: Elephants Dream, Sintel and Tears of Steel, which are offered the same way"
       ],
-      "checked_at": "2026-11-17T04:43:36Z",
+      "checked_at": "2026-11-29T00:53:15Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "stb-workloads-container": {
       "status": "pass",
@@ -1667,10 +1670,10 @@
         "web-bench: ran for 3 s and reported 1 results to the launcher, 1 of them measurements (web_render_fps); the user interface then showed its results",
         "these were short runs (--quick): they show that each workload runs and reports, and are not measurements to compare"
       ],
-      "checked_at": "2026-11-17T04:43:36Z",
+      "checked_at": "2026-11-29T00:53:21Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "stb-start-vm": {
       "status": "pass",
@@ -1685,13 +1688,13 @@
         "typed on the host keyboard: Up/Down to 'performance' and OK: the performance screen, listing bench, graphics-demo, media-decode, web-bench",
         "typed on the host keyboard: BACK returned to the home screen each time",
         "clicked on the on-screen remote control: the same tour, with the same screens (5 steps)",
-        "not covered: RedRat IR input, which is not implemented",
-        "graphics provider: emulated"
+        "not covered: physical RedRat IR input; use redrat-device for receiver readiness and learn a real remote",
+        "graphics provider: host"
       ],
-      "checked_at": "2026-11-17T03:59:48Z",
-      "seconds": 72.9,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "checked_at": "2026-11-29T00:10:02Z",
+      "seconds": 73.7,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "stb-channels-vm": {
       "status": "pass",
@@ -1704,13 +1707,13 @@
         "channel 1, the digit 1 while channel 3 played: playing at 1280x720; a capture of the display shows its video",
         "at the host-side audio process: the tones of the channels in the order they were played (880 Hz for channel 2, 660 Hz for channel 3, 440 Hz for channel 1)",
         "at the host's audio output: the tones of the channels in the order they were played (880 Hz for channel 2, 660 Hz for channel 3, 440 Hz for channel 1)",
-        "host output device: Hovedtelefoner (Astro A50 Game), at volume 0; it played for 52.8 s by its own clock, 30.8 s of that the target's sound",
+        "host output device: Hovedtelefoner (Astro A50 Game), at volume 0; it played for 53.3 s by its own clock, 30.9 s of that the target's sound",
         "the host's audio server reported the player process as playing on: Hovedtelefoner (Astro A50 Game)"
       ],
-      "checked_at": "2026-11-17T04:43:36Z",
+      "checked_at": "2026-11-29T00:53:11Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "stb-vod-vm": {
       "status": "pass",
@@ -1726,10 +1729,10 @@
         "BACK at the titles left the application: the simulator's apps screen was shown again",
         "not played here: Elephants Dream, Sintel and Tears of Steel, which are offered the same way"
       ],
-      "checked_at": "2026-11-17T04:43:36Z",
+      "checked_at": "2026-11-29T00:53:17Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "stb-workloads-vm": {
       "status": "pass",
@@ -1737,16 +1740,16 @@
       "description": "the performance workloads run from the STB simulator in a host-native VM",
       "details": [
         "the user interface offers every performance workload: bench, graphics-demo, media-decode, web-bench",
-        "bench: ran for 3 s and reported 13 results to the launcher, 13 of them measurements (malloc_churn, matmul_f64, memcpy, memset, page_fault, rand_read_4k, rand_write_4k, seq_read, seq_write, sha256_1t, sha256_mt, stream_triad, sync_write_4k); the user interface then showed its results",
+        "bench: ran for 4 s and reported 13 results to the launcher, 13 of them measurements (malloc_churn, matmul_f64, memcpy, memset, page_fault, rand_read_4k, rand_write_4k, seq_read, seq_write, sha256_1t, sha256_mt, stream_triad, sync_write_4k); the user interface then showed its results",
         "graphics-demo: ran for 2 s and reported 2 results to the launcher, 2 of them measurements (gles_fps, wayland_fps); the user interface then showed its results",
         "media-decode: ran for 2 s and reported 1 results to the launcher, 1 of them measurements (video_decode_speed); the user interface then showed its results",
         "web-bench: ran for 2 s and reported 1 results to the launcher, 1 of them measurements (web_render_fps); the user interface then showed its results",
         "these were short runs (--quick): they show that each workload runs and reports, and are not measurements to compare"
       ],
-      "checked_at": "2026-11-17T04:43:36Z",
+      "checked_at": "2026-11-29T00:53:22Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "stb-start-vm-arm64": {
       "status": "pass",
@@ -1761,13 +1764,13 @@
         "typed on the host keyboard: Up/Down to 'performance' and OK: the performance screen, listing bench, graphics-demo, media-decode, web-bench",
         "typed on the host keyboard: BACK returned to the home screen each time",
         "clicked on the on-screen remote control: the same tour, with the same screens (5 steps)",
-        "not covered: RedRat IR input, which is not implemented",
-        "graphics provider: emulated"
+        "not covered: physical RedRat IR input; use redrat-device for receiver readiness and learn a real remote",
+        "graphics provider: host"
       ],
-      "checked_at": "2026-11-17T04:05:59Z",
-      "seconds": 371.8,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "checked_at": "2026-11-29T00:45:26Z",
+      "seconds": 2122.3,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "stb-channels-vm-arm64": {
       "status": "pass",
@@ -1776,17 +1779,17 @@
       "details": [
         "the channel list has the channels 1, 2, 3",
         "channel 2, selected in the channel list: playing at 1280x720; a capture of the display shows its video",
-        "channel 3, Up while channel 2 played: playing at 1280x720; a capture of the display shows its video",
+        "channel 3, Up while channel 2 played: playing at 0x0; a capture of the display shows its video",
         "channel 1, the digit 1 while channel 3 played: playing at 1280x720; a capture of the display shows its video",
         "at the host-side audio process: the tones of the channels in the order they were played (880 Hz for channel 2, 660 Hz for channel 3, 440 Hz for channel 1)",
         "at the host's audio output: the tones of the channels in the order they were played (880 Hz for channel 2, 660 Hz for channel 3, 440 Hz for channel 1)",
-        "host output device: Hovedtelefoner (Astro A50 Game), at volume 0; it played for 256.9 s by its own clock, 43.3 s of that the target's sound",
+        "host output device: Hovedtelefoner (Astro A50 Game), at volume 0; it played for 1988.2 s by its own clock, 21.9 s of that the target's sound",
         "the host's audio server reported the player process as playing on: Hovedtelefoner (Astro A50 Game)"
       ],
-      "checked_at": "2026-11-17T04:43:36Z",
+      "checked_at": "2026-11-29T00:53:12Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "stb-vod-vm-arm64": {
       "status": "pass",
@@ -1798,14 +1801,14 @@
         "the test title is an MPEG-DASH stream with 3 video representations (426x240 at 0.25 Mbit/s, 854x480 at 0.80 Mbit/s, 1280x720 at 2.00 Mbit/s)",
         "over a connection of 0.6 Mbit/s the player showed 426x240 at 0.25 Mbit/s only; a capture of the display shows that representation's picture",
         "without the limit it went from 426x240 at 0.25 Mbit/s to 1280x720 at 2.00 Mbit/s; a capture shows that one",
-        "from the internet, big-buck-bunny played for 4 s: 8 representations offered, shown at 320x180 at 0.25 Mbit/s, then 1280x720 at 4.95 Mbit/s",
+        "from the internet, big-buck-bunny played for 6 s: 8 representations offered, shown at 320x180 at 0.25 Mbit/s, then 1280x720 at 4.95 Mbit/s",
         "BACK at the titles left the application: the simulator's apps screen was shown again",
         "not played here: Elephants Dream, Sintel and Tears of Steel, which are offered the same way"
       ],
-      "checked_at": "2026-11-17T05:04:25Z",
-      "seconds": 376.2,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "checked_at": "2026-11-29T01:02:16Z",
+      "seconds": 352.0,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "stb-workloads-vm-arm64": {
       "status": "pass",
@@ -1813,16 +1816,16 @@
       "description": "the performance workloads run from the STB simulator in an ARM64 VM",
       "details": [
         "the user interface offers every performance workload: bench, graphics-demo, media-decode, web-bench",
-        "bench: ran for 10 s and reported 13 results to the launcher, 13 of them measurements (malloc_churn, matmul_f64, memcpy, memset, page_fault, rand_read_4k, rand_write_4k, seq_read, seq_write, sha256_1t, sha256_mt, stream_triad, sync_write_4k); the user interface then showed its results",
-        "graphics-demo: ran for 14 s and reported 2 results to the launcher, 2 of them measurements (gles_fps, wayland_fps); the user interface then showed its results",
+        "bench: ran for 7 s and reported 13 results to the launcher, 13 of them measurements (malloc_churn, matmul_f64, memcpy, memset, page_fault, rand_read_4k, rand_write_4k, seq_read, seq_write, sha256_1t, sha256_mt, stream_triad, sync_write_4k); the user interface then showed its results",
+        "graphics-demo: ran for 8 s and reported 2 results to the launcher, 2 of them measurements (gles_fps, wayland_fps); the user interface then showed its results",
         "media-decode: ran for 17 s and reported 1 results to the launcher, 1 of them measurements (video_decode_speed); the user interface then showed its results",
-        "web-bench: ran for 33 s and reported 1 results to the launcher, 1 of them measurements (web_render_fps); the user interface then showed its results",
+        "web-bench: ran for 25 s and reported 1 results to the launcher, 1 of them measurements (web_render_fps); the user interface then showed its results",
         "these were short runs (--quick): they show that each workload runs and reports, and are not measurements to compare"
       ],
-      "checked_at": "2026-11-17T04:43:36Z",
+      "checked_at": "2026-11-29T00:53:24Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "stb-start-vm-arm32": {
       "status": "pass",
@@ -1837,13 +1840,13 @@
         "typed on the host keyboard: Up/Down to 'performance' and OK: the performance screen, listing bench, graphics-demo, media-decode, web-bench",
         "typed on the host keyboard: BACK returned to the home screen each time",
         "clicked on the on-screen remote control: the same tour, with the same screens (5 steps)",
-        "not covered: RedRat IR input, which is not implemented",
-        "graphics provider: emulated"
+        "not covered: physical RedRat IR input; use redrat-device for receiver readiness and learn a real remote",
+        "graphics provider: host"
       ],
-      "checked_at": "2026-11-17T04:43:36Z",
-      "seconds": 2256.1,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "checked_at": "2026-11-29T00:53:07Z",
+      "seconds": 459.8,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "stb-channels-vm-arm32": {
       "status": "pass",
@@ -1856,25 +1859,32 @@
         "channel 1, the digit 1 while channel 3 played: playing at 1280x720; a capture of the display shows its video",
         "at the host-side audio process: the tones of the channels in the order they were played (880 Hz for channel 2, 660 Hz for channel 3, 440 Hz for channel 1)",
         "at the host's audio output: the tones of the channels in the order they were played (880 Hz for channel 2, 660 Hz for channel 3, 440 Hz for channel 1)",
-        "host output device: Hovedtelefoner (Astro A50 Game), at volume 0; it played for 2058.9 s by its own clock, 29.4 s of that the target's sound",
+        "host output device: Hovedtelefoner (Astro A50 Game), at volume 0; it played for 265.5 s by its own clock, 38.2 s of that the target's sound",
         "the host's audio server reported the player process as playing on: Hovedtelefoner (Astro A50 Game)"
       ],
-      "checked_at": "2026-11-17T04:43:36Z",
+      "checked_at": "2026-11-29T00:53:14Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "stb-vod-vm-arm32": {
-      "status": "fail",
+      "status": "pass",
       "task": "7.9",
       "description": "the VOD application plays an ABR title and returns to the simulator in an ARM32 VM",
       "details": [
-        "test-pattern-slow did not play for three seconds; the last things reported: [{'event': 'vod', 'state': 'titles', 'focus': 'elephants-dream'}, {'event': 'vod', 'state': 'titles', 'focus': 'sintel'}, {'event': 'vod', 'state': 'titles', 'focus': 'tears-of-steel'}, {'event': 'vod', 'state': 'titles', 'focus': 'test-pattern'}, {'event': 'vod', 'state': 'titles', 'focus': 'test-pattern-slow'}, {'event': 'vod', 'state': 'starting', 'title': 'test-pattern-slow', 'url': '/media/abr-limited/75000/manifest.mpd'}, {'event': 'vod', 'state': 'stream', 'title': 'test-pattern-slow', 'dash_js': '5.3.0', 'duration': 20}, {'event': 'vod', 'state': 'progress', 'title': 'test-pattern-slow', 'time': 0, 'video': '426x239', 'representation': None, 'frames': 0, 'dropped': 0}, {'event': 'vod', 'state': 'playing', 'title': 'test-pattern-slow', 'time': 0, 'video': '426x240', 'sound': True, 'representation': None}, {'event': 'browser', 'state': 'ended', 'status': 1, 'log': \"find the GL video sink dependencies. Hardware-accelerated zero-copy video rendering can't be enabled without this plugin. ** (WPEWebProcess:360): ERROR **: 04:10:02.866: video meta uses 432x240 instead of 426x240 (cog:347): Cog-Core-CRITICAL **: 04:10:03.292: The renderer process crashed, exiting...\"}, {'event': 'ready', 'page': 'stb', 'viewport': '1280x720'}, {'event': 'screen', 'screen': 'home', 'focus': 'channels', 'items': ['channels', 'apps', 'performance', 'off']}]"
+        "the app launcher lists vod; OK started the video on demand application in the browser, with dash.js 5.3.0",
+        "its titles: big-buck-bunny, elephants-dream, sintel, tears-of-steel, test-pattern, test-pattern-slow",
+        "the test title is an MPEG-DASH stream with 3 video representations (426x240 at 0.25 Mbit/s, 854x480 at 0.80 Mbit/s, 1280x720 at 2.00 Mbit/s)",
+        "over a connection of 0.6 Mbit/s the player showed 426x240 at 0.25 Mbit/s only; a capture of the display shows that representation's picture",
+        "without the limit it went from 426x240 at 0.25 Mbit/s to 1280x720 at 2.00 Mbit/s; a capture shows that one",
+        "from the internet, big-buck-bunny played for 4 s: 8 representations offered, shown at 320x180 at 0.25 Mbit/s, then 1280x720 at 4.95 Mbit/s",
+        "BACK at the titles left the application: the simulator's apps screen was shown again",
+        "not played here: Elephants Dream, Sintel and Tears of Steel, which are offered the same way"
       ],
-      "checked_at": "2026-11-17T04:43:36Z",
+      "checked_at": "2026-11-29T00:53:19Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     },
     "stb-workloads-vm-arm32": {
       "status": "pass",
@@ -1882,16 +1892,492 @@
       "description": "the performance workloads run from the STB simulator in an ARM32 VM",
       "details": [
         "the user interface offers every performance workload: bench, graphics-demo, media-decode, web-bench",
-        "bench: ran for 26 s and reported 13 results to the launcher, 13 of them measurements (malloc_churn, matmul_f64, memcpy, memset, page_fault, rand_read_4k, rand_write_4k, seq_read, seq_write, sha256_1t, sha256_mt, stream_triad, sync_write_4k); the user interface then showed its results",
-        "graphics-demo: ran for 17 s and reported 2 results to the launcher, 2 of them measurements (gles_fps, wayland_fps); the user interface then showed its results",
-        "media-decode: ran for 17 s and reported 1 results to the launcher, 1 of them measurements (video_decode_speed); the user interface then showed its results",
-        "web-bench: ran for 43 s and reported 1 results to the launcher, 1 of them measurements (web_render_fps); the user interface then showed its results",
+        "bench: ran for 28 s and reported 13 results to the launcher, 13 of them measurements (malloc_churn, matmul_f64, memcpy, memset, page_fault, rand_read_4k, rand_write_4k, seq_read, seq_write, sha256_1t, sha256_mt, stream_triad, sync_write_4k); the user interface then showed its results",
+        "graphics-demo: ran for 10 s and reported 2 results to the launcher, 2 of them measurements (gles_fps, wayland_fps); the user interface then showed its results",
+        "media-decode: ran for 18 s and reported 1 results to the launcher, 1 of them measurements (video_decode_speed); the user interface then showed its results",
+        "web-bench: ran for 35 s and reported 1 results to the launcher, 1 of them measurements (web_render_fps); the user interface then showed its results",
         "these were short runs (--quick): they show that each workload runs and reports, and are not measurements to compare"
       ],
-      "checked_at": "2026-11-17T04:43:36Z",
+      "checked_at": "2026-11-29T00:53:25Z",
       "seconds": 0.0,
-      "revision": "80de8bfe8569a379819421eff1cf1fe9f32f58f6",
-      "image_definition_sha256": "8068945b186b7e7a748bf935e19174ab44ecf5559312c46baef9d33fbf33c385"
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
+    },
+    "video-host-vm": {
+      "status": "pass",
+      "task": "5.3",
+      "description": "decoded video is shown with the host's GPU drawing, in a host-native VM",
+      "details": [
+        "wayland: MPEG-2 from MP2TS: played on cpu, 0 of 125 frames dropped; a capture of the display shows the video",
+        "wayland: AVC from MP4: played on cpu, 0 of 125 frames dropped; a capture of the display shows the video",
+        "wayland: HEVC from MSE-style fragments: played on cpu, 0 of 125 frames dropped; a capture of the display shows the video",
+        "gles: MPEG-2 from MP2TS: played on virgl (ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070/P...), 0 of 125 frames dropped; a capture of the display shows the video",
+        "gles: AVC from MP4: played on virgl (ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070/P...), 0 of 125 frames dropped; a capture of the display shows the video",
+        "gles: HEVC from MSE-style fragments: played on virgl (ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070/P...), 0 of 125 frames dropped; a capture of the display shows the video",
+        "vulkan: MPEG-2 from MP2TS: played on llvmpipe (LLVM 19.1.7, 256 bits), 0 of 125 frames dropped; a capture of the display shows the video",
+        "vulkan: AVC from MP4: played on llvmpipe (LLVM 19.1.7, 256 bits), 0 of 125 frames dropped; a capture of the display shows the video",
+        "vulkan: HEVC from MSE-style fragments: played on llvmpipe (LLVM 19.1.7, 256 bits), 0 of 125 frames dropped; a capture of the display shows the video",
+        "flutter: MPEG-2 from MP2TS: played on virgl (ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070/P...), 76 of 125 frames dropped; a capture of the display shows the video",
+        "flutter: AVC from MP4: played on virgl (ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070/P...), 83 of 125 frames dropped; a capture of the display shows the video",
+        "flutter: HEVC from MSE-style fragments: played on virgl (ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070/P...), 82 of 125 frames dropped; a capture of the display shows the video",
+        "graphics provider: host; sound: the target's audio device",
+        "the frames a player dropped are reported and not judged: no number is agreed for them"
+      ],
+      "checked_at": "2026-11-28T23:42:25Z",
+      "seconds": 0.0,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
+    },
+    "redrat-support": {
+      "status": "pass",
+      "task": "7.6",
+      "description": "learned profiles and focus-gated IR input pass software checks",
+      "details": [
+        "..................................\n----------------------------------------------------------------------\nRan 34 tests in 1.552s\n\nOK",
+        "{\"event\":\"self-test\",\"passed\":true,\"checks\":8,\"hardware\":false}",
+        "software checks only: SDK signal matching, profiles, guided learning, detection gating, all 32 key codes, IR holds and focus release; not a physical infrared result"
+      ],
+      "checked_at": "2026-11-28T22:58:48Z",
+      "seconds": 6.0,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
+    },
+    "redrat-device": {
+      "status": "unavailable",
+      "task": "7.6",
+      "description": "the host SDK detects, opens and closes an attached RedRat receiver",
+      "details": [
+        "no RedRat receiver detected"
+      ],
+      "checked_at": "2026-11-28T22:58:49Z",
+      "seconds": 0.1,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
+    },
+    "audio-switch-container": {
+      "status": "pass",
+      "task": "9.2",
+      "description": "a run starts muted, and the audio command toggles it and says its state, in container mode",
+      "details": [
+        "started with the mute setting, the run was muted from its first sound: while the target played a 880 Hz tone for 7.0 s, the sound sent on to the host was: silent for 2.1 s, sound for 2.4 s, silent for 2.5 s",
+        "the launcher's audio command, for this run by its id: state \"muted\"; toggle, \"not muted\"; toggle, \"muted\"; state \"muted\"",
+        "its last answer: muted; 5.8 s of sound received, 2.3 s played, 3.5 s muted",
+        "after the run had ended the command reported failure: emu: no running emulator has audio routed through the host (run 20261128T234922Z-d428e2)"
+      ],
+      "checked_at": "2026-11-28T23:49:42Z",
+      "seconds": 19.4,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
+    },
+    "audio-switch-vm": {
+      "status": "pass",
+      "task": "9.2",
+      "description": "a run starts muted, and the audio command toggles it and says its state, in VM mode",
+      "details": [
+        "started with the mute setting, the run was muted from its first sound: while the target played a 880 Hz tone for 6.8 s, the sound sent on to the host was: silent for 2.1 s, sound for 2.5 s, silent for 2.2 s",
+        "the launcher's audio command, for this run by its id: state \"muted\"; toggle, \"not muted\"; toggle, \"muted\"; state \"muted\"",
+        "its last answer: muted; 5.8 s of sound received, 2.3 s played, 3.5 s muted",
+        "after the run had ended the command reported failure: emu: no running emulator has audio routed through the host (run 20261128T234943Z-f41502)"
+      ],
+      "checked_at": "2026-11-28T23:50:07Z",
+      "seconds": 24.1,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
+    },
+    "window-buttons-container": {
+      "status": "pass",
+      "task": "9.2",
+      "description": "the toolbar's full screen and remote control buttons work, with container mode",
+      "details": [
+        "the remote control button hid the on-screen remote control and showed it again",
+        "the full screen button: full screen, without the toolbar; F11 brought the 1280x752 window back with its toolbar",
+        "full screen the window covered the 2560x1440 screen"
+      ],
+      "checked_at": "2026-11-29T00:06:45Z",
+      "seconds": 0.0,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
+    },
+    "window-hotkeys-container": {
+      "status": "pass",
+      "task": "9.2",
+      "description": "the hotkeys for mute, 1:1 and the remote control work, with container mode",
+      "details": [
+        "Ctrl+Alt+R showed and hid the initially hidden on-screen remote control",
+        "Ctrl+Alt+M muted the run's audio process and then unmuted it (asked of the process itself each time)",
+        "Ctrl+Alt+1: from a 640x360 window the 1280x720 display went back to 1280x720 screen pixels",
+        "none of the hotkeys pressed until then (Ctrl+Alt+F, F11, Ctrl+Alt+R, Ctrl+Alt+M, Ctrl+Alt+1) reached the target: the first key it got was the OK pressed after them"
+      ],
+      "checked_at": "2026-11-29T00:06:47Z",
+      "seconds": 0.0,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
+    },
+    "window-buttons-vm": {
+      "status": "pass",
+      "task": "9.2",
+      "description": "the toolbar's full screen and remote control buttons work, with a host-native VM",
+      "details": [
+        "the remote control button hid the on-screen remote control and showed it again",
+        "the full screen button: full screen, without the toolbar; F11 brought the 1280x752 window back with its toolbar",
+        "full screen the window covered the 2560x1440 screen"
+      ],
+      "checked_at": "2026-11-29T00:06:48Z",
+      "seconds": 0.0,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
+    },
+    "window-hotkeys-vm": {
+      "status": "pass",
+      "task": "9.2",
+      "description": "the hotkeys for mute, 1:1 and the remote control work, with a host-native VM",
+      "details": [
+        "Ctrl+Alt+R showed and hid the initially hidden on-screen remote control",
+        "Ctrl+Alt+M muted the run's audio process and then unmuted it (asked of the process itself each time)",
+        "Ctrl+Alt+1: from a 640x360 window the 1280x720 display went back to 1280x720 screen pixels",
+        "none of the hotkeys pressed until then (Ctrl+Alt+F, F11, Ctrl+Alt+R, Ctrl+Alt+M, Ctrl+Alt+1) reached the target: the first key it got was the OK pressed after them"
+      ],
+      "checked_at": "2026-11-29T00:06:50Z",
+      "seconds": 0.0,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
+    },
+    "window-buttons-vm-arm64": {
+      "status": "pass",
+      "task": "9.2",
+      "description": "the toolbar's full screen and remote control buttons work, with an ARM64 VM",
+      "details": [
+        "the remote control button hid the on-screen remote control and showed it again",
+        "the full screen button: full screen, without the toolbar; F11 brought the 1280x752 window back with its toolbar",
+        "full screen the window covered the 2560x1440 screen"
+      ],
+      "checked_at": "2026-11-29T00:06:51Z",
+      "seconds": 0.0,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
+    },
+    "window-hotkeys-vm-arm64": {
+      "status": "pass",
+      "task": "9.2",
+      "description": "the hotkeys for mute, 1:1 and the remote control work, with an ARM64 VM",
+      "details": [
+        "Ctrl+Alt+R showed and hid the initially hidden on-screen remote control",
+        "Ctrl+Alt+M muted the run's audio process and then unmuted it (asked of the process itself each time)",
+        "Ctrl+Alt+1: from a 640x360 window the 1280x720 display went back to 1280x720 screen pixels",
+        "none of the hotkeys pressed until then (Ctrl+Alt+F, F11, Ctrl+Alt+R, Ctrl+Alt+M, Ctrl+Alt+1) reached the target: the first key it got was the OK pressed after them"
+      ],
+      "checked_at": "2026-11-29T00:06:53Z",
+      "seconds": 0.0,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
+    },
+    "window-buttons-vm-arm32": {
+      "status": "pass",
+      "task": "9.2",
+      "description": "the toolbar's full screen and remote control buttons work, with an ARM32 VM",
+      "details": [
+        "the remote control button hid the on-screen remote control and showed it again",
+        "the full screen button: full screen, without the toolbar; F11 brought the 1280x752 window back with its toolbar",
+        "full screen the window covered the 2560x1440 screen"
+      ],
+      "checked_at": "2026-11-29T00:06:54Z",
+      "seconds": 0.0,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
+    },
+    "window-hotkeys-vm-arm32": {
+      "status": "pass",
+      "task": "9.2",
+      "description": "the hotkeys for mute, 1:1 and the remote control work, with an ARM32 VM",
+      "details": [
+        "Ctrl+Alt+R showed and hid the initially hidden on-screen remote control",
+        "Ctrl+Alt+M muted the run's audio process and then unmuted it (asked of the process itself each time)",
+        "Ctrl+Alt+1: from a 640x360 window the 1280x720 display went back to 1280x720 screen pixels",
+        "none of the hotkeys pressed until then (Ctrl+Alt+F, F11, Ctrl+Alt+R, Ctrl+Alt+M, Ctrl+Alt+1) reached the target: the first key it got was the OK pressed after them"
+      ],
+      "checked_at": "2026-11-29T00:06:56Z",
+      "seconds": 0.0,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
+    },
+    "rootfs-option": {
+      "status": "pass",
+      "task": "9.4",
+      "description": "--rootfs chooses the Debian or the RDK-E root file system",
+      "details": [
+        "--rootfs offers debian and rdke, and debian without it",
+        "--rootfs rdke is refused with container mode, a workload, a driver feature, an ARM32 guest, a directory without an image; without an image the launcher names the directory",
+        "a stand-in (the x86-64 Debian VM image, started with --rootfs rdke as an RDK-E image would be) booted its kernel and its own init in 7s, in a host-native guest",
+        "no RDK-E image is built on this host, so none was booted"
+      ],
+      "checked_at": "2026-11-29T00:53:34Z",
+      "seconds": 7.4,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
+    },
+    "rdke-browser": {
+      "status": "unavailable",
+      "task": "9.4",
+      "description": "RDK's browser shows a page in an RDK-E image and gets the remote control's keys",
+      "details": [
+        "no RDK-E image is built on this host (no RDK-E image in C:\\Users\\Jens Kristian Jensen\\source\\repos\\emulator-evaluation\\build\\rdke\\x86_64: it has no kernel (Image or bzImage or vmlinuz) and no root file system (rootfs.ext4 or rootfs.img)); rdke/README.md says how one is built"
+      ],
+      "checked_at": "2026-11-29T00:53:36Z",
+      "seconds": 0.0,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
+    },
+    "rdke-launcher": {
+      "status": "unavailable",
+      "task": "9.4",
+      "description": "RDK's user interface can start an application in an RDK-E image, and the EXIT key ends it",
+      "details": [
+        "no RDK-E image is built on this host (no RDK-E image in C:\\Users\\Jens Kristian Jensen\\source\\repos\\emulator-evaluation\\build\\rdke\\x86_64: it has no kernel (Image or bzImage or vmlinuz) and no root file system (rootfs.ext4 or rootfs.img)); rdke/README.md says how one is built"
+      ],
+      "checked_at": "2026-11-29T00:53:37Z",
+      "seconds": 0.0,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
+    },
+    "rdke-video": {
+      "status": "unavailable",
+      "task": "9.4",
+      "description": "RDK's browser plays video with sound in an RDK-E image, and both reach the host",
+      "details": [
+        "no RDK-E image is built on this host (no RDK-E image in C:\\Users\\Jens Kristian Jensen\\source\\repos\\emulator-evaluation\\build\\rdke\\x86_64: it has no kernel (Image or bzImage or vmlinuz) and no root file system (rootfs.ext4 or rootfs.img)); rdke/README.md says how one is built"
+      ],
+      "checked_at": "2026-11-29T00:53:44Z",
+      "seconds": 5.1,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
+    },
+    "rdke-aamp": {
+      "status": "unavailable",
+      "task": "9.4",
+      "description": "RDK's player AAMP plays an HLS stream with sound in an RDK-E image, and both reach the host",
+      "details": [
+        "no RDK-E image is built on this host (no RDK-E image in C:\\Users\\Jens Kristian Jensen\\source\\repos\\emulator-evaluation\\build\\rdke\\x86_64: it has no kernel (Image or bzImage or vmlinuz) and no root file system (rootfs.ext4 or rootfs.img)); rdke/README.md says how one is built"
+      ],
+      "checked_at": "2026-11-29T00:53:50Z",
+      "seconds": 5.1,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
+    },
+    "rdke-health": {
+      "status": "unavailable",
+      "task": "9.4",
+      "description": "an RDK-E image starts without a failed unit, a restart or a crash, and its forwarded ports answer",
+      "details": [
+        "no RDK-E image is built on this host (no RDK-E image in C:\\Users\\Jens Kristian Jensen\\source\\repos\\emulator-evaluation\\build\\rdke\\x86_64: it has no kernel (Image or bzImage or vmlinuz) and no root file system (rootfs.ext4 or rootfs.img)); rdke/README.md says how one is built"
+      ],
+      "checked_at": "2026-11-29T00:53:52Z",
+      "seconds": 0.0,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
+    },
+    "rdke-device": {
+      "status": "unavailable",
+      "task": "9.4",
+      "description": "RDK's services describe the virtual device of an RDK-E image: display, identity, power",
+      "details": [
+        "no RDK-E image is built on this host (no RDK-E image in C:\\Users\\Jens Kristian Jensen\\source\\repos\\emulator-evaluation\\build\\rdke\\x86_64: it has no kernel (Image or bzImage or vmlinuz) and no root file system (rootfs.ext4 or rootfs.img)); rdke/README.md says how one is built"
+      ],
+      "checked_at": "2026-11-29T00:53:53Z",
+      "seconds": 0.0,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
+    },
+    "rdke-rate": {
+      "status": "unavailable",
+      "task": "9.4",
+      "description": "the launcher's window gets an RDK-E image's pictures at the pace its compositor shows them, with emulated graphics",
+      "details": [
+        "no RDK-E image is built on this host (no RDK-E image in C:\\Users\\Jens Kristian Jensen\\source\\repos\\emulator-evaluation\\build\\rdke\\x86_64: it has no kernel (Image or bzImage or vmlinuz) and no root file system (rootfs.ext4 or rootfs.img)); rdke/README.md says how one is built"
+      ],
+      "checked_at": "2026-11-29T00:53:54Z",
+      "seconds": 0.0,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
+    },
+    "rdke-rate-host": {
+      "status": "unavailable",
+      "task": "9.4",
+      "description": "the same with the host's GPU drawing for the RDK-E image (--graphics host)",
+      "details": [
+        "no RDK-E image is built on this host (no RDK-E image in C:\\Users\\Jens Kristian Jensen\\source\\repos\\emulator-evaluation\\build\\rdke\\x86_64: it has no kernel (Image or bzImage or vmlinuz) and no root file system (rootfs.ext4 or rootfs.img)); rdke/README.md says how one is built"
+      ],
+      "checked_at": "2026-11-29T00:53:56Z",
+      "seconds": 0.0,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
+    },
+    "rdke-rate-host-60": {
+      "status": "unavailable",
+      "task": "9.4",
+      "description": "the same for a 1920x1080 stream of 60 frames a second, with what the player says it showed",
+      "details": [
+        "no RDK-E image is built on this host (no RDK-E image in C:\\Users\\Jens Kristian Jensen\\source\\repos\\emulator-evaluation\\build\\rdke\\x86_64: it has no kernel (Image or bzImage or vmlinuz) and no root file system (rootfs.ext4 or rootfs.img)); rdke/README.md says how one is built"
+      ],
+      "checked_at": "2026-11-29T00:54:10Z",
+      "seconds": 12.7,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
+    },
+    "rdke-browser-other-graphics": {
+      "status": "unavailable",
+      "task": "9.4",
+      "description": "rdke-browser with the graphics an RDK-E image does not get unasked on this host",
+      "details": [
+        "no RDK-E image is built on this host (no RDK-E image in C:\\Users\\Jens Kristian Jensen\\source\\repos\\emulator-evaluation\\build\\rdke\\x86_64: it has no kernel (Image or bzImage or vmlinuz) and no root file system (rootfs.ext4 or rootfs.img)); rdke/README.md says how one is built"
+      ],
+      "checked_at": "2026-11-29T00:54:12Z",
+      "seconds": 0.0,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
+    },
+    "rdke-launcher-other-graphics": {
+      "status": "unavailable",
+      "task": "9.4",
+      "description": "rdke-launcher with the graphics an RDK-E image does not get unasked on this host",
+      "details": [
+        "no RDK-E image is built on this host (no RDK-E image in C:\\Users\\Jens Kristian Jensen\\source\\repos\\emulator-evaluation\\build\\rdke\\x86_64: it has no kernel (Image or bzImage or vmlinuz) and no root file system (rootfs.ext4 or rootfs.img)); rdke/README.md says how one is built"
+      ],
+      "checked_at": "2026-11-29T00:54:13Z",
+      "seconds": 0.0,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
+    },
+    "rdke-video-other-graphics": {
+      "status": "unavailable",
+      "task": "9.4",
+      "description": "rdke-video with the graphics an RDK-E image does not get unasked on this host",
+      "details": [
+        "no RDK-E image is built on this host (no RDK-E image in C:\\Users\\Jens Kristian Jensen\\source\\repos\\emulator-evaluation\\build\\rdke\\x86_64: it has no kernel (Image or bzImage or vmlinuz) and no root file system (rootfs.ext4 or rootfs.img)); rdke/README.md says how one is built"
+      ],
+      "checked_at": "2026-11-29T00:54:19Z",
+      "seconds": 5.1,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
+    },
+    "rdke-aamp-other-graphics": {
+      "status": "unavailable",
+      "task": "9.4",
+      "description": "rdke-aamp with the graphics an RDK-E image does not get unasked on this host",
+      "details": [
+        "no RDK-E image is built on this host (no RDK-E image in C:\\Users\\Jens Kristian Jensen\\source\\repos\\emulator-evaluation\\build\\rdke\\x86_64: it has no kernel (Image or bzImage or vmlinuz) and no root file system (rootfs.ext4 or rootfs.img)); rdke/README.md says how one is built"
+      ],
+      "checked_at": "2026-11-29T00:54:26Z",
+      "seconds": 5.0,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
+    },
+    "rdke-health-other-graphics": {
+      "status": "unavailable",
+      "task": "9.4",
+      "description": "rdke-health with the graphics an RDK-E image does not get unasked on this host",
+      "details": [
+        "no RDK-E image is built on this host (no RDK-E image in C:\\Users\\Jens Kristian Jensen\\source\\repos\\emulator-evaluation\\build\\rdke\\x86_64: it has no kernel (Image or bzImage or vmlinuz) and no root file system (rootfs.ext4 or rootfs.img)); rdke/README.md says how one is built"
+      ],
+      "checked_at": "2026-11-29T00:54:27Z",
+      "seconds": 0.0,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
+    },
+    "rdke-device-other-graphics": {
+      "status": "unavailable",
+      "task": "9.4",
+      "description": "rdke-device with the graphics an RDK-E image does not get unasked on this host",
+      "details": [
+        "no RDK-E image is built on this host (no RDK-E image in C:\\Users\\Jens Kristian Jensen\\source\\repos\\emulator-evaluation\\build\\rdke\\x86_64: it has no kernel (Image or bzImage or vmlinuz) and no root file system (rootfs.ext4 or rootfs.img)); rdke/README.md says how one is built"
+      ],
+      "checked_at": "2026-11-29T00:54:29Z",
+      "seconds": 0.0,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
+    },
+    "doctor": {
+      "status": "pass",
+      "task": "9.2",
+      "description": "the launcher shows what it finds on the host, and names what is missing",
+      "details": [
+        "the command shows the host, the VM emulators, the accelerator, the container runtime, the sound output, the windows, graphics acceleration in VM and in container mode with the reason, and the state of 4 target images",
+        "it ended with status 0 and named 0 missing dependencies; of the simulated ARM targets it says: ARM64: set up; ARM32: set up",
+        "with qemu-system-x86_64 hidden from the launcher (a stand-in for a host without it) it named that as missing, pointed to the setup script and ended with status 1",
+        "with qemu-system-arm hidden, it said that the ARM32 target is not set up and named the setup option, named no missing dependency for it, and ended with status 0 as before"
+      ],
+      "checked_at": "2026-11-29T00:54:49Z",
+      "seconds": 18.5,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
+    },
+    "report-serve": {
+      "status": "pass",
+      "task": "9.2",
+      "description": "the results command serves the page and all that it reads",
+      "details": [
+        "the results command served the page, and over one connection that it kept open: the list of 312 records and each record, 4 verification records, the known issues, what is stated about the machines, and the disk space and time values",
+        "the server does not answer on the host's own network address: the page is served to this host only"
+      ],
+      "checked_at": "2026-11-29T00:54:53Z",
+      "seconds": 2.8,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
+    },
+    "report-page": {
+      "status": "pass",
+      "task": "9.2",
+      "description": "the results page shows every record and its sections",
+      "details": [
+        "rendered without a window by chrome.exe, the page says that it shows 312 records, which is the number of record files, and that none could not be read",
+        "it has the hosts, the support matrix with the list of known issues, 47 charts, and 3 tables of disk space and times",
+        "not checked: choosing the hosts, relative values, and what pointing at a row or a cell shows"
+      ],
+      "checked_at": "2026-11-29T00:55:43Z",
+      "seconds": 1.9,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
+    },
+    "build-cleanup": {
+      "status": "pass",
+      "task": "9.2",
+      "description": "a build removes the project's earlier images and nothing else",
+      "details": [
+        "with stand-ins in the container engine, the clean-up after a build removed the project's image of another version and the image a later build had replaced, and said so: removed from the container engine: 2 images of earlier builds",
+        "it left the 4 target images of version 0.6.2 and an image that is not the project's",
+        "it asked the engine to remove the build steps unused for 48h; the check held that request back, so no build step was removed",
+        "not checked: the option that keeps earlier builds, and the removal of build steps itself"
+      ],
+      "checked_at": "2026-11-29T00:55:53Z",
+      "seconds": 9.0,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
+    },
+    "setup-check": {
+      "status": "pass",
+      "task": "9.2",
+      "description": "the setup script checks and lists without installing or removing",
+      "details": [
+        "asked to check only, the setup script ended with status 1: Missing: redrat-driver. Run setup without -Check to install.; its record of what it installed is unchanged",
+        "asked to list what the uninstall option would remove, it listed and removed nothing; its record has 7 entries, as before",
+        "not checked: installing, asking before it, the optional extras and the package managers, which need a host where something is missing"
+      ],
+      "checked_at": "2026-11-29T00:55:58Z",
+      "seconds": 3.7,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
+    },
+    "vm-x86_64": {
+      "status": "pass",
+      "task": "9.2",
+      "description": "the simulated x86-64 guest starts, and is outside the matrix",
+      "details": [
+        "the evaluation matrix has no x86-64 guest mode (container, vm-native, vm-arm32, vm-arm64)",
+        "x86_64 guest on tcg simulating the CPU model max booted in 14.1s and ran the prompt workload"
+      ],
+      "checked_at": "2026-11-29T00:56:22Z",
+      "seconds": 22.8,
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image_definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
     }
   }
 }

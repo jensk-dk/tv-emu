@@ -5,3 +5,5 @@ __pycache__/
 # Made by rdke/build.sh (rdke/lib.sh, fetch_media)
 rdke/meta-tvemu-rdke/recipes-apps/tvemu-media/files/avc.mp4
 rdke/meta-tvemu-rdke/recipes-apps/tvemu-media/files/hls/
+# Left on Windows by "podman machine ssh" when the ssh it runs takes NUL for a file name
+/NUL

@@ -513,6 +513,8 @@ def launch(opts):
                 read_back = not kind and display["provider"] == "host" and graphics.dbus_read_back(qemu)
                 if read_back:
                     display_backend = graphics.DBUS_READ_BACK_DISPLAY
+                if display_backend == graphics.DBUS_READ_BACK_DISPLAY:
+                    host.RUN_ENV.update(graphics.read_back_environment())
                 if display["screen_hold"] and read_back:
                     capture_args, capturer, capture_directory = graphics.read_back_capture()
                     display_args += capture_args

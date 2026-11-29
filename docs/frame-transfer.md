@@ -4,7 +4,9 @@ How a picture of a VM's display gets from QEMU into the launcher's window on
 the three hosts, what each way costs, what limits the rate today, and what the
 best way is for each host. Written on 2026-11-24 from measurements on the
 Linux host (with its own QEMU 8.2.2 and with a QEMU 11.0.0 built for this)
-and from QEMU's source; nothing was run on Windows for it. The macOS part was
+and from QEMU's source; nothing was run on Windows for it then. The Windows
+part was run on the Windows host on 2026-11-28 ("Run on the Windows host"
+below, which is the one to go by for Windows). The macOS part was
 first written from the source alone and then run on the Mac the same day:
 "Measured on the Mac" below has what came of it, and where it differs from
 what was read, that section is the one to go by.
@@ -25,8 +27,8 @@ compositor's output ([target/src/emuscreen.c](../target/src/emuscreen.c)).
 | Linux | host GPU (virgl) | D-Bus with the GPU's buffer (no copy): 30 a second with QEMU 8.2.2, 60 with QEMU 11.0.0; VNC, where the host does not take the buffers: 22 | QEMU 8.2 answers the GPU's fences every 10 ms | as it is, with QEMU 11 | 60 needs QEMU 11 with virglrenderer 1.1.2 or later, which Ubuntu 24.04 does not have: a build of both (`EMU_QEMU_DIR`) |
 | macOS | emulated | D-Bus, pixels over a socket: 60 a second | none at 1080p | keep | nothing |
 | macOS | host GPU (experimental QEMU) | D-Bus with a read-back in QEMU: 60 a second (measured on 2026-11-24 with this project's change to that QEMU; before it, QEMU's own window only, at 25) | none at 1080p | keep | the experimental QEMU built with the change (`./setup.sh --experimental-qemu`) |
-| Windows | emulated | VNC | VNC's 30 ms look | D-Bus, shared memory | to be tried: whether the QEMU build has the D-Bus display |
-| Windows | host GPU | QEMU's own window only | the display without a window stays black | D-Bus with the shared Direct3D texture (no copy), else read-back into shared memory | the same, and a viewer change |
+| Windows | emulated | D-Bus, shared memory (since 2026-11-28; VNC before): every frame of the OpenGL ES test at 1080p (39 a second) and at 4K (5) | none seen at 1080p | keep | nothing: winget's QEMU 11.1.0 has the D-Bus display |
+| Windows | host GPU | D-Bus: read-back in QEMU into shared memory, with ANGLE on the driver's OpenGL (since 2026-11-28; QEMU's own window only before): 59 a second at 1080p, the screen's pace, and 45 at 4K | the read-back, at 4K | the shared Direct3D texture drawn by the viewer without a copy | a viewer that draws a Direct3D texture, and uniform buffers in the target with ANGLE on Direct3D 11 (it has one block too few for Mesa; "Run on the Windows host") |
 
 The three findings behind the table:
 
@@ -695,13 +697,168 @@ build, and is of no use on macOS (above).
 
 ### Windows
 
-1. **Try the D-Bus display at all** (`-display help`). If the build has it,
-   emulated graphics goes from VNC to shared memory (`Win32.Map`), which
-   ends VNC's 30 ms look as it did on the other two hosts.
-2. **Host graphics** then has the read-back into the same shared memory
-   without a change to the viewer, if it does not stay black as
-   `egl-headless` does, and the shared Direct3D texture as the way without
-   a copy, for which the viewer needs native calls.
+1. **The D-Bus display with shared memory** (`Win32.Map`) for emulated
+   graphics. Done on 2026-11-28 ("Run on the Windows host").
+2. **Host graphics** by the read-back into the same shared memory, without
+   a change to the viewer. Done the same day; it is not black as
+   `egl-headless` is. It needs ANGLE on the driver's OpenGL for the target
+   to get enough OpenGL ES for Flutter.
+3. **No copy** would be the shared Direct3D texture drawn by the viewer
+   itself. The listener reads that texture today (a GPU copy and a
+   read-back in the listener, in place of QEMU's read-back), which was the
+   faster of the two for OpenGL ES; it is of use only once the target gets
+   more than OpenGL ES 2.0 with ANGLE on Direct3D 11, which one uniform
+   block too few keeps from it ("Run on the Windows host"). With the host
+   idle the two were close: 153 against 141 frames a second.
+
+### Run on the Windows host
+
+2026-11-28, `windows-x86_64@intel-core-i7-10700k`, Windows 11, NVIDIA RTX
+4070 (driver 32.0.16.1088), QEMU 11.1.0 from winget, Python 3.13, target
+image 0.6.2, host-native under the Windows Hypervisor Platform. The numbers
+of 2026-11-28 are single runs made while the host was building images;
+those of 2026-11-29 are medians of three runs with the host idle, of the
+OpenGL ES and Flutter tests at 10 s each.
+
+- **The build has the D-Bus display** (`-display help` lists `dbus`), with
+  the shared memory and the Direct3D texture.
+- **The connection.** QEMU takes its end of the socket pair with
+  `get-win32-socket` and `add_client`, and the listener's socket as the
+  description of a duplicate in `RegisterListener`, as read. Three things
+  were not as expected:
+  - The sockets have to be Unix sockets. QEMU learns its listener's process
+    from the socket, and only such a socket tells it; without the process
+    it shares nothing. Python has none on Windows, so the listener makes
+    the pair with Windows' own calls
+    ([emulator/dbusdisplay.py](../emulator/dbusdisplay.py)).
+  - A socket bound in a directory under the user's `AppData` by a program
+    that Windows runs as a packaged application is not there afterwards,
+    though no call fails. The listener then makes the pair in the
+    launcher's `build/run`.
+  - QEMU turns the user's security identifier down as the login (`AUTH
+    EXTERNAL`), with and without it in the first line, and takes a client
+    without a name (`AUTH ANONYMOUS`). The cause, looked into on
+    2026-11-29: it is GLib, not QEMU and not the listener. QEMU's GLib is
+    2.88.3, whose check of an `EXTERNAL` login
+    (`data_matches_credentials` in `gio/gdbusauthmechanismexternal.c`)
+    compares the user on Unix only; on any other system it has a note
+    that the comparison is still to be written and matches nothing. QEMU
+    answers `REJECTED EXTERNAL ANONYMOUS DBUS_COOKIE_SHA1` to the
+    identifier, to an empty identity and to `AUTH` alone alike. That is
+    why QEMU's `ui/dbus.c` adds
+    `G_DBUS_CONNECTION_FLAGS_AUTHENTICATION_ALLOW_ANONYMOUS` on Windows
+    and nowhere else: the login without a name is the one QEMU means
+    there. GLib's development branch has the comparison for Windows (the
+    user of the process at the socket's other end, for GLib 2.92), so a
+    later QEMU build will take the identifier, which the listener still
+    sends first. Who may connect is decided by who holds the socket: one
+    of a pair that only the launcher and QEMU have.
+- **Emulated graphics** come in the shared memory (`ScanoutMap`,
+  `UpdateMap`): the window's picture is right pixel for pixel
+  (`window-display-vm` with `--graphics emulated` in the whole run).
+- **Host graphics, ANGLE as it comes (Direct3D 11).** QEMU hands over a
+  shared Direct3D 11 texture and nothing else: to a listener without that
+  interface it makes the call all the same, fails ("assertion
+  'G_IS_DBUS_PROXY (proxy)' failed") and holds the target's drawing for
+  good ("no gl-unblock within one second"). The listener therefore has the
+  interface: it opens the texture, copies it on the GPU when QEMU says it
+  changed, answers, and reads the copy when a picture is wanted. The
+  picture is right and the right way up. The OpenGL ES test drew 156
+  frames a second at 1920x1080. But the target is offered OpenGL ES 2.0
+  only this way, and the Flutter test ends at its first frame ("Failed to
+  complete framebuffer").
+- **Why OpenGL ES 2.0, looked into on 2026-11-29: one uniform block too
+  few.** ANGLE is not what holds the target back. Asked the way QEMU and
+  virglrenderer ask, it gives an OpenGL ES 3.1 context with either
+  backend, and what virglrenderer tells the target is the same in all
+  that matters (shading language 3.10, array textures, transform
+  feedback, the formats). One number differs: uniform blocks for a shader
+  stage, 12 with Direct3D 11 and 14 with the driver's OpenGL. Direct3D 11
+  has 14 places for constant buffers in a stage and ANGLE keeps two for
+  itself, which leaves OpenGL ES 3.0's least, 12. virglrenderer hands the
+  host's number on as it is; Mesa in the target takes one off for a
+  program's ordinary uniforms (`st_init_limits` in
+  `src/mesa/state_tracker/st_extensions.c`) and has uniform buffers only
+  from 12 up. With 11 it has none, and OpenGL ES 3.0 asks for them
+  (`compute_version_es2` in `src/mesa/main/version.c`): the target's
+  desktop OpenGL lists every extension that version needs but
+  `GL_ARB_uniform_buffer_object`. Shown by turning it on in the target:
+  with `MESA_EXTENSION_OVERRIDE=+GL_ARB_uniform_buffer_object` in the
+  workload's environment and ANGLE on Direct3D 11 the target has OpenGL
+  ES 3.1 and the Flutter test runs (58.8 frames a second at 1920x1080,
+  OpenGL ES 136; one run). virglrenderer reported one error from the
+  Flutter application in that run (`Unknown 1286`, a framebuffer that is
+  not complete), as it does where Flutter ends without the override; the
+  picture was not looked at. So the fault is between virglrenderer and
+  Mesa, which count the blocks differently, and shows on any host that
+  has just the least number.
+- **What the shared texture would gain is less than first measured.** On
+  the host with nothing else running, one run each at 1920x1080 without a
+  window: OpenGL ES 141 frames a second with ANGLE on the driver's OpenGL
+  and 153 on Direct3D 11 (136 in the run with the override); Flutter 57
+  and 59, which is the display's pace (run from the target's prompt, so
+  not to be set beside the workload's own numbers below). With Direct3D 11, and not with the driver's OpenGL, QEMU
+  reports an error for the target's first display settings
+  (`virtio_gpu_virgl_process_cmd: ctrl 0x103, error 0x1203`), which was
+  not looked into; the display came all the same.
+- **Not done:** to use Direct3D 11 the target would need that variable,
+  which is a change to what a target is given and tells it of a twelfth
+  block it does not have (a program with 12 blocks in a stage would fail
+  to link). It can be given without a new image: the kernel hands a
+  `NAME=value` it does not know on to the target's first program. Left
+  for the user to decide.
+- **Host graphics, ANGLE on the driver's OpenGL**
+  (`ANGLE_DEFAULT_PLATFORM=gl` in QEMU's environment, which the launcher
+  sets for this display). The target has OpenGL ES 3.1, Flutter runs, and
+  QEMU has no Direct3D texture to share: it reads each picture back into
+  the shared memory. Measured again on 2026-11-29 with the host idle,
+  medians of three runs (lowest to highest), frames a second:
+
+  | without a window | OpenGL ES | Flutter |
+  |---|---|---|
+  | 1920x1080, host GPU | 112.3 (112.0 to 113.1) | 58.5 (57.6 to 58.6) |
+  | 1920x1080, emulated | 48.6 (48.0 to 49.1) | 8.3 (8.1 to 8.4) |
+  | 3840x2160, host GPU | 107.6 (107.3 to 108.5) | 31.6 (29.5 to 33.0) |
+  | 3840x2160, emulated | 6.8 (6.8 to 6.9) | 1.9 (1.8 to 1.9) |
+
+  While images were built on 2026-11-28 the host GPU's numbers were 94 to
+  104 and 47 to 56 at 1920x1080, and 34 to 47 and 15 to 25 at 3840x2160:
+  the read-back takes host CPU, and a busy host showed most at 4K. ANGLE
+  prints two errors about `texImage2D` when QEMU
+  starts; nothing was seen to come of them. ANGLE on Vulkan
+  (`ANGLE_DEFAULT_PLATFORM=vulkan`) gave no result at all in one run.
+- **Captures** come from a listener in the launcher itself, as on the Mac,
+  and a 4K display is captured whole (`resolution-vm`,
+  `graphics-host-vm`, `video-host-vm` pass). That listener takes a picture
+  only when one is captured: taking every one cost the target frames.
+- **QEMU ends cleanly** with this display; in its own SDL window it still
+  ends with an access violation after the target has shut down.
+- **The launcher's window**, 2026-11-29, the host idle, medians of three
+  runs (lowest to highest): what the test drew a second, and the updates
+  of its picture the window took a second while the test ran.
+
+  | in the launcher's window | OpenGL ES drew | window took | Flutter drew | window took |
+  |---|---|---|---|---|
+  | 1920x1080, host GPU | 100.4 (100.2 to 102.5) | 59.3 (59.1 to 59.5) | 42.9 (37.3 to 45.2) | 73.1 (58.5 to 80.6) |
+  | 1920x1080, emulated | 38.6 (38.5 to 39.5) | 38.7 (38.6 to 40.0) | 6.7 (6.7 to 6.7) | 15.5 (15.1 to 15.6) |
+  | 3840x2160, host GPU | 86.2 (46.9 to 91.9) | 45.1 (44.9 to 47.8) | 18.4 (17.6 to 18.6) | 33.7 (33.4 to 34.6) |
+  | 3840x2160, emulated | 5.2 (5.2 to 5.3) | 10.3 (10.2 to 10.5) | 1.6 (1.6 to 1.6) | 3.6 (3.6 to 3.7) |
+
+  With the host GPU the window takes the OpenGL ES test's pictures at the
+  screen's pace at 1920x1080 and 45 a second at 3840x2160, where one run
+  of three drew half of what the others did (46.9). An update is not
+  always a whole frame: for Flutter, and for emulated graphics at
+  3840x2160, the window counted about two for each frame drawn, so those
+  columns say that pictures arrive, not how many frames. The window costs
+  the target frames against no window: OpenGL ES 100 for 112 and Flutter
+  43 for 58 at 1920x1080, and Flutter 18 for 32 at 3840x2160. In QEMU's
+  own window (`--option window=qemu`) the tests drew 181.8 (177.5 to
+  182.5) and 59.0 at 1920x1080 and 115.3 (111.3 to 121.1) and 27.4 at
+  3840x2160. The simulated ARM64 and ARM32 targets
+  are shown there with host graphics as well (`window-display-vm-arm64`,
+  `window-display-vm-arm32` in the whole run of 2026-11-28 and 29).
+- **Not measured:** the window's rate for video, and in whole frames
+  where an update is part of one.
 
 ### In common
 
@@ -737,8 +894,10 @@ and QEMU chooses by that.
   and Vulkan was drawn by the target's CPU, since QEMU 8.2.2 maps none.
   The experimental QEMU was not installed there, so QEMU 11 and Vulkan on
   an Intel GPU from a VM are not tried, and no other check was run.
-- **Anything on Windows.** All of it is read from the source and from the
-  launcher's earlier notes.
+- **On Windows:** what "Run on the Windows host" lists as not measured; the
+  picture of the Flutter test with ANGLE on Direct3D 11 and uniform
+  buffers turned on in the target; the error QEMU reports for the first
+  display settings with Direct3D 11.
 - **On macOS:** everything listed as not measured under "Measured on the
   Mac".
 - **3840x2160.** The copy times are for 1920x1080.

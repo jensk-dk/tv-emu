@@ -151,14 +151,15 @@ How far this has been run (2026-11-17):
   container engine of its own, so the build emulation was not tried there.
 - The package lists for dnf, zypper and pacman were split in the same way
   and not run again.
-- `setup.ps1` has not been run on Windows since the change. PowerShell on
-  Linux read it without errors, and its new check gave the expected lines
-  with stand-ins for the programs on the host.
+- `setup.ps1` was run on the Windows host on 2026-11-28 with the option
+  (`setup.cmd -ArmTargets -Yes`): it found QEMU's ARM emulators and the ARM
+  build emulation, both there already, and replaced Qt for Python 6.12 by
+  6.11.3. Without the option it was not run there, nor on a Windows host
+  that lacks the ARM parts.
 - The launcher's answers for a host without the ARM32 emulator, and `./emu
   verify` ending the ARM32 checks as "unavailable", were tried on the macOS
   host with stand-ins; no build was started.
-- Neither script has been run on the Linux or the Windows host since the
-  change.
+- `setup.sh` has not been run on the Linux host since the change.
 
 Qt is the one part of the launcher that is not Python's standard library. It
 is installed with pip from the Python Package Index into a Python environment
@@ -651,27 +652,47 @@ What the verified hosts offer; `./emu doctor` shows it for any host:
   (Mesa) cannot render with. On a host with an Intel GPU (Mesa's driver,
   Podman) the target draws on the GPU, with OpenGL ES and with Vulkan, and
   `graphics-host-container` passes (2026-11-26; one host, that check only).
-- Windows on x86-64, VM mode with `--window`: host acceleration, in QEMU's
-  own window. QEMU 11.1.0
-  maps OpenGL ES to the host GPU and shows it in its window. On an NVIDIA GPU
-  the OpenGL ES test ran at 175 frames/s and the Flutter test at 59, against
-  99 and 17 emulated in the same window. A simulated ARM64 target gets it as
-  well: OpenGL ES at 75 frames/s, against 2 emulated. Vulkan stays on the
-  target CPU. Two limits:
-  - QEMU ends with an access violation once the target has shut down. The
-    workload's results are complete by then; the launcher reports the status.
-  - Such a display cannot be captured, so `--screenshot` says so instead of
-    saving a picture, and `./emu verify` does not cover this path.
-- Windows on x86-64, VM mode without a window: emulated. The display QEMU
-  offers for host rendering without a window (`egl-headless`) stays black, so
-  the launcher does not use it there.
+- Windows on x86-64 (QEMU 11.1.0 from winget, NVIDIA GPU), VM mode: host
+  acceleration, with and without a window, since 2026-11-28. QEMU maps
+  OpenGL ES to the host GPU and hands each picture to a listener of its
+  D-Bus display, which is the launcher's window, or the launcher itself
+  when a picture is captured ([emulator/dbusdisplay.py](emulator/dbusdisplay.py)).
+  `./emu verify` covers this path there now (`graphics-host-vm`,
+  `video-host-vm`), by a capture of the display, and a 4K display is
+  captured whole. Without a window at 1080p the OpenGL ES test ran at 112
+  frames/s and the Flutter test at 58, against 49 and 8 emulated; at 4K at
+  108 and 32, against 7 and 2 (medians of three runs on 2026-11-29, the
+  host idle). Vulkan stays on the
+  target CPU. QEMU ends cleanly. Three things to know:
+  - QEMU's OpenGL ES on Windows is ANGLE. The launcher has ANGLE draw with
+    the GPU driver's OpenGL for such a display (`ANGLE_DEFAULT_PLATFORM=gl`
+    in QEMU's environment, unless the variable is set already). With
+    ANGLE's own choice, Direct3D 11, the target is offered OpenGL ES 2.0
+    only and the Flutter test ends at its first frame: Direct3D 11 leaves
+    the target one uniform block short of what Mesa wants for OpenGL ES 3
+    ([docs/frame-transfer.md](docs/frame-transfer.md), "Run on the Windows
+    host"). QEMU then shares the picture as a Direct3D texture and reads
+    nothing back, which made the OpenGL ES test a little faster (153
+    against 141 frames/s in one run each from the target's prompt). The
+    listener takes both.
+  - QEMU reads each picture back from the GPU for the listener. At 4K
+    that costs Flutter its pace (32 frames/s without a window, 18 in the
+    launcher's window); the OpenGL ES test kept 108 without a window.
+  - `--option window=qemu` still gets QEMU's own window, where the OpenGL ES
+    test ran at 182 frames/s and Flutter at 59 at 1080p, and at 115 and 27
+    at 4K (medians of three runs, the host idle). That window has no
+    toolbar and no remote control keys, its display cannot be captured, and
+    QEMU ends with an access violation once the target has shut down; the
+    workload's results are complete by then, and the launcher reports the
+    status.
 - Windows on x86-64, container mode: emulated. Podman's engine in WSL has no
   GPU render node.
 
 The launcher captures a VM's display through QEMU's machine protocol. QEMU
 refuses that while the display is a texture on the host GPU. Without a window
-the capture is then read from QEMU's VNC server. That works on Linux, up to
-2560x2048 pixels; on Windows it returns the black display described above.
+the capture is then read from QEMU's VNC server on Linux, up to 2560x2048
+pixels. On Windows and with the experimental QEMU on macOS it comes from
+QEMU's D-Bus display, whole.
 
 ### Display window
 
@@ -697,9 +718,13 @@ the emulator.
   ([emulator/gui/gldisplay.py](emulator/gui/gldisplay.py)); `./emu doctor`
   says whether the host's Qt and graphics driver take them, and where they
   do not, or with `--option window-display=vnc`, it is QEMU's VNC server on
-  a socket of the run. On Windows it is the VNC server on a loopback port.
-  On macOS and Linux, for a display that the target's CPU renders, it is
-  QEMU's D-Bus display over a private socket pair
+  a socket of the run. On Windows a display that the host's GPU renders
+  comes over QEMU's D-Bus display as well, read back by QEMU into memory
+  that the window shares, or as a shared Direct3D texture that the window's
+  listener reads. For a display that the target's CPU renders, it is
+  QEMU's D-Bus display over a private socket pair on all three hosts
+  (on Windows since 2026-11-28, in memory that QEMU shares; before that
+  it was the VNC server, which `--option window-display=vnc` still gets)
   ([emulator/dbusdisplay.py](emulator/dbusdisplay.py)): QEMU's VNC server
   passed on 15 to 20 pictures a second of a display that changed 35 times a
   second, and over D-Bus the window gets each of them (60 a second of the
@@ -713,8 +738,8 @@ the emulator.
   ([target/src/emuscreen.c](target/src/emuscreen.c)). That is done only
   while a window is open, and it is not free: see the limits below.
 - **QEMU's own window.** Where QEMU can show a display that is rendered on
-  the host GPU only in a window of its own (the experimental QEMU on macOS,
-  and QEMU on Windows), and host acceleration is asked for or preferred, the
+  the host GPU only in a window of its own (an experimental QEMU on macOS
+  without this project's change), and host acceleration is asked for or preferred, the
   display is shown there, as before: without toolbar, scaling control or
   remote control keys. `--graphics emulated` gets the launcher's window, and
   so does `--window`, `--fullscreen`, or a workload that is operated with
@@ -729,9 +754,14 @@ Limits:
   as well). Run on the Linux host too (X11, KDE Plasma), in all four modes
   at 720p; there a VM's display is rendered on the host GPU and still shown
   in the launcher's window.
-- On Windows, QEMU shows a display rendered on the host GPU only in its own
-  window, so `--mode vm --window --graphics host` gets that window there,
-  without toolbar or keys; use `--graphics emulated` for the launcher's.
+- On Windows the launcher's window shows a display rendered on the host GPU
+  since 2026-11-28 (`window-display-vm` passes with it, for the simulated
+  ARM targets too). At 1920x1080 the window got 59 pictures a second of
+  the OpenGL ES test with the host GPU, which is the screen's pace (the
+  test drew 100), and every frame of it with emulated graphics (39 a
+  second); at 3840x2160 it got 45 a second with the host GPU (the test
+  drew 86) and every frame emulated (5). Medians of three runs on
+  2026-11-29, the host idle.
 - Where the launcher's window reads a VM's display from QEMU's VNC server,
   QEMU 8.2 (the Linux host's) serves no more than 2560x2048 pixels. Of a 4K
   display the window then shows the top left part, and the launcher says

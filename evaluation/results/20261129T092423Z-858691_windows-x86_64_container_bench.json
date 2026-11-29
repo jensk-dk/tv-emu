@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "run_id": "20261129T092423Z-858691",
+  "recorded_at": "2026-11-29T09:24:51Z",
+  "host": {
+    "id": "windows-x86_64",
+    "machine": "intel-core-i7-10700k",
+    "os": "windows",
+    "os_version": "10.0.26300",
+    "arch": "x86_64",
+    "cpu_model": "Intel(R) Core(TM) i7-10700K CPU @ 3.80GHz",
+    "cpus": 16,
+    "memory_bytes": 34253012992,
+    "gpus": [
+      {
+        "model": "NVIDIA GeForce RTX 4070",
+        "driver_version": "32.0.16.1088"
+      }
+    ],
+    "python": "3.13.1"
+  },
+  "emulator": {
+    "mode": "container",
+    "variant": "container",
+    "guest_arch": "x86_64",
+    "runtime": "podman client 5.8.10, engine 5.8.10",
+    "engine": {
+      "cpus": 16,
+      "memory_bytes": 16714489856,
+      "kernel": "6.6.87.2-microsoft-standard-WSL2",
+      "os": "fedora",
+      "rootless": false,
+      "cgroup_controllers": [
+        "cpuset",
+        "cpu",
+        "io",
+        "memory",
+        "hugetlb",
+        "pids",
+        "rdma"
+      ]
+    },
+    "cpus": 4,
+    "memory_mb": 2048,
+    "options": {},
+    "extra_args": []
+  },
+  "image": {
+    "name": "emu-target-debian",
+    "version": "0.6.2",
+    "kind": "container",
+    "arch": "x86_64",
+    "source": {
+      "distribution": "Debian 13 (trixie)",
+      "base_image": "docker.io/library/debian:trixie-slim",
+      "base_image_digest": "sha256:a72b4433de1cf7d6bae0c4cee74d0547f58601a643b3375f070c51600d63b6b2",
+      "apt_snapshot": "20261104T212339Z",
+      "flutter": {
+        "version": "3.47.9",
+        "revision": "c197ca5199e9ee5661e865596c9c07294dfab51c",
+        "repository": "https://github.com/flutter/flutter.git",
+        "architectures": [
+          "x86_64",
+          "arm64"
+        ]
+      },
+      "dash_js": {
+        "version": "5.3.0",
+        "package": "https://registry.npmjs.org/dashjs/-/dashjs-5.3.0.tgz",
+        "package_sha256": "3dbcd4dd957cf0bb885d4059e66b87f56a17c90f00c697d21fbdad1273d8005c",
+        "licence": "BSD-3-Clause"
+      }
+    },
+    "definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc",
+    "build_revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+    "built_at": "2026-11-28T21:39:05Z",
+    "image_id": "c6aad6af086a833191fbadc4f4ec053ee37f48d0b3e159adbf74aa13a0c022e0",
+    "reported_by_target": {
+      "name": "emu-target-debian",
+      "version": "0.6.2",
+      "definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc",
+      "base_image": "docker.io/library/debian:trixie-slim@sha256:a72b4433de1cf7d6bae0c4cee74d0547f58601a643b3375f070c51600d63b6b2",
+      "apt_snapshot": "20261104T212339Z",
+      "debian_version": "13.7",
+      "architecture": "amd64",
+      "packages_sha256": "4154db9113ca88c2ee839d2f5eaf5fa6204754757875d86a7843bd145ad9ae2e"
+    }
+  },
+  "target": {
+    "mode": "container",
+    "machine": "x86_64",
+    "kernel": "6.6.87.2-microsoft-standard-WSL2",
+    "cpus": 4
+  },
+  "workload": {
+    "id": "bench",
+    "version": "1.0.0",
+    "seconds_per_test": 2.0,
+    "threads": 4,
+    "arguments": []
+  },
+  "drivers": {
+    "hwrng": "emulated"
+  },
+  "launcher_revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+  "boot_seconds": 1.819,
+  "duration_seconds": 23.019,
+  "exit_code": 0,
+  "results": [
+    {
+      "area": "cpu",
+      "test": "sha256_1t",
+      "value": 213.107,
+      "unit": "MiB/s",
+      "threads": 1
+    },
+    {
+      "area": "cpu",
+      "test": "sha256_mt",
+      "value": 752.425,
+      "unit": "MiB/s",
+      "threads": 4
+    },
+    {
+      "area": "cpu",
+      "test": "matmul_f64",
+      "value": 4868.827,
+      "unit": "Mflop/s",
+      "threads": 1
+    },
+    {
+      "area": "memory_allocation",
+      "test": "malloc_churn",
+      "value": 15.477,
+      "unit": "Mops/s",
+      "sizes": "16B-128KiB"
+    },
+    {
+      "area": "memory_allocation",
+      "test": "page_fault",
+      "value": 2792.409,
+      "unit": "MiB/s",
+      "page_bytes": 4096
+    },
+    {
+      "area": "memory_bandwidth",
+      "test": "memset",
+      "value": 29947.125,
+      "unit": "MiB/s",
+      "buffer_mib": 64,
+      "rounds": 163
+    },
+    {
+      "area": "memory_bandwidth",
+      "test": "memcpy",
+      "value": 13228.88,
+      "unit": "MiB/s",
+      "buffer_mib": 64,
+      "rounds": 163
+    },
+    {
+      "area": "memory_bandwidth",
+      "test": "stream_triad",
+      "value": 18873.489,
+      "unit": "MiB/s",
+      "buffer_mib": 64,
+      "rounds": 163
+    },
+    {
+      "area": "io",
+      "test": "seq_write",
+      "value": 840.463,
+      "unit": "MiB/s",
+      "file_mib": 256,
+      "block_bytes": 1048576
+    },
+    {
+      "area": "io",
+      "test": "seq_read",
+      "value": 1513.784,
+      "unit": "MiB/s",
+      "file_mib": 256,
+      "block_bytes": 1048576,
+      "direct": true
+    },
+    {
+      "area": "io",
+      "test": "rand_read_4k",
+      "value": 5996.527,
+      "unit": "IOPS",
+      "block_bytes": 4096,
+      "direct": true
+    },
+    {
+      "area": "io",
+      "test": "rand_write_4k",
+      "value": 8836.829,
+      "unit": "IOPS",
+      "block_bytes": 4096,
+      "direct": true
+    },
+    {
+      "area": "io",
+      "test": "sync_write_4k",
+      "value": 343.07,
+      "unit": "IOPS",
+      "block_bytes": 4096
+    }
+  ]
+}

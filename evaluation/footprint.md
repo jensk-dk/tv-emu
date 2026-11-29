@@ -227,10 +227,10 @@ instead.
 | Target: VM image, ARM64 | 1.95 GB | not measured | The build from an empty engine filled the volume at its last step and failed, after 2332 s. A build of 2026-11-15 in a new engine that held the container image only, without `--rebuild` and with no step from the cache, took 38.1 min (2286 s). The same in `build/vm/arm64`: root file system 1.90 GB, kernel 38 MB, initial RAM disk 10 MB |
 | Target: VM image, ARM32 | 1.49 GB | 20.1 min | 2026-11-16, 1207 s from an empty engine. The same in `build/vm/arm32`: root file system 1.47 GB, kernel 6 MB, initial RAM disk 9 MB |
 | All four targets, one after the other in a new engine | | not measured | the volume has too little free space for it: the build of one target alone took up to 27 GB of it |
-| Performance evaluation: container | | 3.0 min for one run of each workload; 10.9 min for the 16 recorded runs | runs recorded 2026-11-11 to 15 (images 0.2.0 to 0.5.0), added up by `evaluation/footprint.py times`. Run again on 2026-11-17 on the new installation with image 0.6.0, not recorded: 3.0 min, and 9.0 min for 12 runs |
-| Performance evaluation: VM, host-native | | 3.2 min for one run of each workload; 11.6 min for the 16 recorded runs | runs recorded 2026-11-11 to 15 (images 0.2.0 to 0.5.0), added up by `evaluation/footprint.py times`. Run again on 2026-11-17 on the new installation with image 0.6.0, not recorded: 3.2 min, and 9.5 min for 12 runs |
-| Performance evaluation: VM, ARM64 target | | 15.9 min for one run of each workload; 61.3 min for the 15 recorded runs | runs recorded 2026-11-11 to 15 (images 0.2.0 to 0.5.0), added up by `evaluation/footprint.py times`. Run again on 2026-11-17 on the new installation with image 0.6.0, not recorded: 16.0 min, and 48.0 min for 12 runs |
-| Performance evaluation: VM, ARM32 target | | 31.2 min for one run of each workload; 102.2 min for the 15 recorded runs | runs recorded 2026-11-11 to 15 (images 0.2.0 to 0.5.0), added up by `evaluation/footprint.py times`. Run again on 2026-11-17 on the new installation with image 0.6.0, not recorded: 20.9 min, and 62.7 min for 12 runs |
+| Performance evaluation: container | | 3.0 min for one run of each workload; 10.9 min for the 16 recorded runs | runs recorded 2026-11-11 to 15 (images 0.2.0 to 0.5.0), added up by `evaluation/footprint.py times`. Run again on 2026-11-17 on the new installation with image 0.6.0, not recorded: 3.0 min, and 9.0 min for 12 runs. Recorded again on 2026-11-29 by `evaluation/measure.py` (`--repeat 3`, image 0.6.2, the host idle): 9.1 min for the 12 runs |
+| Performance evaluation: VM, host-native | | 3.2 min for one run of each workload; 11.6 min for the 16 recorded runs | runs recorded 2026-11-11 to 15 (images 0.2.0 to 0.5.0), added up by `evaluation/footprint.py times`. Run again on 2026-11-17 on the new installation with image 0.6.0, not recorded: 3.2 min, and 9.5 min for 12 runs. Recorded again on 2026-11-29 by `evaluation/measure.py` (`--repeat 3`, image 0.6.2, the host idle): 9.6 min for the 12 runs |
+| Performance evaluation: VM, ARM64 target | | 15.9 min for one run of each workload; 61.3 min for the 15 recorded runs | runs recorded 2026-11-11 to 15 (images 0.2.0 to 0.5.0), added up by `evaluation/footprint.py times`. Run again on 2026-11-17 on the new installation with image 0.6.0, not recorded: 16.0 min, and 48.0 min for 12 runs. Recorded again on 2026-11-29 by `evaluation/measure.py` (`--repeat 3`, image 0.6.2, the host idle): 40.6 min for the 12 runs |
+| Performance evaluation: VM, ARM32 target | | 31.2 min for one run of each workload; 102.2 min for the 15 recorded runs | runs recorded 2026-11-11 to 15 (images 0.2.0 to 0.5.0), added up by `evaluation/footprint.py times`. Run again on 2026-11-17 on the new installation with image 0.6.0, not recorded: 20.9 min, and 62.7 min for 12 runs. Recorded again on 2026-11-29 by `evaluation/measure.py` (`--repeat 3`, image 0.6.2, the host idle): 49.2 min for the 12 runs |
 | Performance evaluation: the four modes, one after the other | | 133.6 min for the 48 runs | 2026-11-17, the runs on the new installation named above: 8017 s from the first launch to the last exit |
 
 What the values leave out, and what taking them showed:
@@ -296,6 +296,17 @@ What the values leave out, and what taking them showed:
   keeps of its machine image, and pip's kept downloads (165 MB). QEMU's own
   uninstaller left four programs and an empty folder in
   `C:\Program Files\qemu` (6 MB).
+- **Measured again on 2026-11-29 with `evaluation/measure.py`**, the
+  stages that remove nothing (`--stages sizes,performance`), so no
+  installation and no build time. The installation was 23.22 GB when the
+  sizes were taken: Podman's machine and its downloads 20.66 GB, QEMU
+  1.26 GB, the project's own host software in `build/host` 1.07 GB,
+  Podman 71 MB and pip's kept downloads 162 MB. The targets' sizes are as
+  in the table. All 48 runs ended normally and are in
+  `evaluation/results/`; `evaluation/footprint.py times` gives one run of
+  each workload as 3.0, 3.2, 12.8 and 16.1 min for the four modes, over
+  all recorded runs. `evaluation/footprint/` has the values as the script
+  wrote them.
 - **The runs on the new installation are not results.** They were made to
   see that the installation as measured performs like the one the results
   were recorded on, and they are not in `evaluation/results/`. All 48 ended

@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "run_id": "20261129T095052Z-4a8d75",
+  "recorded_at": "2026-11-29T09:52:14Z",
+  "host": {
+    "id": "windows-x86_64",
+    "machine": "intel-core-i7-10700k",
+    "os": "windows",
+    "os_version": "10.0.26300",
+    "arch": "x86_64",
+    "cpu_model": "Intel(R) Core(TM) i7-10700K CPU @ 3.80GHz",
+    "cpus": 16,
+    "memory_bytes": 34253012992,
+    "gpus": [
+      {
+        "model": "NVIDIA GeForce RTX 4070",
+        "driver_version": "32.0.16.1088"
+      }
+    ],
+    "python": "3.13.1"
+  },
+  "emulator": {
+    "mode": "vm",
+    "variant": "vm-arm64",
+    "guest_arch": "arm64",
+    "accelerator": "tcg",
+    "cpu_model": "cortex-a53",
+    "machine": "virt",
+    "runtime": "QEMU emulator version 11.1.0 (v11.1.0-12130-ge470268ff4)",
+    "display": {
+      "resolution": "1920x1080"
+    },
+    "graphics": {
+      "requested": "auto",
+      "provider": "host",
+      "reason": "QEMU maps the target's OpenGL ES to the host GPU (virtio-gpu with virglrenderer), without a window (QEMU's D-Bus display; a picture is read back from the GPU when one is captured)",
+      "device": "virtio-gpu with virglrenderer (OpenGL ES on the host GPU)"
+    },
+    "cpus": 4,
+    "memory_mb": 2048,
+    "options": {},
+    "extra_args": []
+  },
+  "image": {
+    "name": "emu-target-debian",
+    "version": "0.6.2",
+    "kind": "vm",
+    "arch": "arm64",
+    "source": {
+      "distribution": "Debian 13 (trixie)",
+      "base_image": "docker.io/library/debian:trixie-slim",
+      "base_image_digest": "sha256:a72b4433de1cf7d6bae0c4cee74d0547f58601a643b3375f070c51600d63b6b2",
+      "apt_snapshot": "20261104T212339Z",
+      "flutter": {
+        "version": "3.47.9",
+        "revision": "c197ca5199e9ee5661e865596c9c07294dfab51c",
+        "repository": "https://github.com/flutter/flutter.git",
+        "architectures": [
+          "x86_64",
+          "arm64"
+        ]
+      },
+      "dash_js": {
+        "version": "5.3.0",
+        "package": "https://registry.npmjs.org/dashjs/-/dashjs-5.3.0.tgz",
+        "package_sha256": "3dbcd4dd957cf0bb885d4059e66b87f56a17c90f00c697d21fbdad1273d8005c",
+        "licence": "BSD-3-Clause"
+      }
+    },
+    "definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc",
+    "build_revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+    "built_at": "2026-11-28T22:35:21Z",
+    "kernel_release": "6.12.115+deb13.1-arm64",
+    "rootfs_sha256": "27984b91697f220e84775d287a21f2c3c4bd7623aeba170e0f7d120f9542e1cf",
+    "reported_by_target": {
+      "name": "emu-target-debian",
+      "version": "0.6.2",
+      "definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc",
+      "base_image": "docker.io/library/debian:trixie-slim@sha256:a72b4433de1cf7d6bae0c4cee74d0547f58601a643b3375f070c51600d63b6b2",
+      "apt_snapshot": "20261104T212339Z",
+      "debian_version": "13.7",
+      "architecture": "arm64",
+      "packages_sha256": "f768c5b3b0ebf55837f5e555fac2e7daff633cd3e5f09da8ea49e7200c70a884"
+    }
+  },
+  "target": {
+    "mode": "vm",
+    "machine": "aarch64",
+    "kernel": "6.12.115+deb13.1-arm64",
+    "cpus": 4
+  },
+  "workload": {
+    "id": "graphics-demo",
+    "version": "1.0.0",
+    "seconds_per_test": 5.0,
+    "tests": [
+      "wayland",
+      "gles",
+      "vulkan",
+      "flutter"
+    ],
+    "resolution": "1920x1080",
+    "graphics": "host",
+    "display": {
+      "width": 1920,
+      "height": 1080,
+      "presentation_feedback": true,
+      "gles": {
+        "renderer": "virgl (ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070/P...)",
+        "version": "OpenGL ES 3.1 Mesa 25.0.7-2+deb13u1",
+        "accelerated": true
+      },
+      "vulkan": [
+        {
+          "name": "llvmpipe (LLVM 19.1.7, 128 bits)",
+          "type": "CPU",
+          "accelerated": false
+        }
+      ]
+    },
+    "arguments": []
+  },
+  "drivers": {
+    "hwrng": "emulated"
+  },
+  "launcher_revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+  "boot_seconds": 17.16,
+  "duration_seconds": 73.037,
+  "exit_code": 0,
+  "results": [
+    {
+      "area": "graphics",
+      "test": "wayland_fps",
+      "technology": "wayland",
+      "unit": "frames/s",
+      "value": 70.7,
+      "resolution": "1920x1080",
+      "frames": 354,
+      "seconds": 5.007,
+      "frame_time_ms": {
+        "mean": 14.144,
+        "p50": 11.741,
+        "p99": 17.308,
+        "max": 239.155
+      },
+      "first_frame_seconds": 0.217,
+      "displayed_fps": 31.56,
+      "renderer": "cpu",
+      "api": "wl_shm XRGB8888",
+      "accelerated": false
+    },
+    {
+      "area": "graphics",
+      "test": "gles_fps",
+      "technology": "gles",
+      "unit": "frames/s",
+      "value": 76.56,
+      "resolution": "1920x1080",
+      "frames": 383,
+      "seconds": 5.003,
+      "frame_time_ms": {
+        "mean": 13.062,
+        "p50": 12.026,
+        "p99": 41.929,
+        "max": 135.477
+      },
+      "first_frame_seconds": 1.288,
+      "displayed_fps": 73.96,
+      "renderer": "virgl (ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070/P...)",
+      "api": "OpenGL ES 3.1 Mesa 25.0.7-2+deb13u1",
+      "accelerated": true
+    },
+    {
+      "area": "graphics",
+      "test": "vulkan_fps",
+      "technology": "vulkan",
+      "unit": "frames/s",
+      "value": 1.22,
+      "resolution": "1920x1080",
+      "frames": 7,
+      "seconds": 5.727,
+      "frame_time_ms": {
+        "mean": 818.075,
+        "p50": 741.652,
+        "p99": 933.268,
+        "max": 933.268
+      },
+      "first_frame_seconds": 7.279,
+      "displayed_fps": 1.22,
+      "renderer": "llvmpipe (LLVM 19.1.7, 128 bits) (CPU)",
+      "api": "Vulkan 1.4.305",
+      "accelerated": false,
+      "present_mode": "mailbox"
+    },
+    {
+      "area": "graphics",
+      "test": "flutter_fps",
+      "technology": "flutter",
+      "unit": "frames/s",
+      "value": 11.06,
+      "resolution": "1920x1080",
+      "frames": 58,
+      "seconds": 5.242,
+      "frame_time_ms": {
+        "mean": 90.38,
+        "p50": 80.584,
+        "p99": 776.122,
+        "max": 776.122
+      },
+      "build_time_ms": {
+        "mean": 32.988,
+        "p50": 28.849,
+        "p99": 62.475,
+        "max": 62.475
+      },
+      "raster_time_ms": {
+        "mean": 41.251,
+        "p50": 30.492,
+        "p99": 606.149,
+        "max": 606.149
+      },
+      "first_frame_seconds": 1.45,
+      "paced_by_display": true,
+      "renderer": "virgl (ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070/P...)",
+      "api": "Flutter 3.47.9, Dart 3.13.7",
+      "accelerated": true
+    }
+  ]
+}

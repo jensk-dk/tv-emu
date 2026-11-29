@@ -1,0 +1,377 @@
+{
+  "schema_version": 1,
+  "measurements": {
+    "sizes": {
+      "targets": [
+        {
+          "target": "vm-x86_64",
+          "kind": "vm",
+          "arch": "x86_64",
+          "version": "0.6.2",
+          "current": true,
+          "built_at": "2026-11-28T21:45:18Z",
+          "bytes": 1857617504,
+          "files": {
+            "rootfs.img": 1835008000,
+            "vmlinuz": 12167104,
+            "initrd.img": 10442400
+          },
+          "how": "the sizes of its files added: rootfs.img 1.84 GB, vmlinuz 12 MB, initrd.img 10 MB"
+        },
+        {
+          "target": "vm-arm64",
+          "kind": "vm",
+          "arch": "arm64",
+          "version": "0.6.2",
+          "current": true,
+          "built_at": "2026-11-28T22:35:21Z",
+          "bytes": 1946059700,
+          "files": {
+            "rootfs.img": 1897922560,
+            "vmlinuz": 37732288,
+            "initrd.img": 10404852
+          },
+          "how": "the sizes of its files added: rootfs.img 1.90 GB, vmlinuz 38 MB, initrd.img 10 MB"
+        },
+        {
+          "target": "vm-arm32",
+          "kind": "vm",
+          "arch": "arm32",
+          "version": "0.6.2",
+          "current": true,
+          "built_at": "2026-11-28T22:53:33Z",
+          "bytes": 1487303398,
+          "files": {
+            "rootfs.img": 1472200704,
+            "vmlinuz": 6160896,
+            "initrd.img": 8941798
+          },
+          "how": "the sizes of its files added: rootfs.img 1.47 GB, vmlinuz 6 MB, initrd.img 9 MB"
+        },
+        {
+          "target": "container",
+          "kind": "container",
+          "arch": "x86_64",
+          "tag": "emu-target-debian:0.6.2-x86_64",
+          "current": true,
+          "built_at": "2026-11-28T21:39:05Z",
+          "bytes": 1110000000,
+          "listed": "1.11 GB",
+          "how": "1.11 GB, as the container engine lists it (`image ls`)"
+        }
+      ],
+      "places": [
+        {
+          "what": "the project's own host software (build/host)",
+          "path": "~\\source\\repos\\emulator-evaluation\\build\\host",
+          "bytes": 1067021433
+        },
+        {
+          "what": "QEMU",
+          "path": "C:\\Program Files\\qemu",
+          "bytes": 1257866730
+        },
+        {
+          "what": "Podman",
+          "path": "C:\\Program Files\\RedHat\\Podman",
+          "bytes": 70799609
+        },
+        {
+          "what": "Podman's machine and its downloads (~\\.local\\share\\containers)",
+          "path": "~\\.local\\share\\containers",
+          "bytes": 20663357634
+        },
+        {
+          "what": "kept downloads (~\\AppData\\Local\\pip\\Cache)",
+          "path": "~\\AppData\\Local\\pip\\Cache",
+          "bytes": 161846874
+        }
+      ],
+      "places_bytes": 23220892280,
+      "volume_used_bytes": 984414908416,
+      "taken_at": "2026-11-29T09:23:19Z",
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image": {
+        "version": "0.6.2",
+        "definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
+      }
+    },
+    "performance": {
+      "repeat": 3,
+      "muted": false,
+      "modes": {
+        "container": {
+          "bench": {
+            "command": "emu.cmd run --mode container --workload bench --record --repeat 3",
+            "exit_status": 0,
+            "seconds": 87.1,
+            "records": [
+              "20261129T092324Z-2ea124_windows-x86_64_container_bench.json",
+              "20261129T092354Z-9a4109_windows-x86_64_container_bench.json",
+              "20261129T092423Z-858691_windows-x86_64_container_bench.json"
+            ],
+            "run_seconds": [
+              24.044,
+              23.008,
+              23.019
+            ]
+          },
+          "graphics-demo": {
+            "command": "emu.cmd run --mode container --workload graphics-demo --record --repeat 3",
+            "exit_status": 0,
+            "seconds": 101.0,
+            "records": [
+              "20261129T092452Z-a40d44_windows-x86_64_container_graphics-demo.json",
+              "20261129T092528Z-f90ea1_windows-x86_64_container_graphics-demo.json",
+              "20261129T092600Z-f062f9_windows-x86_64_container_graphics-demo.json"
+            ],
+            "run_seconds": [
+              28.731,
+              27.2,
+              26.711
+            ]
+          },
+          "media-decode": {
+            "command": "emu.cmd run --mode container --workload media-decode --record --repeat 3",
+            "exit_status": 0,
+            "seconds": 325.2,
+            "records": [
+              "20261129T092633Z-da7b69_windows-x86_64_container_media-decode.json",
+              "20261129T092822Z-711eee_windows-x86_64_container_media-decode.json",
+              "20261129T093009Z-3ea154_windows-x86_64_container_media-decode.json"
+            ],
+            "run_seconds": [
+              99.853,
+              99.866,
+              99.813
+            ]
+          },
+          "web-bench": {
+            "command": "emu.cmd run --mode container --workload web-bench --record --repeat 3",
+            "exit_status": 0,
+            "seconds": 117.0,
+            "records": [
+              "20261129T093158Z-55a8ca_windows-x86_64_container_web-bench.json",
+              "20261129T093238Z-14db6f_windows-x86_64_container_web-bench.json",
+              "20261129T093316Z-ba5af0_windows-x86_64_container_web-bench.json"
+            ],
+            "run_seconds": [
+              30.96,
+              30.286,
+              30.283
+            ]
+          }
+        },
+        "vm-native": {
+          "bench": {
+            "command": "emu.cmd run --mode vm --arch native --workload bench --record --repeat 3",
+            "exit_status": 0,
+            "seconds": 112.5,
+            "records": [
+              "20261129T093355Z-a4e320_windows-x86_64_vm-native_bench.json",
+              "20261129T093430Z-156b71_windows-x86_64_vm-native_bench.json",
+              "20261129T093509Z-364ec8_windows-x86_64_vm-native_bench.json"
+            ],
+            "run_seconds": [
+              26.627,
+              26.963,
+              27.138
+            ]
+          },
+          "graphics-demo": {
+            "command": "emu.cmd run --mode vm --arch native --workload graphics-demo --record --repeat 3",
+            "exit_status": 0,
+            "seconds": 118.4,
+            "records": [
+              "20261129T093547Z-7fa535_windows-x86_64_vm-native_graphics-demo.json",
+              "20261129T093630Z-95f427_windows-x86_64_vm-native_graphics-demo.json",
+              "20261129T093705Z-904b25_windows-x86_64_vm-native_graphics-demo.json"
+            ],
+            "run_seconds": [
+              30.665,
+              28.119,
+              26.906
+            ]
+          },
+          "media-decode": {
+            "command": "emu.cmd run --mode vm --arch native --workload media-decode --record --repeat 3",
+            "exit_status": 0,
+            "seconds": 335.6,
+            "records": [
+              "20261129T093746Z-03246e_windows-x86_64_vm-native_media-decode.json",
+              "20261129T093938Z-9dbb5f_windows-x86_64_vm-native_media-decode.json",
+              "20261129T094128Z-aa2e41_windows-x86_64_vm-native_media-decode.json"
+            ],
+            "run_seconds": [
+              100.943,
+              100.814,
+              101.682
+            ]
+          },
+          "web-bench": {
+            "command": "emu.cmd run --mode vm --arch native --workload web-bench --record --repeat 3",
+            "exit_status": 0,
+            "seconds": 132.4,
+            "records": [
+              "20261129T094321Z-da0d2e_windows-x86_64_vm-native_web-bench.json",
+              "20261129T094406Z-4f72be_windows-x86_64_vm-native_web-bench.json",
+              "20261129T094449Z-fb7e87_windows-x86_64_vm-native_web-bench.json"
+            ],
+            "run_seconds": [
+              36.362,
+              34.56,
+              34.537
+            ]
+          }
+        },
+        "vm-arm64": {
+          "bench": {
+            "command": "emu.cmd run --mode vm --arch arm64 --workload bench --record --repeat 3",
+            "exit_status": 0,
+            "seconds": 149.9,
+            "records": [
+              "20261129T094534Z-4f4ac4_windows-x86_64_vm-arm64_bench.json",
+              "20261129T094625Z-da2bcb_windows-x86_64_vm-arm64_bench.json",
+              "20261129T094715Z-01b8ca_windows-x86_64_vm-arm64_bench.json"
+            ],
+            "run_seconds": [
+              41.724,
+              41.699,
+              41.291
+            ]
+          },
+          "graphics-demo": {
+            "command": "emu.cmd run --mode vm --arch arm64 --workload graphics-demo --record --repeat 3",
+            "exit_status": 0,
+            "seconds": 250.7,
+            "records": [
+              "20261129T094804Z-e43cf6_windows-x86_64_vm-arm64_graphics-demo.json",
+              "20261129T094928Z-0d0229_windows-x86_64_vm-arm64_graphics-demo.json",
+              "20261129T095052Z-4a8d75_windows-x86_64_vm-arm64_graphics-demo.json"
+            ],
+            "run_seconds": [
+              73.722,
+              73.625,
+              73.037
+            ]
+          },
+          "media-decode": {
+            "command": "emu.cmd run --mode vm --arch arm64 --workload media-decode --record --repeat 3",
+            "exit_status": 0,
+            "seconds": 1551.4,
+            "records": [
+              "20261129T095215Z-39f8e3_windows-x86_64_vm-arm64_media-decode.json",
+              "20261129T095958Z-249196_windows-x86_64_vm-arm64_media-decode.json",
+              "20261129T100752Z-a8f6dd_windows-x86_64_vm-arm64_media-decode.json"
+            ],
+            "run_seconds": [
+              455.982,
+              465.527,
+              601.413
+            ]
+          },
+          "web-bench": {
+            "command": "emu.cmd run --mode vm --arch arm64 --workload web-bench --record --repeat 3",
+            "exit_status": 0,
+            "seconds": 599.0,
+            "records": [
+              "20261129T101806Z-6e9a65_windows-x86_64_vm-arm64_web-bench.json",
+              "20261129T102129Z-e84fe3_windows-x86_64_vm-arm64_web-bench.json",
+              "20261129T102446Z-dbe220_windows-x86_64_vm-arm64_web-bench.json"
+            ],
+            "run_seconds": [
+              190.183,
+              188.29,
+              189.427
+            ]
+          }
+        },
+        "vm-arm32": {
+          "bench": {
+            "command": "emu.cmd run --mode vm --arch arm32 --workload bench --record --repeat 3",
+            "exit_status": 0,
+            "seconds": 417.1,
+            "records": [
+              "20261129T102805Z-58061a_windows-x86_64_vm-arm32_bench.json",
+              "20261129T103036Z-f32c04_windows-x86_64_vm-arm32_bench.json",
+              "20261129T103251Z-51b5fe_windows-x86_64_vm-arm32_bench.json"
+            ],
+            "run_seconds": [
+              139.973,
+              123.844,
+              120.353
+            ]
+          },
+          "graphics-demo": {
+            "command": "emu.cmd run --mode vm --arch arm32 --workload graphics-demo --record --repeat 3",
+            "exit_status": 0,
+            "seconds": 347.3,
+            "records": [
+              "20261129T103502Z-c7cb6e_windows-x86_64_vm-arm32_graphics-demo.json",
+              "20261129T103702Z-af111a_windows-x86_64_vm-arm32_graphics-demo.json",
+              "20261129T103851Z-12a47a_windows-x86_64_vm-arm32_graphics-demo.json"
+            ],
+            "run_seconds": [
+              109.624,
+              100.678,
+              108.341
+            ]
+          },
+          "media-decode": {
+            "command": "emu.cmd run --mode vm --arch arm32 --workload media-decode --record --repeat 3",
+            "exit_status": 0,
+            "seconds": 1498.2,
+            "records": [
+              "20261129T104050Z-45d36b_windows-x86_64_vm-arm32_media-decode.json",
+              "20261129T104851Z-c32aa3_windows-x86_64_vm-arm32_media-decode.json",
+              "20261129T105717Z-e37278_windows-x86_64_vm-arm32_media-decode.json"
+            ],
+            "run_seconds": [
+              473.041,
+              495.841,
+              499.891
+            ]
+          },
+          "web-bench": {
+            "command": "emu.cmd run --mode vm --arch arm32 --workload web-bench --record --repeat 3",
+            "exit_status": 0,
+            "seconds": 810.8,
+            "records": [
+              "20261129T110548Z-11e162_windows-x86_64_vm-arm32_web-bench.json",
+              "20261129T111103Z-d3157b_windows-x86_64_vm-arm32_web-bench.json",
+              "20261129T111528Z-c0126b_windows-x86_64_vm-arm32_web-bench.json"
+            ],
+            "run_seconds": [
+              304.991,
+              253.661,
+              219.642
+            ]
+          }
+        }
+      },
+      "taken_at": "2026-11-29T11:19:18Z",
+      "revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+      "image": {
+        "version": "0.6.2",
+        "definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc"
+      }
+    }
+  },
+  "host": {
+    "id": "windows-x86_64",
+    "machine": "intel-core-i7-10700k",
+    "os": "windows",
+    "os_version": "10.0.26300",
+    "arch": "x86_64",
+    "cpu_model": "Intel(R) Core(TM) i7-10700K CPU @ 3.80GHz",
+    "cpus": 16,
+    "memory_bytes": 34253012992,
+    "gpus": [
+      {
+        "model": "NVIDIA GeForce RTX 4070",
+        "driver_version": "32.0.16.1088"
+      }
+    ],
+    "python": "3.13.1"
+  }
+}

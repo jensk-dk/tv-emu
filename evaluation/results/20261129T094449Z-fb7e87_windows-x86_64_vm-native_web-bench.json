@@ -1,0 +1,303 @@
+{
+  "schema_version": 1,
+  "run_id": "20261129T094449Z-fb7e87",
+  "recorded_at": "2026-11-29T09:45:34Z",
+  "host": {
+    "id": "windows-x86_64",
+    "machine": "intel-core-i7-10700k",
+    "os": "windows",
+    "os_version": "10.0.26300",
+    "arch": "x86_64",
+    "cpu_model": "Intel(R) Core(TM) i7-10700K CPU @ 3.80GHz",
+    "cpus": 16,
+    "memory_bytes": 34253012992,
+    "gpus": [
+      {
+        "model": "NVIDIA GeForce RTX 4070",
+        "driver_version": "32.0.16.1088"
+      }
+    ],
+    "python": "3.13.1"
+  },
+  "emulator": {
+    "mode": "vm",
+    "variant": "vm-native",
+    "guest_arch": "x86_64",
+    "accelerator": "whpx",
+    "cpu_model": "max,-vmx,-svm",
+    "machine": "q35",
+    "runtime": "QEMU emulator version 11.1.0 (v11.1.0-12130-ge470268ff4)",
+    "display": {
+      "resolution": "1920x1080"
+    },
+    "graphics": {
+      "requested": "auto",
+      "provider": "host",
+      "reason": "QEMU maps the target's OpenGL ES to the host GPU (virtio-gpu with virglrenderer), without a window (QEMU's D-Bus display; a picture is read back from the GPU when one is captured)",
+      "device": "virtio-gpu with virglrenderer (OpenGL ES on the host GPU)"
+    },
+    "cpus": 4,
+    "memory_mb": 2048,
+    "options": {},
+    "extra_args": [],
+    "audio": {
+      "strategy": "host",
+      "player": "emu-winmm",
+      "plays": true,
+      "sink": null,
+      "path": "the emulated sound card's backend, through a named pipe"
+    }
+  },
+  "image": {
+    "name": "emu-target-debian",
+    "version": "0.6.2",
+    "kind": "vm",
+    "arch": "x86_64",
+    "source": {
+      "distribution": "Debian 13 (trixie)",
+      "base_image": "docker.io/library/debian:trixie-slim",
+      "base_image_digest": "sha256:a72b4433de1cf7d6bae0c4cee74d0547f58601a643b3375f070c51600d63b6b2",
+      "apt_snapshot": "20261104T212339Z",
+      "flutter": {
+        "version": "3.47.9",
+        "revision": "c197ca5199e9ee5661e865596c9c07294dfab51c",
+        "repository": "https://github.com/flutter/flutter.git",
+        "architectures": [
+          "x86_64",
+          "arm64"
+        ]
+      },
+      "dash_js": {
+        "version": "5.3.0",
+        "package": "https://registry.npmjs.org/dashjs/-/dashjs-5.3.0.tgz",
+        "package_sha256": "3dbcd4dd957cf0bb885d4059e66b87f56a17c90f00c697d21fbdad1273d8005c",
+        "licence": "BSD-3-Clause"
+      }
+    },
+    "definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc",
+    "build_revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+    "built_at": "2026-11-28T21:45:18Z",
+    "kernel_release": "6.12.115+deb13.1-amd64",
+    "rootfs_sha256": "12d2ee86912acd148704250b4c5e46bf75fe84283fa8bb425c0550303664d772",
+    "reported_by_target": {
+      "name": "emu-target-debian",
+      "version": "0.6.2",
+      "definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc",
+      "base_image": "docker.io/library/debian:trixie-slim@sha256:a72b4433de1cf7d6bae0c4cee74d0547f58601a643b3375f070c51600d63b6b2",
+      "apt_snapshot": "20261104T212339Z",
+      "debian_version": "13.7",
+      "architecture": "amd64",
+      "packages_sha256": "da1785bc090c9723233d909386c216fb6ce48c202573afa6bf8a96951512657c"
+    }
+  },
+  "target": {
+    "mode": "vm",
+    "machine": "x86_64",
+    "kernel": "6.12.115+deb13.1-amd64",
+    "cpus": 4
+  },
+  "workload": {
+    "id": "web-bench",
+    "version": "1.1.0",
+    "tests": [
+      "launch",
+      "render",
+      "mse"
+    ],
+    "seconds_per_test": 5.0,
+    "streams": {
+      "mpeg2-fragments": "d21d32ca2bef9a3dcd295bf73832f4ff5d509d6b39987c8ada7d89393546d606",
+      "avc-fragments": "ef3b2d492f45ed488b0b1fd68620f6c946187eef1590a740647badee8e8aa575",
+      "hevc-fragments": "4fba534fb9f96491ecedd9d8f5b460168a52aefe91492e865039874d14d1279b"
+    },
+    "resolution": "1920x1080",
+    "graphics": "host",
+    "display": {
+      "width": 1920,
+      "height": 1080,
+      "presentation_feedback": true,
+      "gles": {
+        "renderer": "virgl (ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070/P...)",
+        "version": "OpenGL ES 3.1 Mesa 25.0.7-2+deb13u1",
+        "accelerated": true
+      },
+      "vulkan": [
+        {
+          "name": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "type": "CPU",
+          "accelerated": false
+        }
+      ]
+    },
+    "audio": {
+      "feature": "audio",
+      "strategy": "host",
+      "mode": "vm",
+      "provider": "kernel:virtio-snd - VirtIO SoundCard",
+      "device": "default"
+    },
+    "browser": "WPE WebKit 2.48.3 (Cog 0.18.4)",
+    "wpe_webkit": "2.48.3",
+    "cog": "0.18.4",
+    "arguments": []
+  },
+  "drivers": {
+    "hwrng": "emulated",
+    "audio": "host"
+  },
+  "launcher_revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+  "boot_seconds": 3.876,
+  "duration_seconds": 34.537,
+  "exit_code": 0,
+  "results": [
+    {
+      "area": "web",
+      "test": "web_launch",
+      "unit": "seconds",
+      "value": 0.927,
+      "technology": "web",
+      "resolution": "1920x1080",
+      "browser": "WPE WebKit 2.48.3 (Cog 0.18.4)",
+      "renderer": "virgl (ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070/P...)",
+      "accelerated": true,
+      "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/60.5 Safari/605.1.15",
+      "viewport": "1920x1080",
+      "webgl_renderer": "Apple GPU",
+      "media_source": true,
+      "page_load_ms": 273
+    },
+    {
+      "area": "graphics",
+      "test": "web_render_fps",
+      "unit": "frames/s",
+      "value": 57.94,
+      "technology": "web",
+      "resolution": "1920x1080",
+      "browser": "WPE WebKit 2.48.3 (Cog 0.18.4)",
+      "renderer": "virgl (ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070/P...)",
+      "accelerated": true,
+      "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/60.5 Safari/605.1.15",
+      "viewport": "1920x1080",
+      "webgl_renderer": "Apple GPU",
+      "frames": 290,
+      "seconds": 5.005,
+      "frame_time_ms": {
+        "p50": 16,
+        "p90": 17,
+        "p99": 28,
+        "max": 228
+      },
+      "shapes": 64,
+      "labels": 24,
+      "displayed_fps": 57.94
+    },
+    {
+      "area": "audio_video_decoding",
+      "test": "mse_playback_dropped_frames",
+      "case": "mpeg2-fragments",
+      "unit": "frames",
+      "value": 0,
+      "technology": "web",
+      "resolution": "1920x1080",
+      "browser": "WPE WebKit 2.48.3 (Cog 0.18.4)",
+      "renderer": "virgl (ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070/P...)",
+      "accelerated": true,
+      "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/60.5 Safari/605.1.15",
+      "viewport": "1920x1080",
+      "webgl_renderer": "Apple GPU",
+      "stream": "mpeg2-fragments",
+      "container": "fragments",
+      "stream_sha256": "d21d32ca2bef9a3dcd295bf73832f4ff5d509d6b39987c8ada7d89393546d606",
+      "video_codec": "mpeg2",
+      "audio_codec": "mp2",
+      "frames": 125,
+      "media_seconds": 5.0,
+      "type": "video/mp4; codecs=\"mp4v.61, mp4a.6b\"",
+      "audio": "the target's audio device",
+      "total_video_frames": 125,
+      "dropped_video_frames": 0,
+      "corrupted_video_frames": 0,
+      "stalls": 0,
+      "seconds": 5.2,
+      "video_size": "1280x720",
+      "fragments_appended": 11,
+      "bytes_appended": 3255220,
+      "sound": "on",
+      "shown_frames": 125,
+      "display_repaints": 126,
+      "displayed_frames": 125
+    },
+    {
+      "area": "audio_video_decoding",
+      "test": "mse_playback_dropped_frames",
+      "case": "avc-fragments",
+      "unit": "frames",
+      "value": 0,
+      "technology": "web",
+      "resolution": "1920x1080",
+      "browser": "WPE WebKit 2.48.3 (Cog 0.18.4)",
+      "renderer": "virgl (ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070/P...)",
+      "accelerated": true,
+      "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/60.5 Safari/605.1.15",
+      "viewport": "1920x1080",
+      "webgl_renderer": "Apple GPU",
+      "stream": "avc-fragments",
+      "container": "fragments",
+      "stream_sha256": "ef3b2d492f45ed488b0b1fd68620f6c946187eef1590a740647badee8e8aa575",
+      "video_codec": "avc",
+      "audio_codec": "aac",
+      "frames": 125,
+      "media_seconds": 5.0,
+      "type": "video/mp4; codecs=\"avc1.64001f, mp4a.40.2\"",
+      "audio": "the target's audio device",
+      "total_video_frames": 125,
+      "dropped_video_frames": 0,
+      "corrupted_video_frames": 0,
+      "stalls": 0,
+      "seconds": 5.264,
+      "video_size": "1280x720",
+      "fragments_appended": 5,
+      "bytes_appended": 1656736,
+      "sound": "on",
+      "shown_frames": 125,
+      "display_repaints": 126,
+      "displayed_frames": 125
+    },
+    {
+      "area": "audio_video_decoding",
+      "test": "mse_playback_dropped_frames",
+      "case": "hevc-fragments",
+      "unit": "frames",
+      "value": 0,
+      "technology": "web",
+      "resolution": "1920x1080",
+      "browser": "WPE WebKit 2.48.3 (Cog 0.18.4)",
+      "renderer": "virgl (ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070/P...)",
+      "accelerated": true,
+      "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/60.5 Safari/605.1.15",
+      "viewport": "1920x1080",
+      "webgl_renderer": "Apple GPU",
+      "stream": "hevc-fragments",
+      "container": "fragments",
+      "stream_sha256": "4fba534fb9f96491ecedd9d8f5b460168a52aefe91492e865039874d14d1279b",
+      "video_codec": "hevc",
+      "audio_codec": "ac3",
+      "frames": 125,
+      "media_seconds": 5.0,
+      "type": "video/mp4; codecs=\"hvc1.1.6.L93.B0, ac-3\"",
+      "audio": "the target's audio device",
+      "total_video_frames": 125,
+      "dropped_video_frames": 0,
+      "corrupted_video_frames": 0,
+      "stalls": 0,
+      "seconds": 5.251,
+      "video_size": "1280x720",
+      "fragments_appended": 5,
+      "bytes_appended": 1148951,
+      "sound": "on",
+      "shown_frames": 125,
+      "display_repaints": 127,
+      "displayed_frames": 125
+    }
+  ]
+}

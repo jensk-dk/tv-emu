@@ -313,15 +313,18 @@ function Test-ArmTargetsDep {
 # display device and a display backend that renders without a window. Without
 # them graphics are emulated, so this is a note, not a missing dependency.
 # QEMU for Windows has both, but that display stays black (seen with QEMU
-# 11.1.0). The launcher therefore uses host acceleration on Windows only when
-# the display is shown in a window (emu run --window).
+# 11.1.0). Where QEMU has the D-Bus display, the launcher gets a picture that
+# the host's GPU drew from that one, with and without a window; otherwise it
+# uses host acceleration only in QEMU's own window (--option window=qemu).
 function Test-GraphicsNote {
   $native = Get-NativeQemu
   if (-not (Test-Command $native)) { return }
   $devices = Get-AllOutput $native @('-device', 'help')
   $displays = Get-AllOutput $native @('-display', 'help')
-  if ($devices -match 'virtio-gpu-gl-pci' -and $displays -match 'egl-headless') {
-    Write-Host '  [note]  host graphics acceleration for VM mode: available when the display is shown in a window (emu run --window); without a window graphics are emulated'
+  if ($devices -match 'virtio-gpu-gl-pci' -and $displays -match '(?m)^dbus\s*$') {
+    Write-Host "  [note]  host graphics acceleration for VM mode: available, with and without a window (QEMU's D-Bus display)"
+  } elseif ($devices -match 'virtio-gpu-gl-pci' -and $displays -match 'egl-headless') {
+    Write-Host "  [note]  host graphics acceleration for VM mode: available in QEMU's own window (emu run --window --option window=qemu); otherwise graphics are emulated"
   } else {
     Write-Host '  [note]  host graphics acceleration for VM mode: this QEMU build has none; graphics are emulated'
   }
@@ -487,6 +490,42 @@ function Install-Gui {
 }
 
 function Install-RedRat {
+  # The bridge first: the driver's installer needs someone at the host, and a
+  # failure there is not to keep the bridge from being built.
+  if (Test-Missing 'redrat') {
+    $sdk = Join-Path $script:DotnetDir 'dotnet.exe'
+    if (-not (Test-Path $sdk)) {
+      if (Test-Command dotnet) { $sdk = (Get-Command dotnet).Source }
+    }
+    $versions = if (Test-Path $sdk) { Get-Output $sdk @('--list-sdks') } else { '' }
+    if ($versions -notmatch '(?m)^10\.') {
+      $installer = Join-Path $PSScriptRoot 'build\host\dotnet-install.ps1'
+      $null = New-Item -ItemType Directory -Path (Split-Path $installer) -Force
+      if (-not (Test-Path $script:DotnetDir)) { Add-Record 'redrat-tree' $script:DotnetDir }
+      Invoke-WebRequest -UseBasicParsing -Uri 'https://dot.net/v1/dotnet-install.ps1' -OutFile $installer
+      & $installer -Channel '10.0' -InstallDir $script:DotnetDir -NoPath
+      $sdk = Join-Path $script:DotnetDir 'dotnet.exe'
+      if (-not (Test-Path $sdk)) { throw 'The .NET SDK installation did not produce dotnet.exe' }
+      Remove-Item -LiteralPath $installer
+    }
+    foreach ($directory in @($script:RedRatDir, $script:RedRatPackages,
+                             (Join-Path $PSScriptRoot 'build\host\redrat-bin'),
+                             (Join-Path $PSScriptRoot 'build\host\redrat-obj'))) {
+      if (-not (Test-Path $directory)) { Add-Record 'redrat-tree' $directory }
+    }
+    $previous = $env:NUGET_PACKAGES
+    $env:NUGET_PACKAGES = $script:RedRatPackages
+    try {
+      Invoke-Step $sdk @('publish', (Join-Path $PSScriptRoot 'host\redrat\RedRatBridge.csproj'),
+                        '-c', 'Release', '-o', $script:RedRatDir)
+    } finally { $env:NUGET_PACKAGES = $previous }
+    $python = Find-Python
+    if (-not $python) { throw 'RedRat setup needs Python, which is still missing' }
+    $command = @($python.Command -split ' ')
+    Push-Location $PSScriptRoot
+    try { Invoke-Step $command[0] (@($command | Select-Object -Skip 1) + @('-m', 'emulator.redrat', 'stamp')) }
+    finally { Pop-Location }
+  }
   if (Test-Missing 'redrat-driver') {
     if ((Get-HostArch) -ne 'x86_64') { throw 'The vendor RedRat USB driver supports x86/x64 Windows, not Windows ARM64.' }
     $directory = Join-Path $PSScriptRoot 'build\host\redrat-driver'
@@ -496,11 +535,16 @@ function Install-RedRat {
     }
     $archive = Join-Path $directory 'driver.zip'
     Invoke-WebRequest -UseBasicParsing -Uri 'https://www.redrat.co.uk/downloads/RedRatUSBDriver-V3.0.7.zip' -OutFile $archive
-    Expand-Archive -LiteralPath $archive -DestinationPath $directory -Force
+    # Not Expand-Archive: started from PowerShell 7, Windows PowerShell finds that one's
+    # archive module by the inherited module path and cannot run it.
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    $unpacked = Join-Path $directory 'unpacked'
+    if (Test-Path $unpacked) { Remove-Item -LiteralPath $unpacked -Recurse -Force }
+    [System.IO.Compression.ZipFile]::ExtractToDirectory($archive, $unpacked)
     $before = @(Get-RedRatDriverPackages)
     Write-Host 'Installing the official RedRat USB driver. Complete its elevated installation wizard.'
     try {
-      $process = Start-Process -FilePath (Join-Path $directory 'RedRatUSBDriver-V3.0.7.exe') -Verb RunAs -Wait -PassThru
+      $process = Start-Process -FilePath (Join-Path $unpacked 'RedRatUSBDriver-V3.0.7.exe') -Verb RunAs -Wait -PassThru
       if ($process.ExitCode -ne 0) { throw "RedRat USB driver installer exited with code $($process.ExitCode)" }
     } finally {
       foreach ($package in @(Get-RedRatDriverPackages | Where-Object { $before -notcontains $_ })) {
@@ -508,39 +552,6 @@ function Install-RedRat {
       }
     }
   }
-  if (-not (Test-Missing 'redrat')) { return }
-  $sdk = Join-Path $script:DotnetDir 'dotnet.exe'
-  if (-not (Test-Path $sdk)) {
-    if (Test-Command dotnet) { $sdk = (Get-Command dotnet).Source }
-  }
-  $versions = if (Test-Path $sdk) { Get-Output $sdk @('--list-sdks') } else { '' }
-  if ($versions -notmatch '(?m)^10\.') {
-    $installer = Join-Path $PSScriptRoot 'build\host\dotnet-install.ps1'
-    $null = New-Item -ItemType Directory -Path (Split-Path $installer) -Force
-    if (-not (Test-Path $script:DotnetDir)) { Add-Record 'redrat-tree' $script:DotnetDir }
-    Invoke-WebRequest -UseBasicParsing -Uri 'https://dot.net/v1/dotnet-install.ps1' -OutFile $installer
-    & $installer -Channel '10.0' -InstallDir $script:DotnetDir -NoPath
-    $sdk = Join-Path $script:DotnetDir 'dotnet.exe'
-    if (-not (Test-Path $sdk)) { throw 'The .NET SDK installation did not produce dotnet.exe' }
-    Remove-Item -LiteralPath $installer
-  }
-  foreach ($directory in @($script:RedRatDir, $script:RedRatPackages,
-                           (Join-Path $PSScriptRoot 'build\host\redrat-bin'),
-                           (Join-Path $PSScriptRoot 'build\host\redrat-obj'))) {
-    if (-not (Test-Path $directory)) { Add-Record 'redrat-tree' $directory }
-  }
-  $previous = $env:NUGET_PACKAGES
-  $env:NUGET_PACKAGES = $script:RedRatPackages
-  try {
-    Invoke-Step $sdk @('publish', (Join-Path $PSScriptRoot 'host\redrat\RedRatBridge.csproj'),
-                      '-c', 'Release', '-o', $script:RedRatDir)
-  } finally { $env:NUGET_PACKAGES = $previous }
-  $python = Find-Python
-  if (-not $python) { throw 'RedRat setup needs Python, which is still missing' }
-  $command = @($python.Command -split ' ')
-  Push-Location $PSScriptRoot
-  try { Invoke-Step $command[0] (@($command | Select-Object -Skip 1) + @('-m', 'emulator.redrat', 'stamp')) }
-  finally { Pop-Location }
 }
 
 function Install-Missing {

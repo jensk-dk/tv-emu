@@ -112,14 +112,19 @@ def opengl_window(binary, window):
 
 
 def dbus_read_back(binary):
-    """Whether this QEMU, on macOS, hands a display that the host's GPU drew
-    to a listener of its D-Bus display: it reads each picture back from the
-    GPU and sends its pixels. That is this project's change to the
-    experimental QEMU (docs/macos-experimental-qemu.patch, docs/
-    frame-transfer.md); a build without it ends with a segmentation fault
-    when it is started with that display and OpenGL. The change brings a
-    trace point with it, which names it."""
-    return host.host_os() == "macos" and "dbus_gl_read_back" in _qemu_output(binary, "-trace", "help")
+    """Whether this QEMU hands a display that the host's GPU drew to a
+    listener of its D-Bus display as pixels: it reads each picture back from
+    the GPU. On macOS that is this project's change to the experimental QEMU
+    (docs/macos-experimental-qemu.patch, docs/frame-transfer.md); a build
+    without it ends with a segmentation fault when it is started with that
+    display and OpenGL. The change brings a trace point with it, which names
+    it. On Windows QEMU does it itself, into memory it shares with the
+    listener (emulator/dbusdisplay.py), where it is built with the D-Bus
+    display; the trace point named here came with the shared memory."""
+    if host.host_os() == "macos":
+        return "dbus_gl_read_back" in _qemu_output(binary, "-trace", "help")
+    return host.host_os() == "windows" and "dbus" in _qemu_output(binary, "-display", "help").split() \
+        and "dbus_can_share_map" in _qemu_output(binary, "-trace", "help")
 
 
 def host_graphics_qemu(name):
@@ -205,8 +210,8 @@ def probe_vm(binary, window=None, launcher_window=False, guest=None):
     `guest` is the target's CPU architecture where the caller knows it.
 
     `launcher_window` says that the launcher's own window shows the display:
-    on macOS a QEMU with the read-back (dbus_read_back) can feed that window
-    and nothing else that has no window of QEMU's.
+    on macOS and Windows a QEMU with the read-back (dbus_read_back) can feed
+    that window and nothing else that has no window of QEMU's.
 
     That needs the virtio-gpu device with a host renderer (virglrenderer) and
     a display that gives it a GPU context: the window (`window` names QEMU's
@@ -246,6 +251,13 @@ def probe_vm(binary, window=None, launcher_window=False, guest=None):
         probe = {"available": False,
                  "reason": "this QEMU build has no display backend that renders on the host GPU without a window "
                            "(egl-headless)"}
+    elif host.host_os() == "windows" and dbus_read_back(binary):
+        # QEMU's D-Bus display, which is other code than the display below and not black.
+        probe = {"available": True, "venus": False,
+                 "reason": mapped + (" and hands each picture to the launcher's window (QEMU's D-Bus display, "
+                                     "read back from the GPU into memory the window shares)" if launcher_window else
+                                     ", without a window (QEMU's D-Bus display; a picture is read back from the "
+                                     "GPU when one is captured)")}
     elif host.host_os() == "windows":
         # Seen with QEMU 11.1.0: OpenGL ES and Flutter render on the host GPU
         # (virglrenderer on ANGLE), and every frame read from the display is
@@ -373,6 +385,24 @@ def vulkan_environment(binary):
     if not os.path.isfile(os.path.join(directory, "libMoltenVK.dylib")):
         return {}
     return {"DYLD_FALLBACK_LIBRARY_PATH": ":".join([directory, "/usr/local/lib", "/usr/lib"])}
+
+
+# What QEMU's OpenGL ES (ANGLE) draws with on Windows where nothing says, for a display that is
+# read back (dbus_read_back): the GPU driver's own OpenGL.
+ANGLE_VARIABLE = "ANGLE_DEFAULT_PLATFORM"
+
+
+def read_back_environment():
+    """What QEMU's environment needs on Windows for a display of the host's
+    GPU that is read back (dbus_read_back). QEMU's OpenGL ES there is ANGLE,
+    which draws with Direct3D 11 unless told otherwise, and through that the
+    target is offered OpenGL ES 2.0 only: the Flutter test ends at its first
+    frame ("Failed to complete framebuffer"; QEMU 11.1.0, NVIDIA's driver).
+    With the driver's OpenGL under ANGLE the target has OpenGL ES 3.1, as in
+    QEMU's own window. A value the user has set stays. {} on other hosts."""
+    if host.host_os() != "windows" or os.environ.get(ANGLE_VARIABLE, "").strip():
+        return {}
+    return {ANGLE_VARIABLE: "gl"}
 
 
 def container_arguments(plan):
@@ -525,6 +555,27 @@ class NoCapture:
         pass
 
 
+def _display_control():
+    """How a listener of QEMU's D-Bus display (emulator/dbusdisplay.py) gets
+    to this run's QEMU: (QEMU arguments, the listener's address, directory to
+    remove afterwards), or (None, None, None). A machine protocol server of
+    its own, on a private socket; on Windows, where Python has no such
+    sockets, on a port of the loopback address, with a file QEMU writes its
+    process id to, which the listener needs there. As with the capture's
+    port on Windows, programs of other users of the host can reach that port
+    for the time of the run."""
+    if host.host_os() != "windows":
+        path, directory = _private_socket("display.sock")
+        return (["-qmp", "unix:%s,server=on,wait=off" % path], path, directory) if path else (None, None, None)
+    directory = tempfile.mkdtemp(prefix="emu-")
+    with socket.socket() as probe:
+        probe.bind(("127.0.0.1", 0))
+        port = probe.getsockname()[1]
+    pid_file = os.path.join(directory, "qemu.pid")
+    return (["-qmp", "tcp:127.0.0.1:%d,server=on,wait=off" % port, "-pidfile", pid_file],
+            "127.0.0.1:%d|%s" % (port, pid_file), directory)
+
+
 def _private_socket(name):
     """A path for a socket of this run, in a directory to remove afterwards;
     (None, None) on a host without such sockets. The path is short: socket
@@ -571,8 +622,8 @@ DBUS_PREFIX = "dbus:"
 # handed over as the GPU's buffer.
 DBUS_GL_DISPLAY = "dbus,p2p=yes,gl=on"
 DBUS_GL_PREFIX = "dbus-gl:"
-# macOS, with a QEMU that reads a picture of the host's GPU back (dbus_read_back): the display with
-# pixels all the same. ANGLE, which is that QEMU's OpenGL, is OpenGL ES.
+# macOS and Windows, with a QEMU that reads a picture of the host's GPU back (dbus_read_back): the
+# display with pixels all the same. ANGLE, which is that QEMU's OpenGL, is OpenGL ES.
 DBUS_READ_BACK_DISPLAY = "dbus,p2p=yes,gl=es"
 # How the launcher's window gets a display that the host's GPU renders.
 WINDOW_DISPLAYS = ("auto", "buffer", "vnc")
@@ -603,17 +654,18 @@ def window_endpoint(binary, plan, wanted="auto"):
     address for the window, directory to remove afterwards, a note for the
     user or None).
 
-    On macOS and Linux, for a display that the target's CPU renders, it is QEMU's D-Bus
-    display over a private socket (emulator/dbusdisplay.py, which says why);
-    the address then starts with "dbus:". For one that the host's GPU renders
+    For a display that the target's CPU renders it is QEMU's D-Bus display
+    (emulator/dbusdisplay.py, which says why, and how it differs on
+    Windows); the address then starts with "dbus:". For one that the host's GPU renders
     it is the same display with the GPU's buffers, on Linux and where the
     window can take them (probe_buffer_window); the address then starts with
     "dbus-gl:". `wanted` is the run's choice for that case: "buffer" refuses
-    where they cannot be taken, "vnc" does not use them. On macOS it is the
-    display with pixels for one that the host's GPU renders as well, where
-    QEMU reads the picture back (dbus_read_back); nothing else shows such a
-    display in the launcher's window there, so "vnc" is not followed.
-    Everywhere else, and where this QEMU has no such display, it is QEMU's
+    where they cannot be taken, "vnc" does not use them. On macOS and Windows
+    it is the display with pixels for one that the host's GPU renders as
+    well, where QEMU reads the picture back (dbus_read_back); nothing else
+    shows such a display in the launcher's window there, so "vnc" is not
+    followed for it. Where this QEMU has no such display, and on Windows for
+    a display the target's CPU renders when "vnc" is asked for, it is QEMU's
     VNC server (vnc_endpoint).
     """
     if wanted not in WINDOW_DISPLAYS:
@@ -630,12 +682,13 @@ def window_endpoint(binary, plan, wanted="auto"):
             raise EmuError("the launcher's window cannot take the display as buffers of the host's GPU: %s"
                            % found["reason"], hint="leave out --option window-display=buffer")
         note = "the window gets the display from QEMU's VNC server, which is slower: %s" % found["reason"]
-    elif host.host_os() in ("macos", "linux") and (plan["provider"] != "host" or read_back) \
+    elif (plan["provider"] != "host" or read_back) \
+            and not (host.host_os() == "windows" and wanted == "vnc" and not read_back) \
             and "dbus" in _qemu_output(binary, "-display", "help").split():
-        path, directory = _private_socket("display.sock")
-        if path:
+        arguments, address, directory = _display_control()
+        if address:
             backend = DBUS_READ_BACK_DISPLAY if read_back else DBUS_DISPLAY
-            return ["-qmp", "unix:%s,server=on,wait=off" % path], backend, DBUS_PREFIX + path, directory, None
+            return arguments, backend, DBUS_PREFIX + address, directory, None
     arguments, address, directory = vnc_endpoint()
     return arguments, None, address, directory, note
 
@@ -663,7 +716,7 @@ class WindowCapture:
 class ReadBackCapture:
     """Captures a display that the host's GPU draws where QEMU reads the
     picture back for a listener of its D-Bus display (dbus_read_back, on
-    macOS) and no window shows it: this is the listener. It keeps the newest
+    macOS and Windows) and no window shows it: this is the listener. It keeps the newest
     picture and writes it when asked."""
 
     def __init__(self, qmp_path):
@@ -671,6 +724,7 @@ class ReadBackCapture:
         self._lock = threading.Lock()
         self._size = None
         self._frame = None
+        self._arrived = threading.Event()
         self.client = dbusdisplay.Client(qmp_path, self._on_size, self._on_update)
         self.client.start()
 
@@ -678,15 +732,20 @@ class ReadBackCapture:
         pass
 
     def _on_update(self, x, y, width, height, frame):
-        # The client does not write into a buffer it has handed over.
+        # The client does not write into a buffer it has handed over. It is not told that the
+        # picture is shown, so it hands over no other until a capture asks: a listener that
+        # takes every picture costs the target frames (on Windows each one is read from the GPU).
         with self._lock:
             self._size, self._frame = (width, height), frame
-        self.client.shown()
+        self._arrived.set()
 
     def capture(self, path, image_format):
-        deadline = time.time() + 10
-        while self._frame is None and time.time() < deadline:
-            time.sleep(0.05)
+        # The picture kept is the display as it was when it was handed over. If the display
+        # has changed since, the client has the newer one ready and hands it over when asked.
+        if self._frame is None or self.client.pending():
+            self._arrived.clear()
+            self.client.shown()
+            self._arrived.wait(10 if self._frame is None else 2)
         with self._lock:
             size, pixels = self._size, self._frame
         if pixels is None:
@@ -702,10 +761,10 @@ class ReadBackCapture:
 
 def read_back_capture():
     """(QEMU arguments, capture client, directory to remove) for ReadBackCapture."""
-    path, directory = _private_socket("display.sock")
-    if not path:
+    arguments, address, directory = _display_control()
+    if not address:
         raise EmuError("no private socket for QEMU's D-Bus display could be made")
-    return ["-qmp", "unix:%s,server=on,wait=off" % path], ReadBackCapture(path), directory
+    return arguments, ReadBackCapture(address), directory
 
 
 def capture_endpoint(plan, vnc=None):

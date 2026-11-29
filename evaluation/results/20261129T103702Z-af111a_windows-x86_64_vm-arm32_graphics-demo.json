@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "run_id": "20261129T103702Z-af111a",
+  "recorded_at": "2026-11-29T10:38:51Z",
+  "host": {
+    "id": "windows-x86_64",
+    "machine": "intel-core-i7-10700k",
+    "os": "windows",
+    "os_version": "10.0.26300",
+    "arch": "x86_64",
+    "cpu_model": "Intel(R) Core(TM) i7-10700K CPU @ 3.80GHz",
+    "cpus": 16,
+    "memory_bytes": 34253012992,
+    "gpus": [
+      {
+        "model": "NVIDIA GeForce RTX 4070",
+        "driver_version": "32.0.16.1088"
+      }
+    ],
+    "python": "3.13.1"
+  },
+  "emulator": {
+    "mode": "vm",
+    "variant": "vm-arm32",
+    "guest_arch": "arm32",
+    "accelerator": "tcg",
+    "cpu_model": "cortex-a15",
+    "machine": "virt",
+    "runtime": "QEMU emulator version 11.1.0 (v11.1.0-12130-ge470268ff4)",
+    "display": {
+      "resolution": "1920x1080"
+    },
+    "graphics": {
+      "requested": "auto",
+      "provider": "host",
+      "reason": "QEMU maps the target's OpenGL ES to the host GPU (virtio-gpu with virglrenderer), without a window (QEMU's D-Bus display; a picture is read back from the GPU when one is captured)",
+      "device": "virtio-gpu with virglrenderer (OpenGL ES on the host GPU)"
+    },
+    "cpus": 4,
+    "memory_mb": 2048,
+    "options": {},
+    "extra_args": []
+  },
+  "image": {
+    "name": "emu-target-debian",
+    "version": "0.6.2",
+    "kind": "vm",
+    "arch": "arm32",
+    "source": {
+      "distribution": "Debian 13 (trixie)",
+      "base_image": "docker.io/library/debian:trixie-slim",
+      "base_image_digest": "sha256:a72b4433de1cf7d6bae0c4cee74d0547f58601a643b3375f070c51600d63b6b2",
+      "apt_snapshot": "20261104T212339Z",
+      "flutter": {
+        "version": "3.47.9",
+        "revision": "c197ca5199e9ee5661e865596c9c07294dfab51c",
+        "repository": "https://github.com/flutter/flutter.git",
+        "architectures": [
+          "x86_64",
+          "arm64"
+        ]
+      },
+      "dash_js": {
+        "version": "5.3.0",
+        "package": "https://registry.npmjs.org/dashjs/-/dashjs-5.3.0.tgz",
+        "package_sha256": "3dbcd4dd957cf0bb885d4059e66b87f56a17c90f00c697d21fbdad1273d8005c",
+        "licence": "BSD-3-Clause"
+      }
+    },
+    "definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc",
+    "build_revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+    "built_at": "2026-11-28T22:53:33Z",
+    "kernel_release": "6.12.115+deb13.1-armmp-lpae",
+    "rootfs_sha256": "9302fca16bf329e95f2066d8fbe66c1fbc00e9babe3886ea31efab426db92302",
+    "reported_by_target": {
+      "name": "emu-target-debian",
+      "version": "0.6.2",
+      "definition_sha256": "6711050d0c2c415cb90435e3aed5574ee4778d4cb864eab458a2e643eed6abbc",
+      "base_image": "docker.io/library/debian:trixie-slim@sha256:a72b4433de1cf7d6bae0c4cee74d0547f58601a643b3375f070c51600d63b6b2",
+      "apt_snapshot": "20261104T212339Z",
+      "debian_version": "13.7",
+      "architecture": "armhf",
+      "packages_sha256": "6026c4b328cb78c31472c76454da6effbe10ff2f6e3f00cb097a895dcbca1db7"
+    }
+  },
+  "target": {
+    "mode": "vm",
+    "machine": "armv7l",
+    "kernel": "6.12.115+deb13.1-armmp-lpae",
+    "cpus": 4
+  },
+  "workload": {
+    "id": "graphics-demo",
+    "version": "1.0.0",
+    "seconds_per_test": 5.0,
+    "tests": [
+      "wayland",
+      "gles",
+      "vulkan",
+      "flutter"
+    ],
+    "resolution": "1920x1080",
+    "graphics": "host",
+    "display": {
+      "width": 1920,
+      "height": 1080,
+      "presentation_feedback": true,
+      "gles": {
+        "renderer": "virgl (ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070/P...)",
+        "version": "OpenGL ES 3.1 Mesa 25.0.7-2+deb13u1",
+        "accelerated": true
+      },
+      "vulkan": [
+        {
+          "name": "llvmpipe (LLVM 19.1.7, 128 bits)",
+          "type": "CPU",
+          "accelerated": false
+        }
+      ]
+    },
+    "arguments": []
+  },
+  "drivers": {
+    "hwrng": "emulated"
+  },
+  "launcher_revision": "a9bd7ecf576b24932d6f1ce52166548fa6009f54-dirty",
+  "boot_seconds": 70.643,
+  "duration_seconds": 100.678,
+  "exit_code": 0,
+  "results": [
+    {
+      "area": "graphics",
+      "test": "wayland_fps",
+      "technology": "wayland",
+      "unit": "frames/s",
+      "value": 48.76,
+      "resolution": "1920x1080",
+      "frames": 244,
+      "seconds": 5.004,
+      "frame_time_ms": {
+        "mean": 20.507,
+        "p50": 15.17,
+        "p99": 157.022,
+        "max": 560.928
+      },
+      "first_frame_seconds": 0.493,
+      "displayed_fps": 22.78,
+      "renderer": "cpu",
+      "api": "wl_shm XRGB8888",
+      "accelerated": false
+    },
+    {
+      "area": "graphics",
+      "test": "gles_fps",
+      "technology": "gles",
+      "unit": "frames/s",
+      "value": 45.35,
+      "resolution": "1920x1080",
+      "frames": 227,
+      "seconds": 5.005,
+      "frame_time_ms": {
+        "mean": 22.051,
+        "p50": 14.225,
+        "p99": 210.831,
+        "max": 219.128
+      },
+      "first_frame_seconds": 1.998,
+      "displayed_fps": 43.35,
+      "renderer": "virgl (ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070/P...)",
+      "api": "OpenGL ES 3.1 Mesa 25.0.7-2+deb13u1",
+      "accelerated": true
+    },
+    {
+      "area": "graphics",
+      "test": "vulkan_fps",
+      "technology": "vulkan",
+      "unit": "frames/s",
+      "value": null,
+      "unavailable": "the arm32 target image has no Vulkan: Mesa's Vulkan renderer for the CPU (lavapipe) corrupts its memory on 32-bit ARM, and the virtual GPU's Vulkan needs a 64-bit target"
+    },
+    {
+      "area": "graphics",
+      "test": "flutter_fps",
+      "technology": "flutter",
+      "unit": "frames/s",
+      "value": null,
+      "unavailable": "the Flutter SDK (3.47.9) builds Linux applications for x86-64 and ARM64 only, not for armhf"
+    }
+  ]
+}
